@@ -17,6 +17,7 @@ const templatePath = path.resolve(distDir, 'index.html');
 const staticPages = [
   { path: '/', file: '/src/pages/Home.jsx', defaultTitle: 'Exaque — Solusi Sistem Manajemen Antrean & Pengalaman Pelanggan Enterprise' },
   { path: '/sistem-manajemen-antrian', file: '/src/pages/PanduanSistemManajemenAntrean.jsx', defaultTitle: 'Sistem Manajemen Antrian: Pengertian, Cara Kerja, Manfaat, dan Penerapannya di Berbagai Industri - Exaque' },
+  { path: '/panduan-keandalan-antrean-ponsel', file: '/src/pages/PanduanKeandalanAntreanPonsel.jsx', defaultTitle: '5 Cara Menguji Keandalan Antrean Ponsel | Exaque' },
   { path: '/tentang-exaque', file: '/src/pages/TentangKami.jsx' },
   { path: '/tentang-kami', file: '/src/pages/TentangKami.jsx' },
   { path: '/kontak', file: '/src/pages/KontakPage.jsx' },
@@ -102,6 +103,12 @@ async function prerender() {
         const descMatch = appHtml.match(/<meta\s+name="description"\s+content="([^"]*)"/);
         const description = descMatch ? descMatch[1] : 'Exaque menghadirkan solusi sistem manajemen antrean terintegrasi (queue management system) dan customer journey enterprise.';
 
+        const ogTypeMatch = appHtml.match(/<meta\s+property="og:type"\s+content="([^"]*)"/);
+        const ogType = ogTypeMatch ? ogTypeMatch[1] : 'website';
+
+        const ogImageMatch = appHtml.match(/<meta\s+property="og:image"\s+content="([^"]*)"/);
+        const ogImage = ogImageMatch ? ogImageMatch[1] : 'https://exaque.com/og-image.png';
+
         const fullUrl = `https://exaque.com${page.path === '/' ? '' : page.path}`;
 
         // Build customized HTML
@@ -131,12 +138,20 @@ async function prerender() {
 
         // 4. Update OpenGraph tags
         pageHtml = pageHtml.replace(
+          /<meta property="og:type"[^>]*>/,
+          `<meta property="og:type" content="${sanitizeMetaContent(ogType)}" />`
+        );
+        pageHtml = pageHtml.replace(
           /<meta property="og:title"[^>]*>/,
           `<meta property="og:title" content="${sanitizeMetaContent(title)}" />`
         );
         pageHtml = pageHtml.replace(
           /<meta property="og:description"[^>]*>/,
           `<meta property="og:description" content="${sanitizeMetaContent(description)}" />`
+        );
+        pageHtml = pageHtml.replace(
+          /<meta property="og:image"[^>]*>/,
+          `<meta property="og:image" content="${sanitizeMetaContent(ogImage)}" />`
         );
         pageHtml = pageHtml.replace(
           /<meta property="og:url"[^>]*>/,
@@ -152,6 +167,10 @@ async function prerender() {
           /<meta name="twitter:description"[^>]*>/,
           `<meta name="twitter:description" content="${sanitizeMetaContent(description)}" />`
         );
+        pageHtml = pageHtml.replace(
+          /<meta name="twitter:image"[^>]*>/,
+          `<meta name="twitter:image" content="${sanitizeMetaContent(ogImage)}" />`
+        );
 
         // 6. Inject structured schema if present in appHtml
         const schemaMatches = appHtml.match(/<script type="application\/ld\+json">.*?<\/script>/gs);
@@ -159,11 +178,12 @@ async function prerender() {
           pageHtml = pageHtml.replace('</head>', `  ${schemaMatches.join('\n  ')}\n</head>`);
         }
 
-        // 7. Inject cleaned appHtml into #root (strip duplicate head tags that react-helmet might render inside body)
+        // 7. Inject cleaned appHtml into #root (strip duplicate head tags & JSON-LD scripts that react-helmet renders inside body)
         const cleanAppHtml = appHtml
           .replace(/<title>.*?<\/title>/gi, '')
           .replace(/<meta\b[^>]*\/?>/gi, '')
-          .replace(/<link\b[^>]*\/?>/gi, '');
+          .replace(/<link\b[^>]*\/?>/gi, '')
+          .replace(/<script type="application\/ld\+json">.*?<\/script>/gs, '');
 
         pageHtml = pageHtml.replace(
           '<div id="root"></div>',

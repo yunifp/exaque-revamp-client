@@ -27,6 +27,7 @@ import BlogPage from "./pages/BlogPage";
 import DetailBlog from "./pages/DetailBlog";
 import TentangKami from "./pages/TentangKami";
 import PanduanSistemManajemenAntrean from "./pages/PanduanSistemManajemenAntrean";
+import PanduanKeandalanAntreanPonsel from "./pages/PanduanKeandalanAntreanPonsel";
 import ArchivedRedirect from "./pages/ArchivedRedirect";
 import ManagedServices from "./pages/ManagedServices";
 import ExaqueManagedService from "./pages/ExaqueManagedService";
@@ -181,6 +182,7 @@ const App = () => {
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<DetailBlog />} />
               <Route path="/sistem-manajemen-antrian" element={<PanduanSistemManajemenAntrean />} />
+              <Route path="/panduan-keandalan-antrean-ponsel" element={<PanduanKeandalanAntreanPonsel />} />
               <Route path="/sistem-manajemen-antrean" element={<Navigate to="/sistem-manajemen-antrian" replace />} />
               <Route path="/panduan-sistem-manajemen-antrean" element={<Navigate to="/sistem-manajemen-antrian" replace />} />
               <Route path="/archived/*" element={<ArchivedRedirect />} />

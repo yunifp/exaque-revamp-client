@@ -7,6 +7,7 @@ import Faq from "./pages/Faq";
 import BlogPage from "./pages/BlogPage";
 import KisahPelanggan from "./pages/KisahPelangganPage";
 import PanduanSistemManajemenAntrean from "./pages/PanduanSistemManajemenAntrean";
+import PanduanKeandalanAntreanPonsel from "./pages/PanduanKeandalanAntreanPonsel";
 import ManagedServices from "./pages/ManagedServices";
 import ExaqueManagedService from "./pages/ExaqueManagedService";
 
@@ -59,5 +60,10 @@ export const routes = [
     title: "Exaque Managed Service",
     description: "Performa cabang terpantau. Masalah layanan ditindaklanjuti dengan Exaque Managed Service.",
     keywords: "exaque managed service, performa cabang, antrean, sla, monitoring cabang"
+  }),
+  createRoute("/panduan-keandalan-antrean-ponsel", <PanduanKeandalanAntreanPonsel />, {
+    title: "5 Cara Menguji Keandalan Antrean Ponsel | Exaque",
+    description: "Evaluasi keandalan antrean ponsel melalui lima pengujian: status, pemanggilan, koneksi, alur petugas, dan dukungan operasional.",
+    keywords: "panduan antrean ponsel, mobile ticket, evaluasi antrean, keandalan antrean, exaque"
   }),
 ];
