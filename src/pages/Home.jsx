@@ -4,6 +4,7 @@ import Hero from "../components/home/Hero";
 import AboutTeaser from "../components/home/AboutTeaser";
 import ManagedServiceTeaser from "../components/home/ManagedServiceTeaser";
 import IntegratedSolutions from "../components/home/IntegratedSolutions";
+import PanduanAntreanPonselTeaser from "../components/home/PanduanAntreanPonselTeaser";
 import IntegrationSection from "../components/home/IntegrationSection";
 import NewsSection from "../components/home/NewsSection";
 import CustomerStories from "../components/home/CustomerStories";
@@ -44,6 +45,7 @@ function Home() {
       <div className="py-8 md:py-20 space-y-15 md:space-y-20">
       <AboutTeaser />
       <IntegratedSolutions />
+      <PanduanAntreanPonselTeaser />
       <IntegrationSection />
       {/* <CustomerStories /> */}
       {/* <NewsSection /> */}
