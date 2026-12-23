@@ -103,21 +103,31 @@ export default function Home2027() {
         </div>
       </section>
 
-      {/* 2. Client Logos Trust Strip */}
-      <div className="border-b border-line-2027 bg-white">
+      {/* 2. Client Logos Trust Strip (Seamless Infinite Marquee) */}
+      <div className="border-b border-line-2027 bg-white overflow-hidden">
         <div
           aria-label="Logo klien Exaque"
-          className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-8 items-center"
+          className="relative max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         >
-          {CLIENT_LOGOS.map((logo) => (
-            <img
-              key={logo.alt}
-              src={logo.src}
-              alt={logo.alt}
-              loading="lazy"
-              className="w-full max-w-[140px] lg:max-w-[153px] h-10 lg:h-12 object-contain mx-auto"
-            />
-          ))}
+          <div className="flex w-max animate-logo-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                aria-hidden={dupIdx === 1}
+                className="flex items-center shrink-0 gap-10 sm:gap-14 lg:gap-16 pr-10 sm:pr-14 lg:pr-16"
+              >
+                {CLIENT_LOGOS.map((logo) => (
+                  <img
+                    key={`${dupIdx}-${logo.alt}`}
+                    src={logo.src}
+                    alt={dupIdx === 0 ? logo.alt : ""}
+                    loading="lazy"
+                    className="h-9 sm:h-10 lg:h-11 w-auto max-w-[155px] object-contain shrink-0 opacity-90 hover:opacity-100 transition-opacity"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

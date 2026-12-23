@@ -26,6 +26,16 @@
   --color-soft-2027: #f8f6f5;
   --color-rose-2027: #f8eff2;
   --font-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --animate-logo-marquee: logoMarquee 26s linear infinite;
+}
+
+@keyframes logoMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 /* Gaya global */
