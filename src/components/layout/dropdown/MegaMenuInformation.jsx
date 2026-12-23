@@ -30,6 +30,11 @@ const MegaMenuInformasi = () => {
             title="Sistem Manajemen Antrian"
             description="Panduan komprehensif tentang cara memilih dan menerapkan sistem antrian"
           />
+          <MegaMenuItem
+            to="/panduan-keandalan-antrean-ponsel"
+            title="Panduan Keandalan Antrean Ponsel"
+            description="Lima area evaluasi untuk menguji keandalan sistem antrean ponsel di cabang"
+          />
         </div>
       </div>
     </div>
