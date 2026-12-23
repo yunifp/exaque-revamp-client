@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import SEOMeta from "../components/common/SEOMeta";
 import heroMobileTicketImg from "../assets/hero-panduan-antrean-ponsel.webp";
 import videoThumbImg from "../assets/panduan-antrean-ponsel-video-thumb.jpg";
+import relatedArticleImg from "../assets/panduan-antrean-ponsel-related.webp";
 import ctaTeamImg from "../assets/panduan-antrean-ponsel-cta.webp";
 
 const TOC_ITEMS = [
@@ -10,9 +11,8 @@ const TOC_ITEMS = [
   { id: "uji-1", label: "Status antrean" },
   { id: "uji-2", label: "Pemanggilan" },
   { id: "uji-3", label: "Gangguan koneksi" },
-  { id: "uji-4", label: "Alur petugas" },
-  { id: "uji-5", label: "Dukungan operasional" },
-  { id: "evaluasi", label: "Catat hasil evaluasi" },
+  { id: "uji-4", label: "Dukungan operasional & SLA" },
+  { id: "studi-kasus", label: "Baca juga artikel kami" },
 ];
 
 const EVALUATION_AREAS = [
@@ -20,6 +20,8 @@ const EVALUATION_AREAS = [
     id: "uji-1",
     number: "1.",
     title: "Status antrean sesuai kondisi pelayanan",
+    hasFootnote: true,
+    footnote: "*Selagi browser masih dibuka",
     intro:
       "Pelanggan perlu mengetahui perkembangan antreannya. Informasi yang tertinggal dapat membuat pelanggan tetap menunggu ketika gilirannya sudah dipanggil.",
     tests: [
@@ -33,9 +35,9 @@ const EVALUATION_AREAS = [
   {
     id: "uji-2",
     number: "2.",
-    title: "Pemanggilan tersampaikan dengan jelas",
+    title: "Pemanggilan antrean jelas dan mudah dipahami",
     intro:
-      "Tombol panggil perlu diikuti informasi yang membantu pelanggan mengetahui gilirannya dan ke mana ia harus menuju.",
+      "Saat nomor antrean dipanggil, pelanggan harus mendapatkan informasi yang jelas mengenai gilirannya dan lokasi pelayanan yang harus dituju.",
     tests: [
       "Uji pemanggilan, panggil ulang, dan penanganan pelanggan yang belum hadir.",
       "Periksa kesesuaian informasi pada ponsel, layar, atau kanal pemanggilan yang digunakan.",
@@ -47,7 +49,7 @@ const EVALUATION_AREAS = [
   {
     id: "uji-3",
     number: "3.",
-    title: "Alur dapat dipulihkan setelah gangguan koneksi",
+    title: "Nomor antrean tidak hilang saat koneksi terputus",
     intro:
       "Koneksi dapat terganggu. Evaluasi perlu mencakup kejelasan status, konsistensi data, dan prosedur agar pelayanan dapat dilanjutkan.",
     tests: [
@@ -61,23 +63,9 @@ const EVALUATION_AREAS = [
   {
     id: "uji-4",
     number: "4.",
-    title: "Petugas dapat menangani pengecualian",
+    title: "Dukungan operasional dan SLA yang jelas",
     intro:
-      "Pelanggan bisa terlambat, salah memilih layanan, atau tidak dapat menggunakan ponselnya. Alur pelayanan perlu mengakomodasi kondisi tersebut.",
-    tests: [
-      "Jalankan skenario pelanggan tidak hadir, datang kembali, dan perlu dialihkan ke layanan lain.",
-      "Periksa apakah petugas dapat mengetahui status terakhir dan langkah yang harus dilakukan.",
-      "Tinjau alternatif bagi pelanggan yang tidak memiliki ponsel atau membutuhkan bantuan.",
-    ],
-    warning:
-      "Petugas harus membuat catatan terpisah atau jalan pintas yang menyebabkan status sistem berbeda dari kondisi pelayanan.",
-  },
-  {
-    id: "uji-5",
-    number: "5.",
-    title: "Dukungan operasional memiliki tanggung jawab yang jelas",
-    intro:
-      "Setelah implementasi, organisasi membutuhkan jalur penanganan masalah yang dapat digunakan oleh tim cabang maupun kantor pusat.",
+      "Pastikan tim cabang maupun kantor pusat mudah mendapatkan bantuan saat terjadi gangguan, dengan prosedur penanganan dan SLA yang jelas.",
     tests: [
       "Minta penjelasan cakupan dan jam dukungan, target respons, serta jalur eskalasi.",
       "Periksa catatan kejadian yang tersedia untuk menelusuri masalah.",
@@ -85,30 +73,6 @@ const EVALUATION_AREAS = [
     ],
     warning:
       "Dukungan hanya dijelaskan sebagai “hubungi kami jika ada masalah”, tanpa proses dan penanggung jawab yang jelas.",
-  },
-];
-
-const STATUS_CARDS = [
-  {
-    key: "pass",
-    title: "Terbukti berjalan",
-    description: "Hasil memenuhi kriteria pada kondisi yang diuji.",
-    borderColor: "border-t-emerald-500",
-    dotColor: "bg-emerald-500",
-  },
-  {
-    key: "conditional",
-    title: "Berjalan dengan syarat",
-    description: "Ada ketergantungan atau batasan yang perlu dipenuhi.",
-    borderColor: "border-t-amber-500",
-    dotColor: "bg-amber-500",
-  },
-  {
-    key: "unknown",
-    title: "Belum terbukti",
-    description: "Hasil belum memenuhi kriteria atau belum diuji.",
-    borderColor: "border-t-accent",
-    dotColor: "bg-accent",
   },
 ];
 
@@ -187,14 +151,14 @@ function PanduanKeandalanAntreanPonsel() {
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "Antrean Sudah di Ponsel. Apakah Pelayanannya Bisa Diandalkan?",
-      alternativeHeadline: "5 Cara Menguji Keandalan Antrean Ponsel",
+      headline: "Cara memilih antrean ponsel yang andal",
+      alternativeHeadline: "Apakah sistem antrean ponsel Anda sudah andal?",
       description:
-        "Evaluasi keandalan antrean ponsel melalui lima pengujian: status, pemanggilan, koneksi, alur petugas, dan dukungan operasional.",
+        "Pelajari cara memilih antrean ponsel yang andal melalui empat area evaluasi: status antrean, pemanggilan, gangguan koneksi, dan dukungan operasional.",
       image: [ogImageUrl],
       inLanguage: "id-ID",
       datePublished: "2026-12-17",
-      dateModified: "2026-12-17",
+      dateModified: "2026-12-23",
       author: {
         "@type": "Organization",
         name: "PT Exaque Mandiri Makmur",
@@ -217,9 +181,9 @@ function PanduanKeandalanAntreanPonsel() {
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: "5 Cara Menguji Keandalan Antrean Ponsel (Mobile Ticket)",
+      name: "Cara Memilih Antrean Ponsel (Mobile Ticket) yang Andal",
       description:
-        "Lima area evaluasi untuk menilai keandalan sistem antrean ponsel sebelum diterapkan di cabang.",
+        "Empat area evaluasi untuk menilai keandalan sistem antrean ponsel sebelum diterapkan di cabang.",
       image: ogImageUrl,
       inLanguage: "id-ID",
       step: EVALUATION_AREAS.map((area, idx) => ({
@@ -243,7 +207,7 @@ function PanduanKeandalanAntreanPonsel() {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Panduan Keandalan Antrean Ponsel",
+          name: "Cara Memilih Antrean Ponsel yang Andal",
           item: pageUrl,
         },
       ],
@@ -272,8 +236,8 @@ function PanduanKeandalanAntreanPonsel() {
   return (
     <div className="bg-white text-[#364152] min-h-screen antialiased">
       <SEOMeta
-        title="5 Cara Menguji Keandalan Antrean Ponsel | Exaque"
-        description="Evaluasi keandalan antrean ponsel melalui lima pengujian: status, pemanggilan, koneksi, alur petugas, dan dukungan operasional. Baca panduan Exaque."
+        title="Cara memilih antrean ponsel yang andal | Exaque"
+        description="Pelajari cara memilih antrean ponsel yang andal melalui empat area evaluasi: status antrean, pemanggilan, gangguan koneksi, dan dukungan operasional."
         url={pageUrl}
         type="article"
         image={ogImageUrl}
@@ -294,17 +258,13 @@ function PanduanKeandalanAntreanPonsel() {
             id="hero-title"
             className="text-[30px] md:text-[36px] xl:text-[44px] font-bold leading-[1.22] md:leading-[1.25] tracking-[-0.3px] max-w-[1100px] mx-auto mb-5 md:mb-6"
           >
-            Antrean sudah di ponsel.
-            <br className="hidden md:inline" /> Apakah pelayanannya bisa
-            diandalkan?
+            Cara memilih antrean ponsel yang andal
           </h1>
           <p className="text-[17px] md:text-[20px] leading-[1.5] max-w-[970px] mx-auto mb-4 md:mb-[18px] text-white/95">
-            Nomor antrean digital baru langkah awal. Uji apakah informasi
-            pelanggan, pemanggilan petugas, dan kondisi pelayanan berjalan
-            selaras.
+            Apakah sistem antrean ponsel Anda sudah andal?
           </p>
           <p className="text-[14px] md:text-[15px] leading-[1.5] text-gray-100 m-0">
-            5 area evaluasi untuk tim operasional, CX, dan IT
+            4 area evaluasi untuk tim operasional, CX, dan IT
           </p>
         </div>
       </section>
@@ -370,28 +330,6 @@ function PanduanKeandalanAntreanPonsel() {
 
         {/* Article Column */}
         <article id="panduan" className="min-w-0">
-          {/* Pendahuluan */}
-          <section id="pendahuluan" className="mb-[34px] md:mb-12 scroll-mt-[84px] md:scroll-mt-[100px]">
-            <h2 className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]">
-              Cara Mengevaluasi Keandalan Antrean Ponsel
-            </h2>
-            <p className="text-[16px] leading-[1.625] mb-4">
-              Pelanggan telah mengambil nomor melalui ponsel. Petugas melakukan
-              pemanggilan. Namun, apakah pelanggan mengetahui bahwa gilirannya
-              telah tiba—dan ke konter mana ia harus menuju?
-            </p>
-            <p className="text-[16px] leading-[1.625] mb-4">
-              Skenario sederhana ini perlu masuk dalam evaluasi sistem antrean
-              ponsel atau <em>mobile ticket</em>. Sebelum memilih solusi,
-              mintalah demonstrasi yang mengikuti kondisi pelayanan cabang Anda,
-              termasuk ketika alur tidak berjalan sesuai rencana.
-            </p>
-            <blockquote className="mt-6 px-[18px] py-4 md:px-6 md:py-[21px] border-l-4 border-accent bg-[#f9fafb] rounded-[10px] text-[#101828] font-semibold text-[16px] md:text-[17px] leading-[1.55]">
-              Keandalan perlu dibuktikan dari saat nomor diambil hingga
-              pelanggan mulai dilayani.
-            </blockquote>
-          </section>
-
           {/* Video Ilustrasi Alur */}
           <section
             id="ilustrasi-alur"
@@ -475,12 +413,12 @@ function PanduanKeandalanAntreanPonsel() {
               <strong className="text-[#101828]">
                 Ilustrasi, bukan hasil pengujian.
               </strong>{" "}
-              Kelima area di bawah tetap perlu diperiksa secara terpisah dalam
+              Keempat area di bawah tetap perlu diperiksa secara terpisah dalam
               demonstrasi dan kondisi cabang Anda.
             </div>
           </section>
 
-          {/* 5 Area Pengujian */}
+          {/* 4 Area Pengujian */}
           {EVALUATION_AREAS.map((area) => (
             <section
               key={area.id}
@@ -489,6 +427,14 @@ function PanduanKeandalanAntreanPonsel() {
             >
               <h2 className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]">
                 <span className="text-accent">{area.number}</span> {area.title}
+                {area.hasFootnote && (
+                  <sup
+                    aria-label="Lihat catatan"
+                    className="ml-1 text-[0.66em] align-super leading-none text-accent font-bold"
+                  >
+                    *
+                  </sup>
+                )}
               </h2>
               <p className="text-[16px] leading-[1.625] mb-4">{area.intro}</p>
 
@@ -535,55 +481,57 @@ function PanduanKeandalanAntreanPonsel() {
                   </p>
                 </aside>
               </div>
+
+              {area.footnote && (
+                <p
+                  role="note"
+                  className="mt-3 mb-0 text-[14px] leading-[1.5] text-[#4b5563] italic"
+                >
+                  {area.footnote}
+                </p>
+              )}
             </section>
           ))}
 
-          {/* Catat Hasil Evaluasi */}
+          {/* Baca Juga Artikel Kami */}
           <section
-            id="evaluasi"
+            id="studi-kasus"
+            aria-labelledby="case-study-heading"
             className="mb-0 scroll-mt-[84px] md:scroll-mt-[100px] break-inside-avoid"
           >
-            <h2 className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]">
-              Catat hasilnya. Sepakati kriterianya.
+            <h2
+              id="case-study-heading"
+              className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]"
+            >
+              Baca juga artikel kami:
             </h2>
-            <p className="text-[16px] leading-[1.625] mb-4">
-              Gunakan perangkat, browser, jaringan, dan skenario yang mewakili
-              kondisi cabang. Sertakan simulasi jam sibuk dengan volume yang
-              disepakati. Tentukan batas waktu pembaruan status dan kriteria
-              keberhasilan sebelum pengujian.
-            </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4 my-6">
-              {STATUS_CARDS.map((card) => (
-                <div
-                  key={card.key}
-                  className={`flex flex-col gap-[5px] lg:gap-2 bg-white border border-[#e5e7eb] border-t-4 ${card.borderColor} rounded-xl p-4 lg:p-5 shadow-[0_2px_6px_rgba(16,24,40,0.045)] text-[14px] leading-[1.55]`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`hidden lg:block w-[13px] h-[13px] rounded-full ${card.dotColor}`}
-                  />
-                  <strong className="block text-[16px] leading-[1.35] text-[#101828]">
-                    {card.title}
-                  </strong>
-                  <span>{card.description}</span>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-[16px] leading-[1.625] mb-4">
-              Catat bukti, kondisi pengujian, keterbatasan, dan tindak
-              lanjutnya. Keberhasilan satu skenario belum membuktikan keandalan
-              di seluruh kondisi operasional.
-            </p>
-
-            <div className="bg-[#f9fafb] border-l-4 border-[#d1d5db] rounded-lg px-5 py-4 mt-5">
-              <p className="text-[14px] text-[#4b5563] leading-[1.6] m-0">
-                Panduan ini berfokus pada alur operasional. Evaluasi keamanan,
-                privasi, aksesibilitas, dan integrasi perlu dilakukan sesuai
-                kebutuhan organisasi.
-              </p>
-            </div>
+            <Link
+              to="/blog/tiga-tahun-seluruh-gerai-nol-insiden-mobile-ticket-di-jaringan-layanan-nasional"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Baca artikel Tiga Tahun, Seluruh Gerai, Nol Insiden: Mobile Ticket di Jaringan Layanan Nasional"
+              className="group grid grid-cols-1 md:grid-cols-[minmax(0,42%)_minmax(0,1fr)] items-center bg-white border border-[#e1e4e8] hover:border-accent rounded-[14px] overflow-hidden shadow-[0_3px_14px_rgba(16,24,40,0.045)] hover:shadow-[0_5px_18px_rgba(16,24,40,0.07)] transition-all duration-200 no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#d583a4] focus-visible:ring-offset-4"
+            >
+              <img
+                src={relatedArticleImg}
+                width={1600}
+                height={900}
+                loading="lazy"
+                alt="Thumbnail artikel Mobile Ticket: lebih dari 200 gerai layanan, lebih dari 1,6 juta tiket layanan, dan 0 insiden aplikasi."
+                className="block w-full h-auto aspect-video object-contain object-center bg-white"
+              />
+              <div className="p-5 md:px-[26px] md:py-6 flex flex-col justify-center items-start gap-3.5 md:gap-[17px] min-w-0">
+                <h3 className="text-[19px] md:text-[clamp(18px,2vw,24px)] leading-[1.4] tracking-[-0.2px] text-[#101828] font-bold m-0">
+                  Tiga Tahun, Seluruh Gerai, Nol Insiden: Mobile Ticket di
+                  Jaringan Layanan Nasional
+                </h3>
+                <span className="inline-flex items-center gap-[7px] text-[14px] font-semibold text-accent group-hover:underline">
+                  <span>Baca artikel</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </Link>
           </section>
         </article>
       </div>
@@ -622,7 +570,7 @@ function PanduanKeandalanAntreanPonsel() {
               Hubungi tim Exaque melalui halaman kontak atau email{" "}
               <a
                 href="mailto:info@exaque.com"
-                className="font-medium text-[#1f2937] hover:text-accent underline underline-offset-2"
+                className="font-semibold text-[#1f2937] hover:text-accent underline underline-offset-2"
               >
                 info@exaque.com
               </a>

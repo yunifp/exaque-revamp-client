@@ -62,8 +62,8 @@ export const routes = [
     keywords: "exaque managed service, performa cabang, antrean, sla, monitoring cabang"
   }),
   createRoute("/panduan-keandalan-antrean-ponsel", <PanduanKeandalanAntreanPonsel />, {
-    title: "5 Cara Menguji Keandalan Antrean Ponsel | Exaque",
-    description: "Evaluasi keandalan antrean ponsel melalui lima pengujian: status, pemanggilan, koneksi, alur petugas, dan dukungan operasional.",
+    title: "Cara memilih antrean ponsel yang andal | Exaque",
+    description: "Pelajari cara memilih antrean ponsel yang andal melalui empat area evaluasi: status antrean, pemanggilan, gangguan koneksi, dan dukungan operasional.",
     keywords: "panduan antrean ponsel, mobile ticket, evaluasi antrean, keandalan antrean, exaque"
   }),
 ];
