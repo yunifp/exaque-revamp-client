@@ -5,6 +5,17 @@ import { routes } from "./routes";
 import Home from "./pages/v2027/Home2027";
 import ExaqueEnterprise from "./pages/v2027/ExaqueEnterprise";
 import AntrePintar from "./pages/v2027/AntrePintar";
+import SolusiManajemenAntrean from "./pages/v2027/solusi/SolusiManajemenAntrean";
+import SolusiManajemenPerjalanan from "./pages/v2027/solusi/SolusiManajemenPerjalanan";
+import SolusiBranchIntelligence from "./pages/v2027/solusi/SolusiBranchIntelligence";
+import SolusiManagedServices from "./pages/v2027/solusi/SolusiManagedServices";
+import SolusiBusinessSupport from "./pages/v2027/solusi/SolusiBusinessSupport";
+import InformasiTentangExaque from "./pages/v2027/informasi/InformasiTentangExaque";
+import InformasiStudiKasus from "./pages/v2027/informasi/InformasiStudiKasus";
+import InformasiIndustri from "./pages/v2027/informasi/InformasiIndustri";
+import InformasiBlog from "./pages/v2027/informasi/InformasiBlog";
+import InformasiFaq from "./pages/v2027/informasi/InformasiFaq";
+import Kontak2027 from "./pages/v2027/Kontak2027";
 import Navbar2027 from "./components/v2027/Navbar2027";
 import Footer2027 from "./components/v2027/Footer2027";
 import Product from "./pages/Product";
@@ -149,21 +160,22 @@ const App = () => {
             ))}
               {/* Route Utama Produk/Halaman Statis */}
               <Route path="/" element={<Home />} />
-              {/* Route Baru Website Exaque 2027 (Produk, Solusi, Informasi) */}
+              {/* Route Baru Website Exaque 2027 (Produk, Solusi, Informasi, Kontak) */}
               <Route path="/produk/exaque-enterprise" element={<ExaqueEnterprise />} />
               <Route path="/produk/antrepintar" element={<AntrePintar />} />
-              <Route path="/solusi/manajemen-antrean" element={<ManajemenAntrean />} />
-              <Route path="/solusi/manajemen-perjalanan-pelanggan" element={<ManajemenPerjalananPelanggan />} />
-              <Route path="/solusi/branch-intelligence" element={<BussinessIntelligence />} />
-              <Route path="/solusi/managed-services" element={<ExaqueManagedService />} />
-              <Route path="/solusi/business-support" element={<ExaqueManagedService />} />
-              <Route path="/informasi/tentang-exaque" element={<TentangKami />} />
-              <Route path="/informasi/studi-kasus" element={<KisahPelanggan />} />
-              <Route path="/informasi/industri" element={<Solusi />} />
-              <Route path="/informasi/blog" element={<BlogPage />} />
-              <Route path="/informasi/faq" element={<Faq />} />
+              <Route path="/solusi/manajemen-antrean" element={<SolusiManajemenAntrean />} />
+              <Route path="/solusi/manajemen-perjalanan-pelanggan" element={<SolusiManajemenPerjalanan />} />
+              <Route path="/solusi/branch-intelligence" element={<SolusiBranchIntelligence />} />
+              <Route path="/solusi/managed-services" element={<SolusiManagedServices />} />
+              <Route path="/solusi/business-support" element={<SolusiBusinessSupport />} />
+              <Route path="/informasi/tentang-exaque" element={<InformasiTentangExaque />} />
+              <Route path="/informasi/studi-kasus" element={<InformasiStudiKasus />} />
+              <Route path="/informasi/industri" element={<InformasiIndustri />} />
+              <Route path="/informasi/blog" element={<InformasiBlog />} />
+              <Route path="/informasi/faq" element={<InformasiFaq />} />
 
-              <Route path="/qmatic-orchestra" element={<Product />} />
+              {/* Kompatibilitas & Redirect SEO URL Lama */}
+              <Route path="/qmatic-orchestra" element={<Navigate to="/produk/exaque-enterprise" replace />} />
               <Route path="/janji-temu" element={<JanjiTemuDigital />} />
               <Route path="/perencanaan-sumber-daya" element={<PerencanaanSumberDaya />} />
               <Route path="/mobile-ticket" element={<MobileTicket />} />
@@ -175,15 +187,16 @@ const App = () => {
               <Route path="/tampilan-papan-informasi-digital" element={<TampilanPapanInformasiDigital />} />
               <Route path="/pengumuman-suara-otomatis" element={<PengumumanSuaraOtomatis />} />
               <Route path="/dukungan-perangkat-lunak" element={<DukunganPerangkatLunak />} />
-              <Route path="/tentang-exaque" element={<TentangKami />} />
-              <Route path="/kontak" element={<KontakPage />} />
-              <Route path="/demo" element={<KontakPage />} />
+              <Route path="/tentang-exaque" element={<Navigate to="/informasi/tentang-exaque" replace />} />
+              <Route path="/tentang-kami" element={<Navigate to="/informasi/tentang-exaque" replace />} />
+              <Route path="/kontak" element={<Kontak2027 />} />
+              <Route path="/demo" element={<Kontak2027 />} />
               <Route path="/pencarian" element={<SearchPage />} />
 
               {/* Route Solusi */}
               <Route path="/solusi" element={<Solusi />} />
-              <Route path="/manajemen-antrean" element={<ManajemenAntrean />} />
-              <Route path="/manajemen-perjalanan-pelanggan" element={<ManajemenPerjalananPelanggan />} />
+              <Route path="/manajemen-antrean" element={<Navigate to="/solusi/manajemen-antrean" replace />} />
+              <Route path="/manajemen-perjalanan-pelanggan" element={<Navigate to="/solusi/manajemen-perjalanan-pelanggan" replace />} />
               <Route path="/manajemen-jadwal-janji-temu" element={<ManajemenJadwalJanjiTemu />} />
               <Route path="/antrean-virtual" element={<AntreanVirtual />} />
               <Route path="/rapat-virtual" element={<RapatVirtual />} />
@@ -192,11 +205,12 @@ const App = () => {
               <Route path="/salesforce" element={<Salesforce />} />
               <Route path="/power-bi" element={<PowerBI />} />
 
-              {/* Route Konten */}
-              <Route path="/kisah-pelanggan" element={<KisahPelanggan />} />
+              {/* Route Konten (Detail Blog & Story tetap kompatibel 100% dengan CMS) */}
+              <Route path="/kisah-pelanggan" element={<InformasiStudiKasus />} />
               <Route path="/kisah-pelanggan/:slug" element={<DetailKisahPelanggan />} />
-              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog" element={<InformasiBlog />} />
               <Route path="/blog/:slug" element={<DetailBlog />} />
+              <Route path="/faq" element={<Navigate to="/informasi/faq" replace />} />
               <Route path="/sistem-manajemen-antrian" element={<PanduanSistemManajemenAntrean />} />
               <Route path="/panduan-keandalan-antrean-ponsel" element={<PanduanKeandalanAntreanPonsel />} />
               <Route path="/sistem-manajemen-antrean" element={<Navigate to="/sistem-manajemen-antrian" replace />} />
