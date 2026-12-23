@@ -5,6 +5,11 @@ import {
   ConceptHero2027,
   ContactBanner2027,
 } from "../../../components/v2027/PageBlocks2027";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "../../../components/v2027/Motion2027";
 import { ENTERPRISE_BI_CARDS } from "../../../data/v2027/pagesData";
 import biDashMobileImg from "../../../assets/v2027/asset13.png";
 import biDashDesktopImg from "../../../assets/v2027/asset14.png";
@@ -35,7 +40,7 @@ export default function SolusiBranchIntelligence() {
       {/* Deep Wine BI Section */}
       <section className="py-16 lg:py-20 bg-wine-dark text-white">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-10">
+          <Reveal className="max-w-[680px] mb-10">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-white">
               Lebih dari sekadar laporan statistik.
             </h2>
@@ -43,9 +48,9 @@ export default function SolusiBranchIntelligence() {
               Lihat contoh bagaimana informasi cabang dapat digunakan dalam
               evaluasi operasional.
             </p>
-          </div>
+          </Reveal>
 
-          <figure className="mb-10">
+          <Reveal className="mb-10">
             <div className="rounded-[8px] overflow-hidden bg-white shadow-[0_18px_48px_rgba(0,0,0,0.28)]">
               <picture>
                 <source media="(max-width: 740px)" srcSet={biDashMobileImg} />
@@ -54,24 +59,19 @@ export default function SolusiBranchIntelligence() {
                   width={1480}
                   height={900}
                   loading="lazy"
-                  alt="Dashboard ilustratif Branch Performance Dashboard Exaque"
+                  alt="Branch Performance Dashboard Exaque"
                   className="w-full h-auto block"
                 />
               </picture>
             </div>
-            <figcaption className="mt-3 text-[12px] leading-[1.6] text-white/70">
-              Simulasi visual Branch Performance Dashboard — bukan data klien,
-              bukan screenshot perangkat lunak aktual. Indikator, target,
-              cakupan, dan ketersediaan dashboard mengikuti konfigurasi serta
-              data yang tersedia.
-            </figcaption>
-          </figure>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ENTERPRISE_BI_CARDS.map((card) => (
-              <article
+              <StaggerItem
                 key={card.title}
-                className="p-6 rounded-[8px] bg-white/[0.07] border border-white/15 flex flex-col justify-between"
+                as="article"
+                className="p-6 rounded-[8px] bg-white/[0.07] hover:bg-white/[0.11] border border-white/15 transition-colors duration-200 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="text-[18px] font-extrabold text-white mb-2">
@@ -87,14 +87,9 @@ export default function SolusiBranchIntelligence() {
                 <p className="mt-4 pt-3 border-t border-white/15 text-[12.5px] text-white/65">
                   {card.detail}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
-
-          <p className="mt-8 text-[13px] text-white/70">
-            Ilustrasi dan angka merupakan simulasi. Kemampuan analisis mengikuti
-            konfigurasi dan ketersediaan data.
-          </p>
+          </StaggerGrid>
         </div>
       </section>
 

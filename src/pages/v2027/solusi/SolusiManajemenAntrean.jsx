@@ -6,6 +6,11 @@ import {
   ConceptHero2027,
   ContactBanner2027,
 } from "../../../components/v2027/PageBlocks2027";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "../../../components/v2027/Motion2027";
 import qrImg from "../../../assets/v2027/asset18.jpg";
 import antrePintarImg from "../../../assets/v2027/asset17.jpg";
 import enterpriseImg from "../../../assets/v2027/asset9.jpg";
@@ -30,15 +35,14 @@ export default function SolusiManajemenAntrean() {
         secondaryAction={{ label: "Diskusikan kebutuhan", to: "/kontak" }}
         visual={{
           src: qrImg,
-          alt: "Ilustrasi pelanggan memindai QR untuk mengambil nomor lewat ponsel",
-          caption: "Ilustrasi pengambilan nomor melalui ponsel.",
+          alt: "Pelanggan memindai QR untuk mengambil nomor lewat ponsel",
         }}
       />
 
       {/* Cara Kerja */}
       <section id="cara-kerja" className="py-16 lg:py-24 bg-white">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-10">
+          <Reveal className="max-w-[680px] mb-10">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink">
               Dari mengambil nomor hingga dilayani.
             </h2>
@@ -46,8 +50,8 @@ export default function SolusiManajemenAntrean() {
               Pahami alur dasar sistem antrean tanpa harus menentukan produk
               terlebih dahulu.
             </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          </Reveal>
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 title: "Ambil nomor",
@@ -62,9 +66,10 @@ export default function SolusiManajemenAntrean() {
                 desc: "Petugas memanggil serta menyelesaikan layanan melalui aplikasi konter.",
               },
             ].map((item) => (
-              <article
+              <StaggerItem
                 key={item.title}
-                className="p-6 rounded-[8px] border border-line-2027 bg-white"
+                as="article"
+                className="p-6 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/35 hover:shadow-[0_12px_28px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
                 <h3 className="text-[19px] font-extrabold text-ink mb-2">
                   {item.title}
@@ -72,19 +77,21 @@ export default function SolusiManajemenAntrean() {
                 <p className="text-[15px] leading-[1.7] text-ink-secondary">
                   {item.desc}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* Relevansi */}
       <section className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink max-w-[720px] mb-10">
-            Apa yang membuat sistem antrean relevan bagi cabang?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Reveal>
+            <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink max-w-[720px] mb-10">
+              Apa yang membuat sistem antrean relevan bagi cabang?
+            </h2>
+          </Reveal>
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 title: "Kemudahan akses",
@@ -99,9 +106,10 @@ export default function SolusiManajemenAntrean() {
                 desc: "Aktivitas yang tercatat dapat digunakan sebagai dasar pengukuran kinerja sesuai kemampuan produk.",
               },
             ].map((item) => (
-              <article
+              <StaggerItem
                 key={item.title}
-                className="p-6 rounded-[8px] border border-line-2027 bg-white"
+                as="article"
+                className="p-6 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/35 hover:shadow-[0_12px_28px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
                 <h3 className="text-[19px] font-extrabold text-ink mb-2">
                   {item.title}
@@ -109,16 +117,19 @@ export default function SolusiManajemenAntrean() {
                 <p className="text-[15px] leading-[1.7] text-ink-secondary">
                   {item.desc}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* Pilihan Produk */}
-      <section id="pilihan-produk" className="py-16 lg:py-24 bg-white scroll-mt-24">
+      <section
+        id="pilihan-produk"
+        className="py-16 lg:py-24 bg-white scroll-mt-24"
+      >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[700px] mb-10">
+          <Reveal className="max-w-[700px] mb-10">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink">
               Pilih produk sesuai kebutuhan operasional.
             </h2>
@@ -127,22 +138,22 @@ export default function SolusiManajemenAntrean() {
               antrean. Pembeda utamanya adalah kompleksitas alur layanan dan
               kebutuhan pengukuran.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <article className="rounded-[8px] border border-line-2027 overflow-hidden bg-white flex flex-col">
-              <figure>
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <StaggerItem
+              as="article"
+              className="group rounded-[8px] border border-line-2027 overflow-hidden bg-white hover:border-maroon/35 hover:shadow-[0_14px_34px_rgba(33,31,35,0.08)] transition-all duration-200 flex flex-col"
+            >
+              <div className="overflow-hidden">
                 <img
                   src={antrePintarImg}
-                  alt="Ilustrasi pelanggan mengambil tiket antrean dari kios di cabang layanan"
+                  alt="Pelanggan mengambil tiket antrean dari kios di cabang layanan"
                   loading="lazy"
-                  className="w-full aspect-[3/2] object-cover block"
+                  className="w-full aspect-[3/2] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
-                <figcaption className="text-[11px] px-5 pt-2 text-[#706b70] text-right">
-                  Ilustrasi penggunaan AntrePintar.
-                </figcaption>
-              </figure>
-              <div className="p-6 pt-3 flex-1 flex flex-col justify-between">
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-[22px] font-extrabold text-ink">
                     AntrePintar
@@ -157,27 +168,27 @@ export default function SolusiManajemenAntrean() {
                 </div>
                 <Link
                   to="/produk/antrepintar"
-                  className="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-5 py-2.5 rounded-[4px] bg-maroon hover:bg-wine text-white text-[14px] font-bold transition-colors no-underline self-start"
+                  className="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-5 py-2.5 rounded-[4px] bg-maroon hover:bg-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline self-start"
                 >
                   <span>Pelajari AntrePintar</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
-            </article>
+            </StaggerItem>
 
-            <article className="rounded-[8px] border border-line-2027 overflow-hidden bg-white flex flex-col">
-              <figure>
+            <StaggerItem
+              as="article"
+              className="group rounded-[8px] border border-line-2027 overflow-hidden bg-white hover:border-maroon/35 hover:shadow-[0_14px_34px_rgba(33,31,35,0.08)] transition-all duration-200 flex flex-col"
+            >
+              <div className="overflow-hidden">
                 <img
                   src={enterpriseImg}
-                  alt="Ilustrasi pelanggan menggunakan antrean ponsel di area layanan cabang"
+                  alt="Pelanggan menggunakan antrean ponsel di area layanan cabang"
                   loading="lazy"
-                  className="w-full aspect-[3/2] object-cover block"
+                  className="w-full aspect-[3/2] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
-                <figcaption className="text-[11px] px-5 pt-2 text-[#706b70] text-right">
-                  Ilustrasi layanan cabang Exaque Enterprise.
-                </figcaption>
-              </figure>
-              <div className="p-6 pt-3 flex-1 flex flex-col justify-between">
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-[22px] font-extrabold text-ink">
                     Exaque Enterprise
@@ -192,14 +203,14 @@ export default function SolusiManajemenAntrean() {
                 </div>
                 <Link
                   to="/produk/exaque-enterprise"
-                  className="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-5 py-2.5 rounded-[4px] bg-maroon hover:bg-wine text-white text-[14px] font-bold transition-colors no-underline self-start"
+                  className="mt-6 inline-flex items-center justify-center gap-3 min-h-[48px] px-5 py-2.5 rounded-[4px] bg-maroon hover:bg-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline self-start"
                 >
                   <span>Pelajari Exaque Enterprise</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
-            </article>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
 

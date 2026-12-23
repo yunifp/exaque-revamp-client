@@ -4,6 +4,12 @@ import SEOMeta from "../../components/common/SEOMeta";
 import ProductSectionNav from "../../components/v2027/ProductSectionNav";
 import FaqAccordion2027 from "../../components/v2027/FaqAccordion2027";
 import {
+  HeroReveal,
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "../../components/v2027/Motion2027";
+import {
   ENTERPRISE_BI_CARDS,
   ENTERPRISE_CONFIGS,
   ENTERPRISE_CONNECTED_FEATURES,
@@ -26,7 +32,7 @@ const JOURNEY_STEPS = [
     step: "Sebelum datang",
     title: "Rencanakan kunjungan",
     img: journeyBeforeImg,
-    alt: "Ilustrasi pelanggan menjadwalkan kunjungan menggunakan ponsel dari rumah",
+    alt: "Pelanggan menjadwalkan kunjungan menggunakan ponsel dari rumah",
     points: [
       "Pemesanan janji temu",
       "Antrean virtual dari ponsel",
@@ -37,7 +43,7 @@ const JOURNEY_STEPS = [
     step: "Di cabang",
     title: "Kelola alur layanan",
     img: journeyAtImg,
-    alt: "Ilustrasi petugas melayani pelanggan di konter cabang",
+    alt: "Petugas melayani pelanggan di konter cabang",
     points: [
       "Registrasi dan check-in",
       "Informasi antrean dan pemanggilan",
@@ -48,7 +54,7 @@ const JOURNEY_STEPS = [
     step: "Setelah layanan",
     title: "Ukur dan evaluasi",
     img: journeyAfterImg,
-    alt: "Ilustrasi pelanggan menggunakan ponsel untuk memberikan umpan balik setelah layanan",
+    alt: "Pelanggan menggunakan ponsel untuk memberikan umpan balik setelah layanan",
     points: [
       "Umpan balik pelanggan",
       "Analisis waktu tunggu dan pelayanan",
@@ -70,7 +76,7 @@ export default function ExaqueEnterprise() {
       {/* 1. Product Hero */}
       <section className="bg-soft-2027 overflow-hidden">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[1fr_1.07fr] items-center gap-10 lg:gap-[54px]">
-          <div className="min-w-0">
+          <HeroReveal className="min-w-0">
             <p className="text-[13px] font-semibold text-ink-secondary mb-4 flex items-center gap-2 flex-wrap">
               <Link to="/" className="hover:text-maroon transition-colors">
                 Beranda
@@ -96,35 +102,37 @@ export default function ExaqueEnterprise() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#kontak"
-                className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-colors no-underline"
+                className="group inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(169,2,58,0.22)] no-underline"
               >
                 <span>Minta demo produk</span>
-                <span aria-hidden="true" className="text-[18px] leading-none">
+                <span
+                  aria-hidden="true"
+                  className="text-[18px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+                >
                   →
                 </span>
               </a>
               <a
                 href="#fitur"
-                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-colors no-underline"
+                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline"
               >
                 Jelajahi fitur
               </a>
             </div>
-          </div>
+          </HeroReveal>
 
-          <figure className="min-w-0">
-            <img
-              src={heroEnterpriseImg}
-              width={1536}
-              height={1024}
-              alt="Ilustrasi pelanggan menggunakan antrean ponsel di area layanan cabang"
-              fetchPriority="high"
-              className="w-full aspect-[1.21] object-cover rounded-[8px] block"
-            />
-            <figcaption className="text-[11px] mt-2 text-[#706b70] text-right">
-              Ilustrasi konsep layanan pelanggan di cabang
-            </figcaption>
-          </figure>
+          <HeroReveal delay={0.14} direction="right" className="min-w-0">
+            <div className="overflow-hidden rounded-[8px] shadow-[0_14px_34px_rgba(33,31,35,0.08)] group">
+              <img
+                src={heroEnterpriseImg}
+                width={1536}
+                height={1024}
+                alt="Pelanggan menggunakan antrean ponsel di area layanan cabang"
+                fetchPriority="high"
+                className="w-full aspect-[1.21] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          </HeroReveal>
         </div>
       </section>
 
@@ -137,7 +145,7 @@ export default function ExaqueEnterprise() {
         className="py-16 lg:py-24 bg-white scroll-mt-32"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-10 lg:mb-12">
+          <Reveal className="max-w-[680px] mb-10 lg:mb-12">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Seluruh perjalanan pelanggan dalam satu sistem.
             </h2>
@@ -146,22 +154,25 @@ export default function ExaqueEnterprise() {
               kedatangan hingga setelah layanan selesai. Setiap interaksi
               menjadi bagian dari alur yang dapat dikelola dan diukur.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {JOURNEY_STEPS.map((item) => (
-              <article
+              <StaggerItem
                 key={item.step}
-                className="rounded-[8px] border border-line-2027 overflow-hidden bg-white flex flex-col"
+                as="article"
+                className="group rounded-[8px] border border-line-2027 overflow-hidden bg-white hover:border-maroon/35 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-all duration-200 flex flex-col"
               >
-                <img
-                  src={item.img}
-                  width={768}
-                  height={512}
-                  alt={item.alt}
-                  loading="lazy"
-                  className="w-full aspect-[3/2] object-cover block"
-                />
+                <div className="overflow-hidden">
+                  <img
+                    src={item.img}
+                    width={768}
+                    height={512}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="w-full aspect-[3/2] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
                 <div className="p-6 flex-1">
                   <span className="inline-block text-[12px] font-bold uppercase tracking-[0.09em] text-maroon mb-2">
                     {item.step}
@@ -183,14 +194,9 @@ export default function ExaqueEnterprise() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
-
-          <p className="mt-4 text-[12px] text-[#706b70]">
-            Ilustrasi tahapan perjalanan pelanggan, bukan dokumentasi lokasi
-            klien.
-          </p>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -200,7 +206,7 @@ export default function ExaqueEnterprise() {
         className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027 scroll-mt-32"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-12">
+          <Reveal className="max-w-[680px] mb-12">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Fitur yang mengikuti kebutuhan layanan Anda.
             </h2>
@@ -209,14 +215,14 @@ export default function ExaqueEnterprise() {
               konfigurasi cabang, dan prioritas institusi. Tidak semua cabang
               membutuhkan konfigurasi yang sama.
             </p>
-          </div>
+          </Reveal>
 
           {/* Group 1: Connected */}
           <div
             id="connected"
             className="grid grid-cols-1 lg:grid-cols-[0.85fr_2fr] gap-6 lg:gap-10 pb-10 mb-10 border-b border-line-2027"
           >
-            <div>
+            <Reveal>
               <h3 className="text-[22px] font-extrabold tracking-[-0.03em] text-maroon mb-2">
                 Connected
               </h3>
@@ -224,12 +230,13 @@ export default function ExaqueEnterprise() {
                 Hubungkan pelanggan, petugas, dan perangkat layanan dalam alur
                 antrean yang tertata.
               </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            </Reveal>
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {ENTERPRISE_CONNECTED_FEATURES.map((f) => (
-                <article
+                <StaggerItem
                   key={f.title}
-                  className="p-6 rounded-[8px] bg-white border border-line-2027"
+                  as="article"
+                  className="p-6 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_10px_26px_rgba(33,31,35,0.06)] transition-all duration-200"
                 >
                   <h4 className="text-[16.5px] font-extrabold text-ink mb-2">
                     {f.title}
@@ -237,14 +244,14 @@ export default function ExaqueEnterprise() {
                   <p className="text-[14.5px] leading-[1.7] text-ink-secondary">
                     {f.desc}
                   </p>
-                </article>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
 
           {/* Group 2: Perjalanan pelanggan */}
           <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_2fr] gap-6 lg:gap-10">
-            <div>
+            <Reveal>
               <h3 className="text-[22px] font-extrabold tracking-[-0.03em] text-maroon mb-2">
                 Perjalanan pelanggan
               </h3>
@@ -252,12 +259,13 @@ export default function ExaqueEnterprise() {
                 Lengkapi alur layanan sesuai kebutuhan, dari perencanaan
                 kunjungan hingga komunikasi pascalayanan.
               </p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            </Reveal>
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {ENTERPRISE_JOURNEY_FEATURES.map((f) => (
-                <article
+                <StaggerItem
                   key={f.title}
-                  className="p-6 rounded-[8px] bg-white border border-line-2027"
+                  as="article"
+                  className="p-6 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_10px_26px_rgba(33,31,35,0.06)] transition-all duration-200"
                 >
                   <h4 className="text-[16.5px] font-extrabold text-ink mb-2">
                     {f.title}
@@ -265,9 +273,9 @@ export default function ExaqueEnterprise() {
                   <p className="text-[14.5px] leading-[1.7] text-ink-secondary">
                     {f.desc}
                   </p>
-                </article>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
 
           <p className="mt-8 text-[13px] text-ink-secondary">
@@ -284,7 +292,7 @@ export default function ExaqueEnterprise() {
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-8 lg:gap-12 items-end mb-10">
-            <div>
+            <Reveal>
               <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-rose-2027/85 mb-4">
                 Measured · Customer Journey Management &amp; Branch Intelligence
               </p>
@@ -296,9 +304,12 @@ export default function ExaqueEnterprise() {
                 perbaikan, dan manfaatkan data perjalanan pelanggan untuk
                 mengevaluasi kinerja operasional.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="p-6 rounded-[8px] bg-white/[0.08] border border-white/15">
+            <Reveal
+              delay={0.12}
+              className="p-6 rounded-[8px] bg-white/[0.08] border border-white/15"
+            >
               <strong className="block text-[17px] font-extrabold text-white mb-2">
                 Lebih dari sekadar laporan statistik.
               </strong>
@@ -307,11 +318,11 @@ export default function ExaqueEnterprise() {
                 di jaringan cabang melalui informasi yang relevan untuk evaluasi
                 dan pengambilan keputusan.
               </p>
-            </div>
+            </Reveal>
           </div>
 
-          {/* Dashboard Simulation */}
-          <figure className="mb-10">
+          {/* Dashboard Visual */}
+          <Reveal className="mb-10">
             <div className="rounded-[8px] overflow-hidden bg-white shadow-[0_18px_48px_rgba(0,0,0,0.28)]">
               <picture>
                 <source media="(max-width: 740px)" srcSet={biDashMobileImg} />
@@ -320,25 +331,20 @@ export default function ExaqueEnterprise() {
                   width={1480}
                   height={900}
                   loading="lazy"
-                  alt="Dashboard ilustratif: volume kunjungan 2.400, rata-rata waktu tunggu tujuh menit, 86 persen dalam contoh target, empat cabang."
+                  alt="Branch Performance Dashboard Exaque"
                   className="w-full h-auto block"
                 />
               </picture>
             </div>
-            <figcaption className="mt-3 text-[12px] leading-[1.6] text-white/70">
-              Simulasi visual Branch Performance Dashboard — bukan data klien,
-              bukan screenshot perangkat lunak aktual. Indikator, target,
-              cakupan, dan ketersediaan dashboard mengikuti konfigurasi serta
-              data yang tersedia.
-            </figcaption>
-          </figure>
+          </Reveal>
 
           {/* 4 BI Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
             {ENTERPRISE_BI_CARDS.map((card) => (
-              <article
+              <StaggerItem
                 key={card.title}
-                className="p-6 rounded-[8px] bg-white/[0.07] border border-white/15 flex flex-col justify-between"
+                as="article"
+                className="p-6 rounded-[8px] bg-white/[0.07] hover:bg-white/[0.11] border border-white/15 transition-colors duration-200 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="text-[18px] font-extrabold text-white mb-2">
@@ -354,30 +360,36 @@ export default function ExaqueEnterprise() {
                 <p className="mt-4 pt-3 border-t border-white/15 text-[12.5px] text-white/65">
                   {card.detail}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           {/* BI CTA */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-12 mb-12 border-b border-white/15">
+          <Reveal className="flex flex-col sm:flex-row sm:items-center gap-4 pb-12 mb-12 border-b border-white/15">
             <a
               href="#kontak"
-              className="inline-flex items-center justify-center gap-3 min-h-[50px] px-6 py-3 rounded-[4px] bg-white hover:bg-rose-2027 text-wine-dark text-[14px] font-bold transition-colors no-underline shrink-0"
+              className="group inline-flex items-center justify-center gap-3 min-h-[50px] px-6 py-3 rounded-[4px] bg-white hover:bg-rose-2027 text-wine-dark text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline shrink-0"
             >
-              <span>Diskusikan kebutuhan Branch Intelligence →</span>
+              <span>Diskusikan kebutuhan Branch Intelligence</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
             <p className="text-[13.5px] leading-[1.6] text-white/75">
               Cakupan analisis disesuaikan dengan kebutuhan institusi,
               konfigurasi sistem, dan kualitas data yang tersedia.
             </p>
-          </div>
+          </Reveal>
 
           {/* Measurement Flow Diagram */}
-          <figure>
-            <figcaption className="text-[17px] font-bold text-white mb-4">
+          <Reveal>
+            <p className="text-[17px] font-bold text-white mb-4">
               Bagaimana data perjalanan pelanggan membantu evaluasi kinerja
               cabang?
-            </figcaption>
+            </p>
             <div className="rounded-[8px] overflow-hidden bg-white p-3 sm:p-5">
               <picture>
                 <source
@@ -389,15 +401,12 @@ export default function ExaqueEnterprise() {
                   width={1440}
                   height={340}
                   loading="lazy"
-                  alt="Diagram: Interaksi pelanggan menjadi data layanan, kemudian digunakan untuk evaluasi indikator dan prioritas perbaikan kinerja."
+                  alt="Diagram alur pengukuran dalam Customer Journey Management"
                   className="w-full h-auto block"
                 />
               </picture>
             </div>
-            <p className="mt-3 text-[12px] text-white/70">
-              Ilustrasi alur pengukuran dalam Customer Journey Management.
-            </p>
-          </figure>
+          </Reveal>
         </div>
       </section>
 
@@ -407,7 +416,7 @@ export default function ExaqueEnterprise() {
         className="py-16 lg:py-24 bg-white scroll-mt-32"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[700px] mb-10">
+          <Reveal className="max-w-[700px] mb-10">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Disesuaikan dengan jaringan cabang Anda.
             </h2>
@@ -417,13 +426,14 @@ export default function ExaqueEnterprise() {
               multifinance, asuransi, dan telekomunikasi, dengan fleksibilitas
               untuk berkembang sesuai kebutuhan.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {ENTERPRISE_CONFIGS.map((cfg) => (
-              <article
+              <StaggerItem
                 key={cfg.title}
-                className="p-6 rounded-[8px] border border-line-2027 bg-soft-2027"
+                as="article"
+                className="p-6 rounded-[8px] border border-line-2027 bg-soft-2027 hover:border-maroon/35 hover:bg-white hover:shadow-[0_10px_26px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
                 <h3 className="text-[19px] font-extrabold text-ink mb-2.5">
                   {cfg.title}
@@ -431,9 +441,9 @@ export default function ExaqueEnterprise() {
                 <p className="text-[15px] leading-[1.7] text-ink-secondary">
                   {cfg.desc}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           <p className="mt-6 text-[13.5px] text-ink-secondary">
             Detail arsitektur, kompatibilitas, kapasitas, keamanan, dan dukungan
@@ -442,9 +452,15 @@ export default function ExaqueEnterprise() {
           <p className="mt-4">
             <a
               href="#kontak"
-              className="inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              className="group inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
-              Diskusikan konfigurasi yang tepat →
+              <span>Diskusikan konfigurasi yang tepat</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
           </p>
         </div>
@@ -456,12 +472,17 @@ export default function ExaqueEnterprise() {
         className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027 scroll-mt-32"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink mb-8">
-            Pilih cara yang sesuai untuk bisnis Anda.
-          </h2>
+          <Reveal>
+            <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink mb-8">
+              Pilih cara yang sesuai untuk bisnis Anda.
+            </h2>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article className="p-7 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <StaggerItem
+              as="article"
+              className="p-7 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_12px_30px_rgba(33,31,35,0.06)] transition-all duration-200 flex flex-col justify-between"
+            >
               <div>
                 <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-3">
                   Managed Services
@@ -481,13 +502,22 @@ export default function ExaqueEnterprise() {
               </div>
               <Link
                 to="/solusi/managed-services"
-                className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+                className="group mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
               >
-                Pelajari Managed Services →
+                <span>Pelajari Managed Services</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
-            </article>
+            </StaggerItem>
 
-            <article className="p-7 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between">
+            <StaggerItem
+              as="article"
+              className="p-7 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_12px_30px_rgba(33,31,35,0.06)] transition-all duration-200 flex flex-col justify-between"
+            >
               <div>
                 <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-3">
                   AntrePintar
@@ -503,12 +533,18 @@ export default function ExaqueEnterprise() {
               </div>
               <Link
                 to="/produk/antrepintar"
-                className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+                className="group mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
               >
-                Jelajahi AntrePintar →
+                <span>Jelajahi AntrePintar</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
-            </article>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -521,7 +557,7 @@ export default function ExaqueEnterprise() {
 
       {/* 8. Contact CTA */}
       <section id="kontak" className="py-16 bg-ink text-white scroll-mt-32">
-        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <Reveal className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-[640px]">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-white">
               Temukan konfigurasi Exaque Enterprise yang tepat.
@@ -535,10 +571,13 @@ export default function ExaqueEnterprise() {
           <div className="flex flex-wrap items-center gap-5">
             <Link
               to="/kontak"
-              className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-colors no-underline"
+              className="group inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(169,2,58,0.35)] no-underline"
             >
               <span>Minta demo &amp; konsultasi</span>
-              <span aria-hidden="true" className="text-[18px] leading-none">
+              <span
+                aria-hidden="true"
+                className="text-[18px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+              >
                 →
               </span>
             </Link>
@@ -549,7 +588,7 @@ export default function ExaqueEnterprise() {
               info@exaque.com
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

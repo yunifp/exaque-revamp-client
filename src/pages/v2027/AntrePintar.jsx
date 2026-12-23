@@ -4,6 +4,12 @@ import SEOMeta from "../../components/common/SEOMeta";
 import ProductSectionNav from "../../components/v2027/ProductSectionNav";
 import FaqAccordion2027 from "../../components/v2027/FaqAccordion2027";
 import {
+  HeroReveal,
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "../../components/v2027/Motion2027";
+import {
   ANTREPINTAR_COMPONENTS,
   ANTREPINTAR_DEPLOY_TABLE,
   ANTREPINTAR_FAQS,
@@ -23,7 +29,7 @@ const STEPS = [
     desc: "Pilih layanan melalui kios di cabang atau gunakan ponsel dengan Pintar Mobile pada penerapan Managed Services.",
     tags: ["Kios tiket", "Pintar Mobile*"],
     img: step1Img,
-    alt: "Ilustrasi pelanggan memindai QR untuk mengambil nomor lewat ponsel",
+    alt: "Pelanggan memindai QR untuk mengambil nomor lewat ponsel",
   },
   {
     number: "Langkah 2",
@@ -31,7 +37,7 @@ const STEPS = [
     desc: "Monitor menampilkan nomor dan konter tujuan, disertai panggilan suara sesuai konfigurasi.",
     tags: ["Monitor", "Panggilan suara"],
     img: step2Img,
-    alt: "Ilustrasi pelanggan menunggu dengan monitor panggilan antrean",
+    alt: "Pelanggan menunggu dengan monitor panggilan antrean",
   },
   {
     number: "Langkah 3",
@@ -39,7 +45,7 @@ const STEPS = [
     desc: "Petugas memanggil nomor dan mengelola proses layanan melalui Pintar Counter berbasis browser.",
     tags: ["Pintar Counter"],
     img: step3Img,
-    alt: "Ilustrasi petugas konter melayani pelanggan menggunakan komputer",
+    alt: "Petugas konter melayani pelanggan menggunakan komputer",
   },
 ];
 
@@ -56,7 +62,7 @@ export default function AntrePintar() {
       {/* 1. Product Hero */}
       <section className="bg-soft-2027 overflow-hidden">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[1fr_1.07fr] items-center gap-10 lg:gap-[54px]">
-          <div className="min-w-0">
+          <HeroReveal className="min-w-0">
             <p className="text-[13px] font-semibold text-ink-secondary mb-4 flex items-center gap-2 flex-wrap">
               <Link to="/" className="hover:text-maroon transition-colors">
                 Beranda
@@ -80,35 +86,37 @@ export default function AntrePintar() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#kontak"
-                className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-colors no-underline"
+                className="group inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(169,2,58,0.22)] no-underline"
               >
                 <span>Ajukan pilot satu cabang</span>
-                <span aria-hidden="true" className="text-[18px] leading-none">
+                <span
+                  aria-hidden="true"
+                  className="text-[18px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+                >
                   →
                 </span>
               </a>
               <a
                 href="#penerapan"
-                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-colors no-underline"
+                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline"
               >
                 Bandingkan cara penerapan
               </a>
             </div>
-          </div>
+          </HeroReveal>
 
-          <figure className="min-w-0">
-            <img
-              src={heroAntrePintarImg}
-              width={768}
-              height={512}
-              alt="Ilustrasi pelanggan mengambil tiket antrean dari kios di cabang layanan"
-              fetchPriority="high"
-              className="w-full aspect-[1.21] object-cover rounded-[8px] block"
-            />
-            <figcaption className="text-[11px] mt-2 text-[#706b70] text-right">
-              Ilustrasi konsep penggunaan kios antrean di cabang.
-            </figcaption>
-          </figure>
+          <HeroReveal delay={0.14} direction="right" className="min-w-0">
+            <div className="overflow-hidden rounded-[8px] shadow-[0_14px_34px_rgba(33,31,35,0.08)] group">
+              <img
+                src={heroAntrePintarImg}
+                width={768}
+                height={512}
+                alt="Pelanggan mengambil tiket antrean dari kios di cabang layanan"
+                fetchPriority="high"
+                className="w-full aspect-[1.21] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          </HeroReveal>
         </div>
       </section>
 
@@ -118,7 +126,7 @@ export default function AntrePintar() {
       {/* 2. Cara Kerja (3 Langkah) */}
       <section id="cara-kerja" className="py-16 lg:py-24 bg-white scroll-mt-32">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-10 lg:mb-12">
+          <Reveal className="max-w-[680px] mb-10 lg:mb-12">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Tiga langkah, dari datang sampai dilayani.
             </h2>
@@ -126,22 +134,25 @@ export default function AntrePintar() {
               Alur sederhana yang mudah dipahami pelanggan dan petugas, dengan
               pilihan kanal antrean sesuai model penerapan.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {STEPS.map((step) => (
-              <article
+              <StaggerItem
                 key={step.number}
-                className="rounded-[8px] border border-line-2027 overflow-hidden bg-white flex flex-col"
+                as="article"
+                className="group rounded-[8px] border border-line-2027 overflow-hidden bg-white hover:border-maroon/35 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-all duration-200 flex flex-col"
               >
-                <img
-                  src={step.img}
-                  width={768}
-                  height={512}
-                  alt={step.alt}
-                  loading="lazy"
-                  className="w-full aspect-[3/2] object-cover block"
-                />
+                <div className="overflow-hidden">
+                  <img
+                    src={step.img}
+                    width={768}
+                    height={512}
+                    alt={step.alt}
+                    loading="lazy"
+                    className="w-full aspect-[3/2] object-cover block transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <p className="text-[12px] font-bold uppercase tracking-[0.09em] text-maroon mb-2">
@@ -165,14 +176,13 @@ export default function AntrePintar() {
                     ))}
                   </div>
                 </div>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           <p className="mt-4 text-[12px] text-[#706b70]">
             *Pintar Mobile tersedia melalui opsi Managed Services sesuai
-            konfigurasi. Foto merupakan ilustrasi konsep, bukan dokumentasi
-            lokasi klien.
+            konfigurasi.
           </p>
         </div>
       </section>
@@ -183,7 +193,7 @@ export default function AntrePintar() {
         className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027 scroll-mt-32"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
-          <div className="min-w-0">
+          <Reveal className="min-w-0">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Komponen AntrePintar.
             </h2>
@@ -192,27 +202,24 @@ export default function AntrePintar() {
               hingga pemanggilan di konter, tanpa harus menggunakan fitur yang
               belum dibutuhkan.
             </p>
-            <figure className="mt-7">
+            <div className="mt-7 overflow-hidden rounded-[8px] border border-line-2027 shadow-sm group">
               <img
                 src={monitorExampleImg}
                 width={1200}
                 height={670}
                 loading="lazy"
-                alt="Contoh monitor antrean: nomor A017 dipanggil ke Konter 3, dan daftar panggilan terakhir"
-                className="w-full h-auto rounded-[8px] border border-line-2027 shadow-sm block"
+                alt="Contoh monitor antrean: nomor A017 dipanggil ke Konter 3"
+                className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
               />
-              <figcaption className="mt-2.5 text-[12px] text-[#706b70]">
-                Ilustrasi tampilan monitor antrean, bukan screenshot produk atau
-                data pelanggan aktual.
-              </figcaption>
-            </figure>
-          </div>
+            </div>
+          </Reveal>
 
-          <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <StaggerGrid className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {ANTREPINTAR_COMPONENTS.map((comp) => (
-              <article
+              <StaggerItem
                 key={comp.title}
-                className="p-5 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between"
+                as="article"
+                className="p-5 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_10px_26px_rgba(33,31,35,0.06)] transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="text-[17px] font-extrabold text-ink mb-2">
@@ -225,16 +232,16 @@ export default function AntrePintar() {
                 <small className="mt-4 block text-[12px] font-semibold text-maroon">
                   {comp.badge}
                 </small>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* 4. Cara Penerapan (Stand-alone vs Managed Services) */}
       <section id="penerapan" className="py-16 lg:py-24 bg-white scroll-mt-32">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[700px] mb-10">
+          <Reveal className="max-w-[700px] mb-10">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Stand-alone atau Managed Services?
             </h2>
@@ -243,10 +250,13 @@ export default function AntrePintar() {
               infrastruktur, dan kebutuhan dukungan operasional sebelum
               menentukan model penerapan.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <article className="p-7 rounded-[8px] border border-line-2027 bg-soft-2027">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <StaggerItem
+              as="article"
+              className="p-7 rounded-[8px] border border-line-2027 bg-soft-2027 hover:border-maroon/35 hover:shadow-[0_10px_26px_rgba(33,31,35,0.06)] transition-all duration-200"
+            >
               <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-2.5">
                 Stand-alone
               </p>
@@ -258,9 +268,12 @@ export default function AntrePintar() {
                 monitor, panggilan suara, dan aplikasi konter yang berjalan
                 lokal.
               </p>
-            </article>
+            </StaggerItem>
 
-            <article className="p-7 rounded-[8px] border border-maroon/30 bg-rose-2027/50">
+            <StaggerItem
+              as="article"
+              className="p-7 rounded-[8px] border border-maroon/30 bg-rose-2027/50 hover:border-maroon/50 hover:shadow-[0_10px_26px_rgba(169,2,58,0.08)] transition-all duration-200"
+            >
               <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-2.5">
                 Managed Services
               </p>
@@ -271,11 +284,11 @@ export default function AntrePintar() {
                 Untuk kebutuhan pengelolaan infrastruktur dan dukungan dari
                 Exaque, dengan opsi antrean ponsel melalui Pintar Mobile.
               </p>
-            </article>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
 
           {/* Comparison Table */}
-          <div className="rounded-[8px] border border-line-2027 bg-white p-5 sm:p-6">
+          <Reveal className="rounded-[8px] border border-line-2027 bg-white p-5 sm:p-6 shadow-[0_6px_22px_rgba(33,31,35,0.04)]">
             <div
               className="overflow-x-auto"
               tabIndex={0}
@@ -300,7 +313,10 @@ export default function AntrePintar() {
                 </thead>
                 <tbody className="divide-y divide-line-2027 text-ink-secondary">
                   {ANTREPINTAR_DEPLOY_TABLE.map((row) => (
-                    <tr key={row.aspect}>
+                    <tr
+                      key={row.aspect}
+                      className="hover:bg-soft-2027/70 transition-colors"
+                    >
                       <td className="py-3.5 pr-4 font-semibold text-ink align-top">
                         {row.aspect}
                       </td>
@@ -319,7 +335,7 @@ export default function AntrePintar() {
               Perubahan model penerapan dapat didiskusikan setelah evaluasi
               perangkat, lisensi, dan infrastruktur cabang.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -329,7 +345,7 @@ export default function AntrePintar() {
         className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027 scroll-mt-32"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[700px] mb-10">
+          <Reveal className="max-w-[700px] mb-10">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               AntrePintar atau Exaque Enterprise?
             </h2>
@@ -338,10 +354,13 @@ export default function AntrePintar() {
               sistem yang sesuai dengan kebutuhan layanan dan skala operasional
               Anda.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article className="p-7 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <StaggerItem
+              as="article"
+              className="p-7 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_12px_30px_rgba(33,31,35,0.06)] transition-all duration-200 flex flex-col justify-between"
+            >
               <div>
                 <h3 className="text-[22px] font-extrabold text-ink mb-2">
                   AntrePintar
@@ -370,13 +389,22 @@ export default function AntrePintar() {
               </div>
               <a
                 href="#kontak"
-                className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+                className="group mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
               >
-                Diskusikan AntrePintar →
+                <span>Diskusikan AntrePintar</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </a>
-            </article>
+            </StaggerItem>
 
-            <article className="p-7 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between">
+            <StaggerItem
+              as="article"
+              className="p-7 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_12px_30px_rgba(33,31,35,0.06)] transition-all duration-200 flex flex-col justify-between"
+            >
               <div>
                 <h3 className="text-[22px] font-extrabold text-ink mb-2">
                   Exaque Enterprise
@@ -407,12 +435,18 @@ export default function AntrePintar() {
               </div>
               <Link
                 to="/produk/exaque-enterprise"
-                className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+                className="group mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
               >
-                Diskusikan Exaque Enterprise →
+                <span>Diskusikan Exaque Enterprise</span>
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
-            </article>
-          </div>
+            </StaggerItem>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -428,7 +462,7 @@ export default function AntrePintar() {
         id="kontak"
         className="py-16 bg-wine-dark text-white scroll-mt-32"
       >
-        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <Reveal className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-[640px]">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-white">
               Mulai dari satu cabang.
@@ -443,21 +477,30 @@ export default function AntrePintar() {
           <div className="flex flex-wrap items-center gap-5">
             <Link
               to="/kontak"
-              className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-white hover:bg-rose-2027 text-wine-dark text-[14px] font-bold transition-colors no-underline"
+              className="group inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-white hover:bg-rose-2027 text-wine-dark text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline"
             >
               <span>Ajukan pilot</span>
-              <span aria-hidden="true" className="text-[18px] leading-none">
+              <span
+                aria-hidden="true"
+                className="text-[18px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+              >
                 →
               </span>
             </Link>
             <Link
               to="/solusi/managed-services"
-              className="text-[14px] font-bold text-white/90 hover:text-white hover:underline underline-offset-4"
+              className="group inline-flex items-center gap-2 text-[14px] font-bold text-white/90 hover:text-white hover:underline underline-offset-4"
             >
-              Pelajari Managed Services →
+              <span>Pelajari Managed Services</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

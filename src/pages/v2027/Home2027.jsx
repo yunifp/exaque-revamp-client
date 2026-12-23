@@ -3,6 +3,12 @@ import { Link } from "react-router-dom";
 import SEOMeta from "../../components/common/SEOMeta";
 import FaqAccordion2027 from "../../components/v2027/FaqAccordion2027";
 import {
+  HeroReveal,
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "../../components/v2027/Motion2027";
+import {
   HOME_FAQS,
   HOME_MANAGED_TABLE,
   HOME_MEASURED_ITEMS,
@@ -59,7 +65,7 @@ export default function Home2027() {
       {/* 1. Hero Section */}
       <section className="bg-soft-2027 overflow-hidden">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[1fr_1.07fr] items-center gap-10 lg:gap-[54px]">
-          <div className="min-w-0">
+          <HeroReveal className="min-w-0">
             <h1 className="text-[clamp(34px,3.82vw,56px)] font-extrabold leading-[1.14] tracking-[-0.045em] text-ink">
               <span className="block">Sistem antrean andal.</span>
               <span className="block">Kinerja cabang terukur.</span>
@@ -73,33 +79,35 @@ export default function Home2027() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="#solusi"
-                className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-colors no-underline"
+                className="group inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(169,2,58,0.22)] no-underline"
               >
                 <span>Temukan solusi Anda</span>
-                <span aria-hidden="true" className="text-[18px] leading-none">
+                <span
+                  aria-hidden="true"
+                  className="text-[18px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+                >
                   →
                 </span>
               </a>
               <a
                 href="#kontak"
-                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-colors no-underline"
+                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 no-underline"
               >
                 Diskusikan kebutuhan
               </a>
             </div>
-          </div>
+          </HeroReveal>
 
-          <figure className="min-w-0">
-            <img
-              src={heroVisualImg}
-              alt="Ilustrasi pengunjung memperoleh nomor antrean melalui ponsel di area layanan cabang"
-              fetchPriority="high"
-              className="w-full aspect-[1.21] object-cover object-[52%_center] rounded-[8px] block"
-            />
-            <figcaption className="text-[11px] mt-2 text-[#706b70] text-right">
-              Ilustrasi konsep antrean ponsel
-            </figcaption>
-          </figure>
+          <HeroReveal delay={0.14} direction="right" className="min-w-0">
+            <div className="overflow-hidden rounded-[8px] shadow-[0_14px_34px_rgba(33,31,35,0.08)] group">
+              <img
+                src={heroVisualImg}
+                alt="Pengunjung memperoleh nomor antrean melalui ponsel di area layanan cabang"
+                fetchPriority="high"
+                className="w-full aspect-[1.21] object-cover object-[52%_center] block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+          </HeroReveal>
         </div>
       </section>
 
@@ -122,7 +130,7 @@ export default function Home2027() {
                     src={logo.src}
                     alt={dupIdx === 0 ? logo.alt : ""}
                     loading="lazy"
-                    className="h-9 sm:h-10 lg:h-11 w-auto max-w-[155px] object-contain shrink-0 opacity-90 hover:opacity-100 transition-opacity"
+                    className="h-9 sm:h-10 lg:h-11 w-auto max-w-[155px] object-contain shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
                   />
                 ))}
               </div>
@@ -134,7 +142,7 @@ export default function Home2027() {
       {/* 3. Pillars: Connected / Measured / Managed */}
       <section id="solusi" className="py-16 lg:py-24 bg-white scroll-mt-24">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-11 mb-10 lg:mb-11">
+          <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-11 mb-10 lg:mb-11">
             <h2 className="text-[clamp(28px,3.35vw,46px)] font-extrabold tracking-[-0.045em] leading-[1.14] text-ink">
               Apa yang Anda butuhkan?
             </h2>
@@ -142,13 +150,14 @@ export default function Home2027() {
               Tentukan kebutuhan Anda hari ini. Kembangkan solusi ketika bisnis
               Anda membutuhkannya.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {HOME_PILLARS.map((pillar) => (
-              <article
+              <StaggerItem
                 key={pillar.title}
-                className="flex flex-col justify-between p-7 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-[0_10px_28px_rgba(33,31,35,0.06)] transition-all"
+                as="article"
+                className="flex flex-col justify-between p-7 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-colors transition-shadow duration-200"
               >
                 <div>
                   <h3 className="text-[22px] font-extrabold tracking-[-0.03em] text-maroon mb-2.5">
@@ -163,24 +172,31 @@ export default function Home2027() {
                 </div>
                 <Link
                   to={pillar.to}
-                  className="mt-6 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+                  className="group mt-6 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
                 >
                   <span>{pillar.cta}</span>
-                  <span aria-hidden="true">→</span>
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
                 </Link>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
-          <p className="mt-8 text-[15px] text-ink-secondary">
-            Belum yakin solusi yang tepat?{" "}
-            <a
-              href="#kontak"
-              className="font-bold text-maroon hover:underline underline-offset-4 inline-flex items-center gap-1.5"
-            >
-              Mari diskusikan kebutuhan Anda →
-            </a>
-          </p>
+          <Reveal delay={0.12}>
+            <p className="mt-8 text-[15px] text-ink-secondary">
+              Belum yakin solusi yang tepat?{" "}
+              <a
+                href="#kontak"
+                className="font-bold text-maroon hover:underline underline-offset-4 inline-flex items-center gap-1.5"
+              >
+                Mari diskusikan kebutuhan Anda →
+              </a>
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -190,7 +206,7 @@ export default function Home2027() {
         className="py-16 lg:py-20 bg-wine-dark text-white scroll-mt-24"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-14 items-center">
-          <div className="min-w-0">
+          <Reveal className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-rose-2027/85 mb-4">
               Studi kasus · Indosat Ooredoo Hutchison
             </p>
@@ -203,19 +219,24 @@ export default function Home2027() {
             </p>
             <Link
               to="/blog/tiga-tahun-seluruh-gerai-nol-insiden-mobile-ticket-di-jaringan-layanan-nasional"
-              className="mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-white hover:underline underline-offset-4"
+              className="group mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-white hover:underline underline-offset-4"
             >
               <span>Baca studi kasus</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </Link>
-          </div>
+          </Reveal>
 
           <div className="min-w-0">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {HOME_METRICS.map((m) => (
-                <div
+                <StaggerItem
                   key={m.value}
-                  className="p-5 rounded-[8px] bg-white/[0.07] border border-white/15"
+                  className="p-5 rounded-[8px] bg-white/[0.07] hover:bg-white/[0.11] border border-white/15 transition-colors duration-200"
                 >
                   <strong className="block text-[34px] lg:text-[38px] font-extrabold tracking-[-0.04em] leading-none text-white">
                     {m.value}
@@ -223,9 +244,9 @@ export default function Home2027() {
                   <p className="mt-3 text-[13.5px] leading-[1.55] text-white/80">
                     {m.desc}
                   </p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
             <p className="mt-4 text-[12px] leading-[1.6] text-white/65">
               *Mengacu pada periode laporan studi kasus, tidak mencakup gangguan
               jaringan atau infrastruktur di luar aplikasi.
@@ -237,7 +258,7 @@ export default function Home2027() {
       {/* 5. Measured · Customer Journey Management */}
       <section id="measured" className="py-16 lg:py-24 bg-white scroll-mt-24">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
-          <div className="min-w-0">
+          <Reveal className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-4">
               Measured · Customer Journey Management
             </p>
@@ -251,18 +272,24 @@ export default function Home2027() {
             </p>
             <a
               href="#kontak"
-              className="mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              className="group mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
               <span>Diskusikan Customer Journey Management</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
-          </div>
+          </Reveal>
 
-          <div className="min-w-0 grid gap-5">
+          <StaggerGrid className="min-w-0 grid gap-5">
             {HOME_MEASURED_ITEMS.map((item) => (
-              <article
+              <StaggerItem
                 key={item.title}
-                className="p-6 rounded-[8px] border border-line-2027 bg-soft-2027"
+                as="article"
+                className="p-6 rounded-[8px] border border-line-2027 bg-soft-2027 hover:border-maroon/35 hover:bg-white hover:shadow-[0_10px_28px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
                 <h3 className="text-[19px] font-extrabold tracking-[-0.025em] text-ink mb-2">
                   {item.title}
@@ -270,9 +297,9 @@ export default function Home2027() {
                 <p className="text-[15px] leading-[1.7] text-ink-secondary">
                   {item.desc}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -282,7 +309,7 @@ export default function Home2027() {
         className="py-16 lg:py-24 bg-soft-2027 scroll-mt-24"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-10 lg:gap-14 items-start">
-          <div className="min-w-0">
+          <Reveal className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-4">
               Managed · Managed Services
             </p>
@@ -298,14 +325,22 @@ export default function Home2027() {
             </p>
             <Link
               to="/solusi/managed-services"
-              className="mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              className="group mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
               <span>Pelajari model layanan</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="min-w-0 bg-white border border-line-2027 rounded-[8px] p-5 sm:p-6">
+          <Reveal
+            delay={0.12}
+            className="min-w-0 bg-white border border-line-2027 rounded-[8px] p-5 sm:p-6 shadow-[0_6px_22px_rgba(33,31,35,0.04)]"
+          >
             <h3 className="text-[18px] font-extrabold text-ink mb-4">
               Pilihan model pengelolaan
             </h3>
@@ -336,7 +371,10 @@ export default function Home2027() {
                 </thead>
                 <tbody className="divide-y divide-line-2027 text-ink-secondary">
                   {HOME_MANAGED_TABLE.map((row) => (
-                    <tr key={row.aspect}>
+                    <tr
+                      key={row.aspect}
+                      className="hover:bg-soft-2027/70 transition-colors"
+                    >
                       <td className="py-3 pr-3 font-semibold text-ink">
                         {row.aspect}
                       </td>
@@ -354,14 +392,14 @@ export default function Home2027() {
               Perbandingan bersifat umum. Cakupan, investasi, biaya, dan SLA
               mengikuti konfigurasi serta kontrak.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 7. Industries */}
       <section id="industri" className="py-16 lg:py-24 bg-white scroll-mt-24">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-10 lg:mb-12">
+          <Reveal className="max-w-[680px] mb-10 lg:mb-12">
             <h2 className="text-[clamp(28px,3.35vw,46px)] font-extrabold tracking-[-0.045em] leading-[1.14] text-ink">
               Beragam industri, satu fokus: layanan yang lebih baik.
             </h2>
@@ -369,13 +407,14 @@ export default function Home2027() {
               Solusi yang menyesuaikan karakteristik dan kebutuhan setiap
               jaringan cabang.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {HOME_SECTORS.map((sector) => (
-              <article
+              <StaggerItem
                 key={sector.title}
-                className="p-6 rounded-[8px] border border-line-2027 bg-white flex flex-col justify-between"
+                as="article"
+                className="p-6 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/35 hover:shadow-[0_12px_28px_rgba(33,31,35,0.06)] transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   <h3 className="text-[19px] font-extrabold tracking-[-0.025em] text-ink mb-2">
@@ -388,15 +427,20 @@ export default function Home2027() {
                 {sector.to && (
                   <Link
                     to={sector.to}
-                    className="mt-4 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+                    className="group mt-4 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
                   >
                     <span>{sector.cta}</span>
-                    <span aria-hidden="true">→</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
                   </Link>
                 )}
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -406,7 +450,7 @@ export default function Home2027() {
         className="py-16 lg:py-24 bg-soft-2027 scroll-mt-24"
       >
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
-          <div className="min-w-0">
+          <Reveal className="min-w-0">
             <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Keamanan dan kesinambungan sistem.
             </h2>
@@ -416,18 +460,23 @@ export default function Home2027() {
             </p>
             <a
               href="#kontak"
-              className="mt-7 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              className="group mt-7 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
               <span>Diskusikan dengan tim teknis kami</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
-          </div>
+          </Reveal>
 
-          <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <StaggerGrid className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-5">
             {HOME_SECURITY_ITEMS.map((item) => (
-              <div
+              <StaggerItem
                 key={item.title}
-                className="p-6 rounded-[8px] bg-white border border-line-2027"
+                className="p-6 rounded-[8px] bg-white border border-line-2027 hover:border-maroon/35 hover:shadow-[0_10px_26px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
                 <h3 className="text-[17px] font-extrabold text-ink mb-2">
                   {item.title}
@@ -435,28 +484,30 @@ export default function Home2027() {
                 <p className="text-[14.5px] leading-[1.7] text-ink-secondary">
                   {item.desc}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* 9. About / Founder Podcast */}
       <section id="tentang" className="py-16 lg:py-24 bg-white scroll-mt-24">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[1.12fr_1fr] gap-10 lg:gap-14 items-center">
-          <video
-            controls
-            playsInline
-            preload="none"
-            poster={podcastPoster}
-            aria-label="Podcast founder Exaque"
-            className="w-full aspect-video rounded-[8px] bg-black object-cover shadow-[0_12px_32px_rgba(33,31,35,0.14)]"
-          >
-            <source src={podcastVideo} type="video/mp4" />
-            Video tidak dapat diputar pada browser Anda.
-          </video>
+          <Reveal direction="left">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={podcastPoster}
+              aria-label="Podcast founder Exaque"
+              className="w-full aspect-video rounded-[8px] bg-black object-cover shadow-[0_12px_32px_rgba(33,31,35,0.14)]"
+            >
+              <source src={podcastVideo} type="video/mp4" />
+              Video tidak dapat diputar pada browser Anda.
+            </video>
+          </Reveal>
 
-          <div className="min-w-0">
+          <Reveal delay={0.1} direction="right" className="min-w-0">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-4">
               Tentang Exaque
             </p>
@@ -480,12 +531,17 @@ export default function Home2027() {
               href="https://10anniversary.exaque.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              className="group mt-7 inline-flex items-center gap-3 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
               <span>Kenali perjalanan Exaque</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -500,7 +556,7 @@ export default function Home2027() {
 
       {/* 11. Contact CTA */}
       <section id="kontak" className="py-16 bg-ink text-white scroll-mt-24">
-        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <Reveal className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-[640px]">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-white">
               Temukan solusi yang tepat untuk cabang Anda.
@@ -514,10 +570,13 @@ export default function Home2027() {
           <div className="flex flex-wrap items-center gap-5">
             <Link
               to="/kontak"
-              className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-colors no-underline"
+              className="group inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(169,2,58,0.35)] no-underline"
             >
               <span>Diskusikan kebutuhan Anda</span>
-              <span aria-hidden="true" className="text-[18px] leading-none">
+              <span
+                aria-hidden="true"
+                className="text-[18px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+              >
                 →
               </span>
             </Link>
@@ -528,7 +587,7 @@ export default function Home2027() {
               info@exaque.com
             </a>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

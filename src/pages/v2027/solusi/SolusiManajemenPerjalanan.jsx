@@ -5,6 +5,11 @@ import {
   ConceptHero2027,
   ContactBanner2027,
 } from "../../../components/v2027/PageBlocks2027";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+} from "../../../components/v2027/Motion2027";
 import journeyBeforeImg from "../../../assets/v2027/asset10.jpg";
 
 export default function SolusiManajemenPerjalanan() {
@@ -30,14 +35,13 @@ export default function SolusiManajemenPerjalanan() {
         secondaryAction={{ label: "Konsultasi", to: "/kontak" }}
         visual={{
           src: journeyBeforeImg,
-          alt: "Ilustrasi pelanggan menjadwalkan kunjungan menggunakan ponsel dari rumah",
-          caption: "Ilustrasi pelanggan merencanakan kunjungan.",
+          alt: "Pelanggan menjadwalkan kunjungan menggunakan ponsel dari rumah",
         }}
       />
 
       <section className="py-16 lg:py-24 bg-white">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-[680px] mb-10">
+          <Reveal className="max-w-[680px] mb-10">
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink">
               Pahami setiap tahap perjalanan pelanggan.
             </h2>
@@ -45,9 +49,9 @@ export default function SolusiManajemenPerjalanan() {
               Sistem membantu institusi menata alur interaksi yang relevan
               dengan layanan cabang.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 title: "Sebelum datang",
@@ -62,9 +66,10 @@ export default function SolusiManajemenPerjalanan() {
                 desc: "Kumpulkan umpan balik dan gunakan data yang tersedia untuk mengevaluasi layanan.",
               },
             ].map((item) => (
-              <article
+              <StaggerItem
                 key={item.title}
-                className="p-6 rounded-[8px] border border-line-2027 bg-white"
+                as="article"
+                className="p-6 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/35 hover:shadow-[0_12px_28px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
                 <h3 className="text-[19px] font-extrabold text-ink mb-2">
                   {item.title}
@@ -72,17 +77,19 @@ export default function SolusiManajemenPerjalanan() {
                 <p className="text-[15px] leading-[1.7] text-ink-secondary">
                   {item.desc}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       <section className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027">
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
-          <h2 className="text-[clamp(26px,3vw,40px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink max-w-[720px] mb-8">
-            Pengukuran melengkapi pengelolaan perjalanan pelanggan.
-          </h2>
+          <Reveal>
+            <h2 className="text-[clamp(26px,3vw,40px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-ink max-w-[720px] mb-8">
+              Pengukuran melengkapi pengelolaan perjalanan pelanggan.
+            </h2>
+          </Reveal>
           <BridgeBanner2027
             title="Branch Intelligence"
             description="Pahami pola kunjungan, waktu pelayanan, dan perbandingan kinerja cabang."

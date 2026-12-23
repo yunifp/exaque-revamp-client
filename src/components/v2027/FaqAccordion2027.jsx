@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Reveal } from "./Motion2027";
 
 export default function FaqAccordion2027({
   id = "faq",
@@ -17,7 +19,7 @@ export default function FaqAccordion2027({
       className="py-16 lg:py-24 bg-white border-t border-line-2027 scroll-mt-24 font-jakarta"
     >
       <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.9fr_1.15fr] gap-10 lg:gap-14 items-start">
-        <div className="min-w-0">
+        <Reveal className="min-w-0">
           <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
             {title}
           </h2>
@@ -29,15 +31,23 @@ export default function FaqAccordion2027({
           {linkTo && linkLabel && (
             <Link
               to={linkTo}
-              className="mt-6 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              className="group mt-6 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
               <span>{linkLabel}</span>
-              <span aria-hidden="true">→</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              >
+                →
+              </span>
             </Link>
           )}
-        </div>
+        </Reveal>
 
-        <div className="min-w-0 divide-y divide-line-2027 border-t border-b border-line-2027">
+        <Reveal
+          delay={0.1}
+          className="min-w-0 divide-y divide-line-2027 border-t border-b border-line-2027"
+        >
           {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -53,22 +63,34 @@ export default function FaqAccordion2027({
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`shrink-0 w-6 h-6 rounded-full border border-line-2027 grid place-items-center text-maroon text-[16px] leading-none transition-transform duration-200 ${
-                      isOpen ? "rotate-45 bg-rose-2027 border-maroon/30" : ""
+                    className={`shrink-0 w-6 h-6 rounded-full border border-line-2027 grid place-items-center text-maroon text-[16px] leading-none transition-all duration-200 ${
+                      isOpen
+                        ? "rotate-45 bg-rose-2027 border-maroon/30"
+                        : "group-hover:border-maroon/40"
                     }`}
                   >
                     +
                   </span>
                 </button>
-                {isOpen && (
-                  <p className="mt-3 pr-8 text-[15px] leading-[1.75] text-ink-secondary">
-                    {item.a}
-                  </p>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="mt-3 pr-8 text-[15px] leading-[1.75] text-ink-secondary">
+                        {item.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
