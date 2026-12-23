@@ -859,6 +859,13 @@ export default function Navbar() {
                     >
                       Sistem Manajemen Antrian
                     </Link>
+                    <Link
+                      onClick={handleMobileLinkClick}
+                      to="/panduan-keandalan-antrean-ponsel"
+                      className={`block px-4 py-2 text-base ${mobileDropdownLinkClass} focus:outline-none`}
+                    >
+                      Panduan Keandalan Antrean Ponsel
+                    </Link>
                   </MobileNavLinkDropdown>
                 </div>
                 <div className="space-y-3 p-4">
