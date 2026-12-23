@@ -1,6 +1,13 @@
 import React from "react";
 
-const postcard = ({ logo, title, description, isActive = false, onClick }) => {
+const postcard = ({
+  logo,
+  fallbackLogo,
+  title,
+  description,
+  isActive = false,
+  onClick,
+}) => {
   return (
     <div
       onClick={onClick}
@@ -19,7 +26,16 @@ const postcard = ({ logo, title, description, isActive = false, onClick }) => {
       />
 
       <div className="relative z-10 w-24 h-24 mx-auto mb-6 bg-white rounded-full border border-gray-200 flex items-center justify-center overflow-hidden shrink-0">
-        <img src={logo} alt={title} className="w-14 h-14 object-contain" />
+        <img
+          src={logo}
+          alt={title}
+          onError={(e) => {
+            if (fallbackLogo && e.currentTarget.src !== fallbackLogo) {
+              e.currentTarget.src = fallbackLogo;
+            }
+          }}
+          className="w-14 h-14 object-contain"
+        />
       </div>
 
       <div className="relative z-10 text-center flex flex-col flex-grow w-full min-w-0">

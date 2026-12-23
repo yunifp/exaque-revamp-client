@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import useApi from "../hooks/UseApi"; 
 import Hero from "../components/common/Hero";
 import heroBg from "../assets/hero-kisah-pelanggan.webp";
+import { getStoryFallbackLogo } from "../utils/storyLogoFallback";
 
 const DetailKisahPelanggan = () => {
   const { slug } = useParams(); 
@@ -139,12 +140,17 @@ const DetailKisahPelanggan = () => {
               {story.title}
             </h1>
 
-            <div className="rounded-2xl overflow-hidden mb-10 shadow-sm bg-gray-100 border border-gray-200">
+            <div className="rounded-2xl overflow-hidden mb-10 shadow-sm bg-white border border-gray-200 flex items-center justify-center min-h-[240px]">
               <img
                 src={getImageUrl(story.featured_image_url)}
                 alt={story.title}
-                className="w-full h-auto object-cover max-h-[500px]"
-                onError={(e) => { e.target.src = "https://placehold.co/1200x600?text=No+Image"; }}
+                className="w-full h-auto object-contain max-h-[380px] p-6"
+                onError={(e) => {
+                  const fallback = getStoryFallbackLogo(story.slug, story.title);
+                  if (e.currentTarget.src !== fallback) {
+                    e.currentTarget.src = fallback;
+                  }
+                }}
               />
             </div>
 

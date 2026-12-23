@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Postcard from "../informasi/Postcard";
 import Pagination from "../common/Pagination";
-import useApi from "../../hooks/UseApi"; 
+import useApi from "../../hooks/UseApi";
+import { getStoryFallbackLogo } from "../../utils/storyLogoFallback";
 
 const StoryMainSection = () => {
   // --- STATE ---
@@ -170,7 +171,8 @@ const StoryMainSection = () => {
             currentItems.map((item) => (
               <Postcard
                 key={item.id}
-                logo={getImageUrl(item.featured_image_url)} 
+                logo={getImageUrl(item.featured_image_url)}
+                fallbackLogo={getStoryFallbackLogo(item.slug, item.title)}
                 title={item.title} 
                 description={getLimitedDescription(item, 190)}
                 onClick={() => navigate(`/kisah-pelanggan/${item.slug}`)}
