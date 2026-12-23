@@ -15,7 +15,9 @@ const templatePath = path.resolve(distDir, 'index.html');
 
 // Daftar halaman statis utama
 const staticPages = [
-  { path: '/', file: '/src/pages/Home.jsx', defaultTitle: 'Exaque — Solusi Sistem Manajemen Antrean & Pengalaman Pelanggan Enterprise' },
+  { path: '/', file: '/src/pages/v2027/Home2027.jsx', defaultTitle: 'Exaque — Solusi Sistem Manajemen Antrean & Pengalaman Pelanggan Enterprise' },
+  { path: '/produk/exaque-enterprise', file: '/src/pages/v2027/ExaqueEnterprise.jsx', defaultTitle: 'Exaque Enterprise — Satu Sistem Perjalanan Pelanggan & Kinerja Cabang' },
+  { path: '/produk/antrepintar', file: '/src/pages/v2027/AntrePintar.jsx', defaultTitle: 'AntrePintar — Sistem Antrean Praktis untuk Kebutuhan Cabang | Exaque' },
   { path: '/sistem-manajemen-antrian', file: '/src/pages/PanduanSistemManajemenAntrean.jsx', defaultTitle: 'Sistem Manajemen Antrian: Pengertian, Cara Kerja, Manfaat, dan Penerapannya di Berbagai Industri - Exaque' },
   { path: '/panduan-keandalan-antrean-ponsel', file: '/src/pages/PanduanKeandalanAntreanPonsel.jsx', defaultTitle: 'Cara memilih antrean ponsel yang andal | Exaque' },
   { path: '/tentang-exaque', file: '/src/pages/TentangKami.jsx' },

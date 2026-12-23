@@ -1,6 +1,8 @@
 import React from "react";
 // Import halaman yang SUDAH ADA saja
-import Home from "./pages/Home";
+import Home from "./pages/v2027/Home2027";
+import ExaqueEnterprise from "./pages/v2027/ExaqueEnterprise";
+import AntrePintar from "./pages/v2027/AntrePintar";
 import TentangKami from "./pages/TentangKami";
 import KontakPage from "./pages/KontakPage";
 import Faq from "./pages/Faq";
@@ -65,5 +67,15 @@ export const routes = [
     title: "Cara memilih antrean ponsel yang andal | Exaque",
     description: "Pelajari cara memilih antrean ponsel yang andal melalui empat area evaluasi: status antrean, pemanggilan, gangguan koneksi, dan dukungan operasional.",
     keywords: "panduan antrean ponsel, mobile ticket, evaluasi antrean, keandalan antrean, exaque"
+  }),
+  createRoute("/produk/exaque-enterprise", <ExaqueEnterprise />, {
+    title: "Exaque Enterprise — Satu Sistem Perjalanan Pelanggan & Kinerja Cabang",
+    description: "Satu sistem untuk mengelola perjalanan pelanggan dan mengukur kinerja operasional jaringan cabang Anda.",
+    keywords: "exaque enterprise, customer journey management, branch intelligence, sistem antrean"
+  }),
+  createRoute("/produk/antrepintar", <AntrePintar />, {
+    title: "AntrePintar — Sistem Antrean Praktis untuk Kebutuhan Cabang | Exaque",
+    description: "Sistem antrean praktis untuk kebutuhan cabang Anda. Stand-alone atau Managed Services dengan Pintar Mobile.",
+    keywords: "antrepintar, sistem antrean praktis, pintar mobile, pintar counter, kios antrean"
   }),
 ];

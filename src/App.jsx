@@ -2,9 +2,11 @@ import React, { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from "react-router-dom";
 import { routes } from "./routes";
 
-import Home from "./pages/Home";
-import Navbar from "./components/layout/Navbar";
-import Footer from "./components/layout/Footer";
+import Home from "./pages/v2027/Home2027";
+import ExaqueEnterprise from "./pages/v2027/ExaqueEnterprise";
+import AntrePintar from "./pages/v2027/AntrePintar";
+import Navbar2027 from "./components/v2027/Navbar2027";
+import Footer2027 from "./components/v2027/Footer2027";
 import Product from "./pages/Product";
 import JanjiTemuDigital from "./pages/JanjiTemuDigital";
 import PerencanaanSumberDaya from "./pages/PerencanaanSumberDaya";
@@ -114,12 +116,12 @@ const MainLayout = () => {
     pathname === "/exaque-managed-service";
   return (
     <>
-      {!hideGlobalNavbar && <Navbar />}
+      {!hideGlobalNavbar && <Navbar2027 />}
       <main>
         <Outlet />
         <ChatbotFloating />
       </main>
-      {!hideFooter && <Footer />}
+      {!hideFooter && <Footer2027 />}
     </>
   );
 };
@@ -147,6 +149,20 @@ const App = () => {
             ))}
               {/* Route Utama Produk/Halaman Statis */}
               <Route path="/" element={<Home />} />
+              {/* Route Baru Website Exaque 2027 (Produk, Solusi, Informasi) */}
+              <Route path="/produk/exaque-enterprise" element={<ExaqueEnterprise />} />
+              <Route path="/produk/antrepintar" element={<AntrePintar />} />
+              <Route path="/solusi/manajemen-antrean" element={<ManajemenAntrean />} />
+              <Route path="/solusi/manajemen-perjalanan-pelanggan" element={<ManajemenPerjalananPelanggan />} />
+              <Route path="/solusi/branch-intelligence" element={<BussinessIntelligence />} />
+              <Route path="/solusi/managed-services" element={<ExaqueManagedService />} />
+              <Route path="/solusi/business-support" element={<ExaqueManagedService />} />
+              <Route path="/informasi/tentang-exaque" element={<TentangKami />} />
+              <Route path="/informasi/studi-kasus" element={<KisahPelanggan />} />
+              <Route path="/informasi/industri" element={<Solusi />} />
+              <Route path="/informasi/blog" element={<BlogPage />} />
+              <Route path="/informasi/faq" element={<Faq />} />
+
               <Route path="/qmatic-orchestra" element={<Product />} />
               <Route path="/janji-temu" element={<JanjiTemuDigital />} />
               <Route path="/perencanaan-sumber-daya" element={<PerencanaanSumberDaya />} />

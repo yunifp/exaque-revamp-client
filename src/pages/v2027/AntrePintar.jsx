@@ -1,0 +1,464 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import SEOMeta from "../../components/common/SEOMeta";
+import ProductSectionNav from "../../components/v2027/ProductSectionNav";
+import FaqAccordion2027 from "../../components/v2027/FaqAccordion2027";
+import {
+  ANTREPINTAR_COMPONENTS,
+  ANTREPINTAR_DEPLOY_TABLE,
+  ANTREPINTAR_FAQS,
+  ANTREPINTAR_SECTION_NAV,
+} from "../../data/v2027/pagesData";
+
+import heroAntrePintarImg from "../../assets/v2027/asset17.jpg";
+import step1Img from "../../assets/v2027/asset18.jpg";
+import step2Img from "../../assets/v2027/asset19.jpg";
+import step3Img from "../../assets/v2027/asset20.jpg";
+import monitorExampleImg from "../../assets/v2027/asset21.png";
+
+const STEPS = [
+  {
+    number: "Langkah 1",
+    title: "Ambil nomor antrean",
+    desc: "Pilih layanan melalui kios di cabang atau gunakan ponsel dengan Pintar Mobile pada penerapan Managed Services.",
+    tags: ["Kios tiket", "Pintar Mobile*"],
+    img: step1Img,
+    alt: "Ilustrasi pelanggan memindai QR untuk mengambil nomor lewat ponsel",
+  },
+  {
+    number: "Langkah 2",
+    title: "Tunggu dan dipanggil",
+    desc: "Monitor menampilkan nomor dan konter tujuan, disertai panggilan suara sesuai konfigurasi.",
+    tags: ["Monitor", "Panggilan suara"],
+    img: step2Img,
+    alt: "Ilustrasi pelanggan menunggu dengan monitor panggilan antrean",
+  },
+  {
+    number: "Langkah 3",
+    title: "Dilayani di konter",
+    desc: "Petugas memanggil nomor dan mengelola proses layanan melalui Pintar Counter berbasis browser.",
+    tags: ["Pintar Counter"],
+    img: step3Img,
+    alt: "Ilustrasi petugas konter melayani pelanggan menggunakan komputer",
+  },
+];
+
+export default function AntrePintar() {
+  return (
+    <div className="bg-white text-ink font-jakarta antialiased">
+      <SEOMeta
+        title="AntrePintar — Sistem Antrean Praktis untuk Kebutuhan Cabang | Exaque"
+        description="Tata alur pelanggan sejak mengambil nomor hingga selesai dilayani. Mulai dari sistem lokal yang sederhana atau pilih pengelolaan oleh Exaque sesuai kebutuhan operasional."
+        url="https://exaque.com/produk/antrepintar"
+        exactTitle={true}
+      />
+
+      {/* 1. Product Hero */}
+      <section className="bg-soft-2027 overflow-hidden">
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[1fr_1.07fr] items-center gap-10 lg:gap-[54px]">
+          <div className="min-w-0">
+            <p className="text-[13px] font-semibold text-ink-secondary mb-4 flex items-center gap-2 flex-wrap">
+              <Link to="/" className="hover:text-maroon transition-colors">
+                Beranda
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span>Produk</span>
+              <span aria-hidden="true">/</span>
+              <span className="text-ink">AntrePintar</span>
+            </p>
+            <h1 className="text-[clamp(36px,3.82vw,56px)] font-extrabold leading-[1.12] tracking-[-0.045em] text-ink">
+              AntrePintar
+            </h1>
+            <p className="mt-4 text-[18px] lg:text-[20px] font-bold leading-[1.45] text-ink max-w-[530px]">
+              Sistem antrean praktis untuk kebutuhan cabang Anda.
+            </p>
+            <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary max-w-[530px]">
+              Tata alur pelanggan sejak mengambil nomor hingga selesai dilayani.
+              Mulai dari sistem lokal yang sederhana atau pilih pengelolaan oleh
+              Exaque sesuai kebutuhan operasional.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="#kontak"
+                className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold transition-colors no-underline"
+              >
+                <span>Ajukan pilot satu cabang</span>
+                <span aria-hidden="true" className="text-[18px] leading-none">
+                  →
+                </span>
+              </a>
+              <a
+                href="#penerapan"
+                className="inline-flex items-center justify-center min-h-[54px] px-6 py-3 rounded-[4px] bg-transparent hover:bg-[#f3e9ec] border border-[#c9bfc3] hover:border-[#b792a0] text-ink text-[14px] font-bold transition-colors no-underline"
+              >
+                Bandingkan cara penerapan
+              </a>
+            </div>
+          </div>
+
+          <figure className="min-w-0">
+            <img
+              src={heroAntrePintarImg}
+              width={768}
+              height={512}
+              alt="Ilustrasi pelanggan mengambil tiket antrean dari kios di cabang layanan"
+              fetchPriority="high"
+              className="w-full aspect-[1.21] object-cover rounded-[8px] block"
+            />
+            <figcaption className="text-[11px] mt-2 text-[#706b70] text-right">
+              Ilustrasi konsep penggunaan kios antrean di cabang.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Sticky Sub-Navigation */}
+      <ProductSectionNav items={ANTREPINTAR_SECTION_NAV} />
+
+      {/* 2. Cara Kerja (3 Langkah) */}
+      <section id="cara-kerja" className="py-16 lg:py-24 bg-white scroll-mt-32">
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
+          <div className="max-w-[680px] mb-10 lg:mb-12">
+            <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
+              Tiga langkah, dari datang sampai dilayani.
+            </h2>
+            <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary">
+              Alur sederhana yang mudah dipahami pelanggan dan petugas, dengan
+              pilihan kanal antrean sesuai model penerapan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {STEPS.map((step) => (
+              <article
+                key={step.number}
+                className="rounded-[8px] border border-line-2027 overflow-hidden bg-white flex flex-col"
+              >
+                <img
+                  src={step.img}
+                  width={768}
+                  height={512}
+                  alt={step.alt}
+                  loading="lazy"
+                  className="w-full aspect-[3/2] object-cover block"
+                />
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[12px] font-bold uppercase tracking-[0.09em] text-maroon mb-2">
+                      {step.number}
+                    </p>
+                    <h3 className="text-[20px] font-extrabold tracking-[-0.025em] text-ink mb-2.5">
+                      {step.title}
+                    </h3>
+                    <p className="text-[14.5px] leading-[1.7] text-ink-secondary">
+                      {step.desc}
+                    </p>
+                  </div>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {step.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-block px-2.5 py-1 rounded-[4px] bg-rose-2027 text-maroon text-[12px] font-semibold"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-4 text-[12px] text-[#706b70]">
+            *Pintar Mobile tersedia melalui opsi Managed Services sesuai
+            konfigurasi. Foto merupakan ilustrasi konsep, bukan dokumentasi
+            lokasi klien.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. Komponen AntrePintar */}
+      <section
+        id="fitur"
+        className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027 scroll-mt-32"
+      >
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
+          <div className="min-w-0">
+            <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
+              Komponen AntrePintar.
+            </h2>
+            <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary">
+              Kebutuhan dasar sistem antrean, dari titik pengambilan nomor
+              hingga pemanggilan di konter, tanpa harus menggunakan fitur yang
+              belum dibutuhkan.
+            </p>
+            <figure className="mt-7">
+              <img
+                src={monitorExampleImg}
+                width={1200}
+                height={670}
+                loading="lazy"
+                alt="Contoh monitor antrean: nomor A017 dipanggil ke Konter 3, dan daftar panggilan terakhir"
+                className="w-full h-auto rounded-[8px] border border-line-2027 shadow-sm block"
+              />
+              <figcaption className="mt-2.5 text-[12px] text-[#706b70]">
+                Ilustrasi tampilan monitor antrean, bukan screenshot produk atau
+                data pelanggan aktual.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {ANTREPINTAR_COMPONENTS.map((comp) => (
+              <article
+                key={comp.title}
+                className="p-5 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-[17px] font-extrabold text-ink mb-2">
+                    {comp.title}
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.65] text-ink-secondary">
+                    {comp.desc}
+                  </p>
+                </div>
+                <small className="mt-4 block text-[12px] font-semibold text-maroon">
+                  {comp.badge}
+                </small>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Cara Penerapan (Stand-alone vs Managed Services) */}
+      <section id="penerapan" className="py-16 lg:py-24 bg-white scroll-mt-32">
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
+          <div className="max-w-[700px] mb-10">
+            <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
+              Stand-alone atau Managed Services?
+            </h2>
+            <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary">
+              Pertimbangkan cara pelanggan mengambil nomor, kesiapan
+              infrastruktur, dan kebutuhan dukungan operasional sebelum
+              menentukan model penerapan.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <article className="p-7 rounded-[8px] border border-line-2027 bg-soft-2027">
+              <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-2.5">
+                Stand-alone
+              </p>
+              <h3 className="text-[21px] font-extrabold text-ink mb-2.5">
+                Sistem lokal di cabang
+              </h3>
+              <p className="text-[15px] leading-[1.7] text-ink-secondary">
+                Untuk cabang yang membutuhkan antrean dasar melalui kios,
+                monitor, panggilan suara, dan aplikasi konter yang berjalan
+                lokal.
+              </p>
+            </article>
+
+            <article className="p-7 rounded-[8px] border border-maroon/30 bg-rose-2027/50">
+              <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-2.5">
+                Managed Services
+              </p>
+              <h3 className="text-[21px] font-extrabold text-ink mb-2.5">
+                Pengelolaan oleh Exaque
+              </h3>
+              <p className="text-[15px] leading-[1.7] text-ink-secondary">
+                Untuk kebutuhan pengelolaan infrastruktur dan dukungan dari
+                Exaque, dengan opsi antrean ponsel melalui Pintar Mobile.
+              </p>
+            </article>
+          </div>
+
+          {/* Comparison Table */}
+          <div className="rounded-[8px] border border-line-2027 bg-white p-5 sm:p-6">
+            <div
+              className="overflow-x-auto"
+              tabIndex={0}
+              aria-label="Perbandingan stand-alone dan Managed Services"
+            >
+              <table className="w-full min-w-[560px] border-collapse text-left text-[14px]">
+                <thead>
+                  <tr className="border-b-2 border-line-2027 text-ink">
+                    <th scope="col" className="py-3 pr-4 font-bold w-[24%]">
+                      Aspek
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-bold w-[38%]">
+                      Stand-alone
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-3 pl-4 font-bold text-maroon w-[38%]"
+                    >
+                      Managed Services
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line-2027 text-ink-secondary">
+                  {ANTREPINTAR_DEPLOY_TABLE.map((row) => (
+                    <tr key={row.aspect}>
+                      <td className="py-3.5 pr-4 font-semibold text-ink align-top">
+                        {row.aspect}
+                      </td>
+                      <td className="py-3.5 px-4 align-top">
+                        {row.standalone}
+                      </td>
+                      <td className="py-3.5 pl-4 align-top text-ink bg-rose-2027/40">
+                        {row.managed}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-[12.5px] leading-[1.6] text-ink-secondary">
+              Perubahan model penerapan dapat didiskusikan setelah evaluasi
+              perangkat, lisensi, dan infrastruktur cabang.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Perbandingan Produk */}
+      <section
+        id="perbandingan"
+        className="py-16 lg:py-24 bg-soft-2027 border-t border-line-2027 scroll-mt-32"
+      >
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14">
+          <div className="max-w-[700px] mb-10">
+            <h2 className="text-[clamp(28px,3.35vw,44px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
+              AntrePintar atau Exaque Enterprise?
+            </h2>
+            <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary">
+              Pilihan terbaik bukan selalu sistem yang lebih kompleks, tetapi
+              sistem yang sesuai dengan kebutuhan layanan dan skala operasional
+              Anda.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article className="p-7 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between">
+              <div>
+                <h3 className="text-[22px] font-extrabold text-ink mb-2">
+                  AntrePintar
+                </h3>
+                <p className="text-[15.5px] font-bold text-maroon mb-2.5">
+                  Fokus pada kebutuhan antrean dasar.
+                </p>
+                <p className="text-[15px] leading-[1.7] text-ink-secondary mb-4">
+                  Untuk institusi yang membutuhkan pengelolaan antrean praktis
+                  dengan konfigurasi yang lebih sederhana.
+                </p>
+                <ul className="space-y-2 text-[14.5px] text-ink-secondary">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-maroon font-bold">✓</span>
+                    <span>Pengambilan nomor dan pemanggilan</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-maroon font-bold">✓</span>
+                    <span>Aplikasi konter berbasis browser</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-maroon font-bold">✓</span>
+                    <span>Stand-alone atau Managed Services</span>
+                  </li>
+                </ul>
+              </div>
+              <a
+                href="#kontak"
+                className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              >
+                Diskusikan AntrePintar →
+              </a>
+            </article>
+
+            <article className="p-7 rounded-[8px] bg-white border border-line-2027 flex flex-col justify-between">
+              <div>
+                <h3 className="text-[22px] font-extrabold text-ink mb-2">
+                  Exaque Enterprise
+                </h3>
+                <p className="text-[15.5px] font-bold text-maroon mb-2.5">
+                  Fokus pada perjalanan pelanggan dan kinerja cabang.
+                </p>
+                <p className="text-[15px] leading-[1.7] text-ink-secondary mb-4">
+                  Untuk institusi yang membutuhkan pengelolaan layanan lebih
+                  kompleks dan pengukuran kinerja secara terstruktur.
+                </p>
+                <ul className="space-y-2 text-[14.5px] text-ink-secondary">
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-maroon font-bold">✓</span>
+                    <span>
+                      Manajemen antrean dan Customer Journey Management
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-maroon font-bold">✓</span>
+                    <span>Analitik dan pengukuran kinerja</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <span className="text-maroon font-bold">✓</span>
+                    <span>Konfigurasi modular sesuai kebutuhan institusi</span>
+                  </li>
+                </ul>
+              </div>
+              <Link
+                to="/produk/exaque-enterprise"
+                className="mt-6 inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
+              >
+                Diskusikan Exaque Enterprise →
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FAQ */}
+      <FaqAccordion2027
+        id="faq"
+        lead="Informasi awal untuk menentukan konfigurasi AntrePintar."
+        items={ANTREPINTAR_FAQS}
+      />
+
+      {/* 7. Pilot CTA (Deep Wine) */}
+      <section
+        id="kontak"
+        className="py-16 bg-wine-dark text-white scroll-mt-32"
+      >
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-[640px]">
+            <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.15] text-white">
+              Mulai dari satu cabang.
+            </h2>
+            <p className="mt-3 text-[16px] leading-[1.75] text-white/85">
+              Diskusikan kebutuhan, rencanakan konfigurasi, lakukan pilot, dan
+              evaluasi hasilnya bersama tim Exaque sebelum menentukan langkah
+              berikutnya.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5">
+            <Link
+              to="/kontak"
+              className="inline-flex items-center justify-center gap-4 min-h-[54px] px-6 py-3 rounded-[4px] bg-white hover:bg-rose-2027 text-wine-dark text-[14px] font-bold transition-colors no-underline"
+            >
+              <span>Ajukan pilot</span>
+              <span aria-hidden="true" className="text-[18px] leading-none">
+                →
+              </span>
+            </Link>
+            <Link
+              to="/solusi/managed-services"
+              className="text-[14px] font-bold text-white/90 hover:text-white hover:underline underline-offset-4"
+            >
+              Pelajari Managed Services →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

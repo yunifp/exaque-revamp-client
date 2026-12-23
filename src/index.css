@@ -15,6 +15,17 @@
   --color-txt-secondary: #ffffff;
   --color-txt-subtle: #727272;
   --color-sidebar: #F9F9F9;
+
+  /* Exaque 2027 Design System Tokens */
+  --color-maroon: #a9023a;
+  --color-wine: #78052b;
+  --color-wine-dark: #580721;
+  --color-ink: #211f23;
+  --color-ink-secondary: #5d5a60;
+  --color-line-2027: #e4dfe1;
+  --color-soft-2027: #f8f6f5;
+  --color-rose-2027: #f8eff2;
+  --font-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Gaya global */
