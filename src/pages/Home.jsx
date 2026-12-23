@@ -48,7 +48,7 @@ function Home() {
       {/* <CustomerStories /> */}
       {/* <NewsSection /> */}
       </div>
-      <LinkedInInsights />
+      {/* <LinkedInInsights /> */}
       <HomeCTA />
     </div>
   );

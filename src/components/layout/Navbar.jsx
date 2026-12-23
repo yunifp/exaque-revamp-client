@@ -822,13 +822,13 @@ export default function Navbar() {
                   >
                     Integrasi
                   </Link>
-                  <Link
+                  {/* <Link
                     onClick={handleMobileLinkClick}
                     to="/kisah-pelanggan"
                     className="block py-3 font-medium px-4 border-b border-subtle hover:border-l-4 hover:border-b-subtle hover:border-accent focus:border-l-4 focus:border-accent focus:border-b-subtle focus:outline-none"
                   >
                     Kisah Pelanggan
-                  </Link>
+                  </Link> */}
 
                   <MobileNavLinkDropdown title="Informasi" isScrolled={isScrolled}>
                     <Link
