@@ -33,7 +33,7 @@ const MegaMenuInformasi = () => {
           <MegaMenuItem
             to="/panduan-keandalan-antrean-ponsel"
             title="Panduan Keandalan Antrean Ponsel"
-            description="Lima area evaluasi untuk menguji keandalan sistem antrean ponsel di cabang"
+            description="Empat area evaluasi untuk memilih dan menguji keandalan antrean ponsel di cabang"
           />
         </div>
       </div>
