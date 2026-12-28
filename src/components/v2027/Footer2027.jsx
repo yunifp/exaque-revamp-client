@@ -132,14 +132,6 @@ export default function Footer2027() {
                   Tentang Exaque
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/panduan-keandalan-antrean-ponsel"
-                  className="hover:text-maroon transition-colors"
-                >
-                  Panduan Antrean Ponsel
-                </Link>
-              </li>
             </ul>
           </div>
         </div>

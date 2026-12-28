@@ -63,11 +63,6 @@ const NAV_GROUPS = [
         title: "FAQ",
         desc: "Jawaban berdasarkan produk dan solusi.",
       },
-      {
-        to: "/panduan-keandalan-antrean-ponsel",
-        title: "Panduan Antrean Ponsel",
-        desc: "Cara memilih dan menguji keandalan antrean ponsel.",
-      },
     ],
   },
 ];
