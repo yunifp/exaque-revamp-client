@@ -25,36 +25,8 @@ const ChatbotFloating = () => {
     pathname === "/exaque-managed-service" ||
     pathname === "/exaque-managed-branch-performance";
 
-  // CORA floating button visibility state
-  const [isVisible, setIsVisible] = useState(() => isManagedServicePage);
-
-  useEffect(() => {
-    if (isManagedServicePage) {
-      setIsVisible(true);
-      return;
-    }
-
-    const checkVisibility = () => {
-      const section = document.getElementById("managed-service");
-      if (section) {
-        const rect = section.getBoundingClientRect();
-        // Tampil ketika user telah scroll mencapai section managed-service
-        setIsVisible(rect.top <= window.innerHeight * 0.75);
-      } else {
-        // Jika bukan beranda dan tidak ada section managed-service, tampilkan default
-        setIsVisible(pathname !== "/");
-      }
-    };
-
-    checkVisibility();
-    window.addEventListener("scroll", checkVisibility, { passive: true });
-    window.addEventListener("resize", checkVisibility, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", checkVisibility);
-      window.removeEventListener("resize", checkVisibility);
-    };
-  }, [pathname, isManagedServicePage]);
+  // CORA floating button always visible on all pages including homepage
+  const isVisible = true;
 
   const getInitialMessages = () => [
     {
