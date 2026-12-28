@@ -18,6 +18,7 @@ import InformasiFaq from "./pages/v2027/informasi/InformasiFaq";
 import Kontak2027 from "./pages/v2027/Kontak2027";
 import Navbar2027 from "./components/v2027/Navbar2027";
 import Footer2027 from "./components/v2027/Footer2027";
+import { DemoModalProvider } from "./components/v2027/DemoModalContext";
 import Product from "./pages/Product";
 import JanjiTemuDigital from "./pages/JanjiTemuDigital";
 import PerencanaanSumberDaya from "./pages/PerencanaanSumberDaya";
@@ -126,14 +127,14 @@ const MainLayout = () => {
     pathname === "/exaque-managed-branch-performance" ||
     pathname === "/exaque-managed-service";
   return (
-    <>
+    <DemoModalProvider>
       {!hideGlobalNavbar && <Navbar2027 />}
       <main>
         <Outlet />
         <ChatbotFloating />
       </main>
       {!hideFooter && <Footer2027 />}
-    </>
+    </DemoModalProvider>
   );
 };
 

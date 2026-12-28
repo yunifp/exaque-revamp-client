@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import LogoRed from "../../assets/logo-red.webp";
+import LogoRed from "../../assets/v2027/logo.png";
+import AnniversarySvg from "../../assets/v2027/anniversary.svg";
+import { useDemoModal } from "./DemoModalContext";
+
+const ANNIVERSARY_END = new Date("2027-11-10T00:00:00+07:00").getTime();
 
 const NAV_GROUPS = [
   {
@@ -8,14 +12,14 @@ const NAV_GROUPS = [
     label: "Produk",
     items: [
       {
-        to: "/produk/exaque-enterprise",
-        title: "Exaque Enterprise",
-        desc: "Sistem antrean dan perjalanan pelanggan.",
+        to: "/produk/antrepintar",
+        title: "AntrePintar®",
+        desc: "Sistem antrean praktis dengan perangkat fleksibel.",
       },
       {
-        to: "/produk/antrepintar",
-        title: "AntrePintar",
-        desc: "Sistem antrean praktis untuk kebutuhan yang lebih sederhana.",
+        to: "/produk/exaque-enterprise",
+        title: "Exaque Enterprise",
+        desc: "Manajemen perjalanan pelanggan untuk jaringan cabang.",
       },
     ],
   },
@@ -26,58 +30,38 @@ const NAV_GROUPS = [
       {
         to: "/solusi/manajemen-antrean",
         title: "Manajemen Antrean",
-        desc: "Connected · Menghubungkan pelanggan dengan layanan.",
+        desc: "Connected — mengatur antrean dan waktu tunggu.",
       },
       {
         to: "/solusi/manajemen-perjalanan-pelanggan",
         title: "Manajemen Perjalanan Pelanggan",
-        desc: "Mengelola tahapan perjalanan pelanggan.",
-      },
-      {
-        to: "/solusi/branch-intelligence",
-        title: "Branch Intelligence",
-        desc: "Measured · Data layanan untuk keputusan bisnis.",
+        desc: "Measured — mengukur kinerja pelayanan.",
       },
       {
         to: "/solusi/managed-services",
-        title: "Managed Services",
-        desc: "Managed · Pengelolaan sistem dan kesinambungan.",
-      },
-      {
-        to: "/solusi/business-support",
-        title: "Business Support",
-        desc: "Dukungan pemanfaatan data layanan.",
+        title: "Managed Service",
+        desc: "Managed — pengelolaan sistem oleh Exaque.",
       },
     ],
   },
   {
-    id: "informasi",
-    label: "Informasi",
+    id: "sumber-daya",
+    label: "Sumber Daya",
     items: [
-      {
-        to: "/informasi/tentang-exaque",
-        title: "Tentang Exaque",
-        desc: "Profil dan perjalanan Exaque.",
-      },
       {
         to: "/informasi/studi-kasus",
         title: "Studi Kasus",
-        desc: "Pengalaman implementasi.",
-      },
-      {
-        to: "/informasi/industri",
-        title: "Industri",
-        desc: "Kebutuhan layanan berbagai sektor.",
+        desc: "Penerapan solusi dalam operasional pelanggan.",
       },
       {
         to: "/informasi/blog",
         title: "Blog",
-        desc: "Artikel dan wawasan.",
+        desc: "Wawasan dan panduan layanan pelanggan.",
       },
       {
         to: "/informasi/faq",
         title: "FAQ",
-        desc: "Jawaban atas pertanyaan umum.",
+        desc: "Jawaban berdasarkan produk dan solusi.",
       },
       {
         to: "/panduan-keandalan-antrean-ponsel",
@@ -90,19 +74,25 @@ const NAV_GROUPS = [
 
 export default function Navbar2027() {
   const { pathname } = useLocation();
+  const { openDemoModal } = useDemoModal();
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState(null);
+  const [showAnniversary, setShowAnniversary] = useState(true);
   const headerRef = useRef(null);
 
-  // Close menus on route change
+  useEffect(() => {
+    if (Date.now() >= ANNIVERSARY_END) {
+      setShowAnniversary(false);
+    }
+  }, []);
+
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
     setMobileGroup(null);
   }, [pathname]);
 
-  // Close menus on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
@@ -132,19 +122,45 @@ export default function Navbar2027() {
       ref={headerRef}
       className="sticky top-0 z-50 bg-white border-b border-line-2027 font-jakarta text-ink"
     >
-      <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 h-[76px] lg:h-[84px] flex items-center justify-between gap-6">
-        {/* Brand Logo */}
-        <Link
-          to="/"
-          aria-label="Exaque — beranda"
-          className="shrink-0 flex items-center focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4 rounded"
-        >
-          <img
-            src={LogoRed}
-            alt="Exaque"
-            className="w-[132px] sm:w-[152px] lg:w-[158px] h-auto block"
-          />
-        </Link>
+      <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 h-[76px] lg:h-[84px] flex items-center justify-between gap-4 lg:gap-6">
+        {/* Brand Group: 10th Anniversary + Exaque Logo */}
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+          {showAnniversary && (
+            <>
+              <a
+                href="https://10anniversary.exaque.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Microsite 10th Anniversary Exaque"
+                className="shrink-0 flex items-center justify-center transition-transform duration-200 hover:scale-105 focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4 rounded"
+              >
+                <img
+                  src={AnniversarySvg}
+                  alt="10th Anniversary Exaque"
+                  width={48}
+                  height={48}
+                  className="w-10 h-10 sm:w-12 sm:h-12 object-contain block"
+                />
+              </a>
+              <span
+                aria-hidden="true"
+                className="w-px h-7 sm:h-8 bg-line-2027"
+              />
+            </>
+          )}
+
+          <Link
+            to="/"
+            aria-label="Beranda Exaque"
+            className="shrink-0 flex items-center focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4 rounded"
+          >
+            <img
+              src={LogoRed}
+              alt="Exaque"
+              className="w-[120px] sm:w-[144px] lg:w-[152px] h-auto block"
+            />
+          </Link>
+        </div>
 
         {/* Desktop Navigation */}
         <nav
@@ -166,7 +182,7 @@ export default function Navbar2027() {
                   aria-expanded={isOpen}
                   aria-controls={`sub-${group.id}`}
                   onClick={() => setOpenMenu(isOpen ? null : group.id)}
-                  className={`inline-flex items-center gap-2 py-2.5 cursor-pointer transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4 rounded ${
+                  className={`inline-flex items-center gap-1.5 py-2.5 cursor-pointer transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4 rounded ${
                     isOpen || active
                       ? "text-maroon"
                       : "text-ink hover:text-maroon"
@@ -189,7 +205,6 @@ export default function Navbar2027() {
                   </svg>
                 </button>
 
-                {/* Dropdown Panel */}
                 {isOpen && (
                   <div
                     id={`sub-${group.id}`}
@@ -224,27 +239,39 @@ export default function Navbar2027() {
               </div>
             );
           })}
+
+          <Link
+            to="/informasi/tentang-exaque"
+            className={`py-2.5 transition-colors duration-150 no-underline ${
+              pathname === "/informasi/tentang-exaque"
+                ? "text-maroon"
+                : "text-ink hover:text-maroon"
+            }`}
+          >
+            Tentang Exaque
+          </Link>
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3">
-          <Link
-            to="/kontak"
-            className="hidden sm:inline-flex items-center justify-center gap-3 min-h-[45px] px-[18px] py-2.5 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold leading-snug transition-colors duration-150 no-underline focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4"
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => openDemoModal()}
+            className="hidden sm:inline-flex items-center justify-center gap-2.5 min-h-[44px] px-[18px] py-2.5 rounded-[4px] bg-maroon hover:bg-wine border border-maroon hover:border-wine text-white text-[14px] font-bold leading-snug transition-all duration-150 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4"
           >
-            <span>Konsultasi</span>
+            <span>Minta Demo</span>
             <span aria-hidden="true">→</span>
-          </Link>
+          </button>
 
           <button
             type="button"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-2027"
-            aria-label={mobileOpen ? "Tutup navigasi" : "Buka navigasi"}
+            aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="lg:hidden inline-flex items-center justify-center px-3.5 py-2 bg-white border border-line-2027 rounded-[4px] text-ink text-[14px] font-semibold cursor-pointer hover:bg-soft-2027 transition-colors"
           >
-            {mobileOpen ? "Tutup" : "Menu"}
+            {mobileOpen ? "✕" : "☰"}
           </button>
         </div>
       </div>
@@ -260,14 +287,12 @@ export default function Navbar2027() {
             return (
               <div
                 key={group.id}
-                className="border-b border-line-2027 last:border-b-0 pb-2"
+                className="border-b border-line-2027 pb-2"
               >
                 <button
                   type="button"
                   aria-expanded={expanded}
-                  onClick={() =>
-                    setMobileGroup(expanded ? null : group.id)
-                  }
+                  onClick={() => setMobileGroup(expanded ? null : group.id)}
                   className="w-full flex items-center justify-between py-2.5 text-[15px] font-bold text-ink cursor-pointer"
                 >
                   <span>{group.label}</span>
@@ -313,15 +338,26 @@ export default function Navbar2027() {
             );
           })}
 
+          <Link
+            to="/informasi/tentang-exaque"
+            onClick={() => setMobileOpen(false)}
+            className="block py-2.5 text-[15px] font-bold text-ink hover:text-maroon border-b border-line-2027 no-underline"
+          >
+            Tentang Exaque
+          </Link>
+
           <div className="pt-2 sm:hidden">
-            <Link
-              to="/kontak"
-              onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-[4px] bg-maroon hover:bg-wine text-white text-[14px] font-bold no-underline"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openDemoModal();
+              }}
+              className="flex w-full items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-[4px] bg-maroon hover:bg-wine text-white text-[14px] font-bold cursor-pointer"
             >
-              <span>Konsultasi</span>
+              <span>Minta Demo</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </button>
           </div>
         </div>
       )}

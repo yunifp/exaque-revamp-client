@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import LogoRed from "../../assets/logo-red.webp";
+import LogoRed from "../../assets/v2027/logo.png";
 
 export default function Footer2027() {
   const scrollToTop = (e) => {
@@ -15,12 +15,18 @@ export default function Footer2027() {
           {/* Brand Column */}
           <div>
             <Link to="/" className="inline-block mb-4">
-              <img src={LogoRed} alt="Exaque" className="w-[144px] h-auto block" />
+              <img
+                src={LogoRed}
+                alt="Exaque"
+                className="w-[144px] h-auto block"
+              />
             </Link>
             <p className="text-[14px] leading-[1.7] text-ink-secondary mb-3">
               PT Exaque Mandiri Makmur
               <br />
-              Jakarta, Indonesia
+              Bintaro Business Centre
+              <br />
+              Jakarta Selatan, Indonesia
             </p>
             <a
               href="mailto:info@exaque.com"
@@ -38,18 +44,18 @@ export default function Footer2027() {
             <ul className="space-y-2.5 text-[14px] text-ink-secondary">
               <li>
                 <Link
-                  to="/produk/exaque-enterprise"
+                  to="/produk/antrepintar"
                   className="hover:text-maroon transition-colors"
                 >
-                  Exaque Enterprise
+                  AntrePintar®
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/produk/antrepintar"
+                  to="/produk/exaque-enterprise"
                   className="hover:text-maroon transition-colors"
                 >
-                  AntrePintar
+                  Exaque Enterprise
                 </Link>
               </li>
             </ul>
@@ -79,59 +85,27 @@ export default function Footer2027() {
               </li>
               <li>
                 <Link
-                  to="/solusi/branch-intelligence"
-                  className="hover:text-maroon transition-colors"
-                >
-                  Branch Intelligence
-                </Link>
-              </li>
-              <li>
-                <Link
                   to="/solusi/managed-services"
                   className="hover:text-maroon transition-colors"
                 >
-                  Managed Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/solusi/business-support"
-                  className="hover:text-maroon transition-colors"
-                >
-                  Business Support
+                  Managed Service
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Informasi */}
+          {/* Sumber Daya */}
           <div>
             <h3 className="text-[13px] font-bold uppercase tracking-[0.08em] text-ink mb-3.5">
-              Informasi
+              Sumber Daya
             </h3>
             <ul className="space-y-2.5 text-[14px] text-ink-secondary">
-              <li>
-                <Link
-                  to="/informasi/tentang-exaque"
-                  className="hover:text-maroon transition-colors"
-                >
-                  Tentang Exaque
-                </Link>
-              </li>
               <li>
                 <Link
                   to="/informasi/studi-kasus"
                   className="hover:text-maroon transition-colors"
                 >
                   Studi Kasus
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/informasi/industri"
-                  className="hover:text-maroon transition-colors"
-                >
-                  Industri
                 </Link>
               </li>
               <li>
@@ -152,6 +126,14 @@ export default function Footer2027() {
               </li>
               <li>
                 <Link
+                  to="/informasi/tentang-exaque"
+                  className="hover:text-maroon transition-colors"
+                >
+                  Tentang Exaque
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/panduan-keandalan-antrean-ponsel"
                   className="hover:text-maroon transition-colors"
                 >
@@ -164,7 +146,7 @@ export default function Footer2027() {
 
         {/* Legal Bar */}
         <div className="pt-5 border-t border-line-2027 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[13px] text-ink-secondary">
-          <span>© {new Date().getFullYear()} PT Exaque Mandiri Makmur</span>
+          <span>© 2027 PT Exaque Mandiri Makmur</span>
           <a
             href="#top"
             onClick={scrollToTop}
