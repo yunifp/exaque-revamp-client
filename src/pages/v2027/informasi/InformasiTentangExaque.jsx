@@ -10,7 +10,7 @@ import {
 } from "../../../components/v2027/Motion2027";
 import aboutHeroImg from "../../../assets/v2027/v17-tentang-exaque-1.png";
 import teamExaqueImg from "../../../assets/v2027/team-exaque.webp";
-import founderImg from "../../../assets/v2027/founder.jpg";
+import founderImg from "../../../assets/v2027/v19-founder-poster.webp";
 import podcastVideo from "../../../assets/v2027/podcast.mp4";
 
 const MILESTONES = [

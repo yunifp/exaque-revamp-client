@@ -74,7 +74,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apakah perangkat yang sudah ada dapat dipertahankan?",
-    a: "Kompatibilitas dan kondisi perangkat harus ditinjau sebelum implementasi.",
+    a: "Perangkat dapat dipertahankan apabila kondisinya baik dan sesuai dengan spesifikasi yang direkomendasikan Exaque.",
   },
   {
     q: "Apa perbedaan dengan Manajemen Perjalanan Pelanggan?",

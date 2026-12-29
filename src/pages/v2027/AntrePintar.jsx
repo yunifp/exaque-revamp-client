@@ -57,8 +57,9 @@ const DEVICES = [
     ),
     desc: (
       <>
-        Gunakan perangkat Android dan <em>printer</em> Bluetooth yang
-        kompatibel, sesuai anggaran. Perangkat dapat dibeli secara terpisah.
+        Gunakan perangkat Android dan <em>printer</em> Bluetooth dengan
+        spesifikasi yang direkomendasikan Exaque, sesuai anggaran. Perangkat
+        dapat dibeli secara terpisah.
       </>
     ),
   },
@@ -72,8 +73,8 @@ const DEVICES = [
     ),
     desc: (
       <>
-        Opsi perangkat Android ringkas dengan <em>printer</em> terintegrasi.
-        Kompatibilitas perlu dipastikan.
+        Opsi perangkat Android ringkas dengan <em>printer</em> terintegrasi
+        dengan spesifikasi yang direkomendasikan Exaque.
       </>
     ),
   },
@@ -324,8 +325,8 @@ export default function AntrePintar() {
             <strong className="text-ink">
               Bebas menentukan pilihan perangkat.
             </strong>{" "}
-            Perangkat yang kompatibel dapat diperoleh melalui Exaque atau{" "}
-            <em>marketplace</em> pilihan Anda.
+            Perangkat dengan spesifikasi yang direkomendasikan Exaque dapat
+            diperoleh melalui Exaque atau <em>marketplace</em> pilihan Anda.
           </div>
         </div>
       </section>
@@ -523,7 +524,7 @@ export default function AntrePintar() {
                   {
                     role: "Pelanggan",
                     title: "Ambil nomor antrean",
-                    desc: "Tiket virtual dari ponsel atau tiket kertas menggunakan perangkat yang kompatibel.",
+                    desc: "Tiket virtual dari ponsel atau tiket kertas menggunakan perangkat dengan spesifikasi yang direkomendasikan Exaque.",
                     app: "Pintar Mobile untuk tiket virtual",
                   },
                   {
@@ -609,9 +610,10 @@ export default function AntrePintar() {
                 Ingin mencetak tiket antrean?
               </strong>
               <p className="text-[14px] text-ink-secondary">
-                Tambahkan perangkat Android dan <em>printer</em> Bluetooth yang
-                kompatibel sesuai kebutuhan. Perangkat cetak dibeli terpisah;
-                tiket virtual tidak memerlukan <em>printer</em>.
+                Tambahkan perangkat Android dan <em>printer</em> Bluetooth
+                dengan spesifikasi yang direkomendasikan Exaque sesuai
+                kebutuhan. Perangkat cetak dibeli terpisah; tiket virtual tidak
+                memerlukan <em>printer</em>.
               </p>
             </div>
             <a

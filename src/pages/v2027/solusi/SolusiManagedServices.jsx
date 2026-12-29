@@ -152,7 +152,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apakah sistem lama harus diganti?",
-    a: "Tidak otomatis. Kondisi dan kompatibilitas sistem, lisensi serta perangkat ditinjau terlebih dahulu.",
+    a: "Tidak otomatis. Kondisi sistem, lisensi serta perangkat ditinjau terlebih dahulu berdasarkan spesifikasi yang direkomendasikan Exaque.",
   },
   {
     q: "Apakah pemantauan dilakukan setiap hari?",

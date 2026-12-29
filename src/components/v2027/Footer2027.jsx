@@ -34,6 +34,42 @@ export default function Footer2027() {
             >
               info@exaque.com
             </a>
+            <div className="flex items-center gap-3 mt-3.5">
+              <a
+                href="https://www.linkedin.com/company/exaquemm/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Exaque"
+                className="inline-flex text-maroon hover:text-wine transition-colors"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5V9h3zM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM19 19h-3v-5.3c0-2.8-3-2.6-3 0V19h-3V9h3v1.4c1.4-2.5 6-2.7 6 2.4z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com/watch?v=0I2BZ5J3dV4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube Exaque"
+                className="inline-flex text-maroon hover:text-wine transition-colors"
+              >
+                <svg
+                  width="26"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M23 7s-.3-2-2-2.5C19.5 4 12 4 12 4s-7.5 0-9 .5C1.3 5 1 7 1 7s-.5 2.4-.5 5 .5 5 .5 5 .3 2 2 2.5c1.5.5 9 .5 9 .5s7.5 0 9-.5c1.7-.5 2-2.5 2-2.5s.5-2.4.5-5-.5-5-.5-5zM9 16V8l7 4z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Produk */}

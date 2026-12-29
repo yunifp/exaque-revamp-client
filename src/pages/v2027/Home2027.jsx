@@ -31,8 +31,8 @@ import iconAsuransi from "../../assets/v2027/v17b-index-11.png";
 import iconTelekomunikasi from "../../assets/v2027/v17b-index-12.png";
 import iconKesehatan from "../../assets/v2027/v17b-index-13.png";
 import iconInstitusi from "../../assets/v2027/v17b-index-14.png";
-import qrImg from "../../assets/v2027/qr.jpg";
-import founderPoster from "../../assets/v2027/founder.jpg";
+import qrImg from "../../assets/v2027/v17b-studi-kasus-1.webp";
+import founderPoster from "../../assets/v2027/v19-founder-poster.webp";
 import podcastVideo from "../../assets/v2027/podcast.mp4";
 
 const CLIENT_LOGOS = [
@@ -114,7 +114,7 @@ const INDUSTRIES = [
   {
     icon: iconKesehatan,
     title: "Kesehatan",
-    desc: "Layanan janji temu dokter",
+    desc: "Pengaturan antrean berdasarkan layanan dan janji temu dengan dokter",
   },
   {
     icon: iconInstitusi,
@@ -141,11 +141,11 @@ const HOME_FAQS_V11 = [
   },
   {
     q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
-    a: "Manajemen antrean mengatur giliran dan pemanggilan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+    a: "Manajemen antrean mengatur giliran dan pemanggilan pelanggan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
   },
   {
     q: "Apakah printer sudah termasuk paket?",
-    a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri, dengan memperhatikan kompatibilitas.",
+    a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri dengan spesifikasi yang direkomendasikan Exaque.",
   },
 ];
 

@@ -20,11 +20,11 @@ const FAQ_GROUPS = [
       },
       {
         q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
-        a: "Manajemen antrean mengatur giliran dan pemanggilan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+        a: "Manajemen antrean mengatur giliran dan pemanggilan pelanggan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
       },
       {
         q: "Apakah printer sudah termasuk paket?",
-        a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri, dengan memperhatikan kompatibilitas.",
+        a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri dengan spesifikasi yang direkomendasikan Exaque.",
       },
     ],
   },
@@ -126,7 +126,7 @@ const FAQ_GROUPS = [
       },
       {
         q: "Apakah perangkat yang sudah ada dapat dipertahankan?",
-        a: "Kompatibilitas dan kondisi perangkat harus ditinjau sebelum implementasi.",
+        a: "Perangkat dapat dipertahankan apabila kondisinya baik dan sesuai dengan spesifikasi yang direkomendasikan Exaque.",
       },
       {
         q: "Apa perbedaan dengan Manajemen Perjalanan Pelanggan?",
@@ -166,7 +166,7 @@ const FAQ_GROUPS = [
       },
       {
         q: "Apakah sistem lama harus diganti?",
-        a: "Tidak otomatis. Kondisi dan kompatibilitas sistem, lisensi serta perangkat ditinjau terlebih dahulu.",
+        a: "Tidak otomatis. Kondisi sistem, lisensi serta perangkat ditinjau terlebih dahulu berdasarkan spesifikasi yang direkomendasikan Exaque.",
       },
       {
         q: "Apakah pemantauan dilakukan setiap hari?",
