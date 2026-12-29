@@ -9,7 +9,7 @@ import {
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
 import BlogMainSection from "../../../components/informasi/BlogMainSection";
-import blogHeroImg from "../../../assets/v2027/blog-hero.png";
+import blogHeroImg from "../../../assets/v2027/v17b-blog-1.webp";
 
 export default function InformasiBlog() {
   const { openDemoModal } = useDemoModal();
@@ -28,7 +28,7 @@ export default function InformasiBlog() {
 
   const pageLead = authorName
     ? `Kumpulan artikel, wawasan, dan praktik terbaik yang ditulis langsung oleh ${authorName}.`
-    : "Temukan wawasan, tren industri, dan praktik terbaik seputar manajemen antrean, perjalanan pelanggan, serta optimalisasi operasional layanan.";
+    : "Baca artikel seputar sistem manajemen antrean, tren industri, dan kabar terbaru dari Exaque.";
 
   return (
     <div className="bg-white text-ink font-jakarta antialiased">

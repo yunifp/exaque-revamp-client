@@ -10,7 +10,7 @@ import {
   StaggerItem,
 } from "../../components/v2027/Motion2027";
 
-import apHeroImg from "../../assets/v2027/ap-hero.webp";
+import apHeroImg from "../../assets/v2027/v17b-antrepintar-1.webp";
 import apAmbilNomorImg from "../../assets/v2027/ap-ambil-nomor.webp";
 import apTungguImg from "../../assets/v2027/ap-tunggu.webp";
 import apDilayaniImg from "../../assets/v2027/ap-dilayani.webp";

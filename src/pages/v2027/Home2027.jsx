@@ -10,16 +10,27 @@ import {
   StaggerItem,
 } from "../../components/v2027/Motion2027";
 
-import heroImg from "../../assets/v2027/home-hero.webp";
+import heroImg from "../../assets/v2027/v17b-index-1.webp";
 import logoIndosat from "../../assets/v2027/indosat.png";
 import logoBcaFinance from "../../assets/v2027/bcaf.png";
 import logoAllianz from "../../assets/v2027/allianz.png";
 import logoAxaMandiri from "../../assets/v2027/axa.png";
 import logoManulife from "../../assets/v2027/manulife.png";
 import logoPrudential from "../../assets/v2027/prudential.png";
-import connectedNewImg from "../../assets/v2027/connected-new.png";
-import dashboardImg from "../../assets/v2027/dashboard.png";
+import iconConnected from "../../assets/v2027/v17b-index-2.png";
+import iconMeasured from "../../assets/v2027/v17b-index-3.png";
+import iconManaged from "../../assets/v2027/v17b-index-4.png";
+import iconAntrePintar from "../../assets/v2027/v17b-index-5.png";
+import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
+import connectedNewImg from "../../assets/v2027/v17b-index-7.webp";
+import dashboardImg from "../../assets/v2027/v17b-index-8.webp";
 import managedNewImg from "../../assets/v2027/managed-new.png";
+import iconPerbankan from "../../assets/v2027/v17b-index-9.png";
+import iconMultifinance from "../../assets/v2027/v17b-index-10.png";
+import iconAsuransi from "../../assets/v2027/v17b-index-11.png";
+import iconTelekomunikasi from "../../assets/v2027/v17b-index-12.png";
+import iconKesehatan from "../../assets/v2027/v17b-index-13.png";
+import iconInstitusi from "../../assets/v2027/v17b-index-14.png";
 import qrImg from "../../assets/v2027/qr.jpg";
 import founderPoster from "../../assets/v2027/founder.jpg";
 import podcastVideo from "../../assets/v2027/podcast.mp4";
@@ -35,7 +46,7 @@ const CLIENT_LOGOS = [
 
 const PILLARS = [
   {
-    symbol: "↔",
+    icon: iconConnected,
     title: "Connected",
     question: "Saya membutuhkan sistem antrean.",
     desc: "Atur giliran, hubungkan pelanggan dengan petugas, dan kendalikan waktu tunggu.",
@@ -43,7 +54,7 @@ const PILLARS = [
     cta: "Manajemen Antrean",
   },
   {
-    symbol: "▥",
+    icon: iconMeasured,
     title: "Measured",
     question: "Saya ingin meningkatkan kinerja cabang.",
     desc: "Kelola perjalanan pelanggan dan manfaatkan data pelayanan untuk menentukan prioritas perbaikan.",
@@ -51,7 +62,7 @@ const PILLARS = [
     cta: "Manajemen Perjalanan Pelanggan",
   },
   {
-    symbol: "⚙",
+    icon: iconManaged,
     title: "Managed",
     question: "Saya ingin sistem antrean dikelola.",
     desc: "Percayakan pengelolaan infrastruktur, aplikasi, dan dukungan teknis pada Exaque.",
@@ -62,13 +73,13 @@ const PILLARS = [
 
 const PRODUCTS = [
   {
-    symbol: "▤",
+    icon: iconAntrePintar,
     title: "AntrePintar®",
     desc: "Sistem antrean praktis dengan perangkat fleksibel, pengukuran dasar, dan opsi pengelolaan berlangganan.",
     to: "/produk/antrepintar",
   },
   {
-    symbol: "▥",
+    icon: iconEnterprise,
     title: "Exaque Enterprise",
     desc: "Manajemen perjalanan pelanggan untuk kebutuhan layanan kompleks dan jaringan cabang berskala besar.",
     to: "/produk/exaque-enterprise",
@@ -76,12 +87,37 @@ const PRODUCTS = [
 ];
 
 const INDUSTRIES = [
-  { title: "Perbankan", desc: "Antrean teller dan customer service." },
-  { title: "Multifinance", desc: "Layanan pembayaran, pengajuan, dan dokumen." },
-  { title: "Asuransi", desc: "Pelayanan polis dan klaim." },
-  { title: "Telekomunikasi", desc: "Pengalaman pelayanan di jaringan gerai." },
-  { title: "Kesehatan", desc: "Pengaturan antrean berdasarkan layanan." },
   {
+    icon: iconPerbankan,
+    title: "Perbankan",
+    desc: (
+      <>
+        Antrean <em>teller</em> dan <em>customer service</em>.
+      </>
+    ),
+  },
+  {
+    icon: iconMultifinance,
+    title: "Multifinance",
+    desc: "Pengajuan pelunasan dipercepat, pengambilan BPKB, dan layanan lainnya",
+  },
+  {
+    icon: iconAsuransi,
+    title: "Asuransi",
+    desc: "Pelayanan polis dan klaim.",
+  },
+  {
+    icon: iconTelekomunikasi,
+    title: "Telekomunikasi",
+    desc: "Pengalaman pelayanan di jaringan gerai.",
+  },
+  {
+    icon: iconKesehatan,
+    title: "Kesehatan",
+    desc: "Layanan janji temu dokter",
+  },
+  {
+    icon: iconInstitusi,
     title: "Institusi lainnya",
     desc: "Pelayanan tatap muka yang lebih terstruktur.",
   },
@@ -191,14 +227,9 @@ export default function Home2027() {
 
       {/* 2. Client Logos Trust Strip (Infinite Marquee) */}
       <div className="border-b border-line-2027 bg-white overflow-hidden">
-        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 pt-5 pb-1">
-          <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
-            Dipercaya oleh:
-          </p>
-        </div>
         <div
           aria-label="Logo klien Exaque"
-          className="relative max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 pt-3 pb-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="relative max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         >
           <div className="flex w-max animate-logo-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[0, 1].map((dupIdx) => (
@@ -243,12 +274,16 @@ export default function Home2027() {
                 className="flex flex-col justify-between p-7 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-all duration-200"
               >
                 <div>
-                  <span
+                  <img
+                    src={pillar.icon}
+                    alt=""
                     aria-hidden="true"
-                    className="w-10 h-10 rounded-[6px] bg-rose-2027 text-maroon font-bold text-[18px] grid place-items-center mb-4"
-                  >
-                    {pillar.symbol}
-                  </span>
+                    width={52}
+                    height={52}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 object-contain mb-4 block"
+                  />
                   <h3 className="text-[22px] font-extrabold tracking-[-0.03em] text-ink mb-2">
                     {pillar.title}
                   </h3>
@@ -298,12 +333,16 @@ export default function Home2027() {
                 className="p-7 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <span
+                  <img
+                    src={prod.icon}
+                    alt=""
                     aria-hidden="true"
-                    className="w-10 h-10 rounded-[6px] bg-rose-2027 text-maroon font-bold text-[18px] grid place-items-center mb-4"
-                  >
-                    {prod.symbol}
-                  </span>
+                    width={52}
+                    height={52}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 object-contain mb-4 block"
+                  />
                   <h3 className="text-[22px] font-extrabold text-ink mb-2.5">
                     {prod.title}
                   </h3>
@@ -476,6 +515,16 @@ export default function Home2027() {
                 as="article"
                 className="p-6 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/35 hover:shadow-[0_12px_28px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
+                <img
+                  src={sector.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-11 h-11 object-contain mb-3.5 block"
+                />
                 <h3 className="text-[19px] font-extrabold text-ink mb-2">
                   {sector.title}
                 </h3>

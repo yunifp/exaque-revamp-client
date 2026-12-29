@@ -3,31 +3,74 @@ import { Link } from "react-router-dom";
 import SEOMeta from "../../../components/common/SEOMeta";
 import { useDemoModal } from "../../../components/v2027/DemoModalContext";
 import { HeroReveal, Reveal } from "../../../components/v2027/Motion2027";
+import faqHeroImg from "../../../assets/v2027/v17b-faq-1.png";
 
 const FAQ_GROUPS = [
   {
-    id: "ap",
-    label: "AntrePintar®",
+    id: "umum",
+    label: "Umum",
     items: [
       {
-        q: "Apa saja yang didapat dari paket standar AntrePintar®?",
-        a: "Hosting, pengelolaan aplikasi, dukungan teknis, Exaque Hub, Pintar Mobile, Pintar Counter, Pintar Panel, Media Display, panggilan antrean, dan tiga laporan standar. Tablet atau ponsel Android dan printer Bluetooth bersifat opsional.",
+        q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
+        a: "Tidak. Saat ini Exaque Enterprise hanya tersedia melalui skema Managed Service.",
       },
       {
         q: "Apakah AntrePintar® bisa dibeli secara putus?",
         a: "Bisa. Skema default adalah Managed Service; opsi beli putus tersedia dengan cakupan sesuai penawaran.",
       },
       {
+        q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
+        a: "Manajemen antrean mengatur giliran dan pemanggilan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+      },
+      {
         q: "Apakah printer sudah termasuk paket?",
         a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri, dengan memperhatikan kompatibilitas.",
       },
+    ],
+  },
+  {
+    id: "ap",
+    label: "AntrePintar®",
+    items: [
       {
-        q: "Apakah wajib mencetak tiket?",
-        a: "Tidak. Pintar Mobile memungkinkan nomor antrean digital. Pencetakan tiket merupakan opsi sesuai kebutuhan cabang.",
+        q: "Apa itu AntrePintar®?",
+        a: "AntrePintar® adalah sistem manajemen antrean yang membantu Anda mengatur alur pelanggan, mulai dari pengambilan nomor antrean, pemanggilan, hingga pelayanan di konter. Sistem mendukung tiket virtual maupun tiket kertas serta menyediakan laporan operasional untuk meninjau aktivitas pelayanan.",
       },
       {
-        q: "Apa fungsi Exaque Hub?",
-        a: "Exaque Hub mendukung mode hybrid dan berfungsi sebagai media display. Lingkup fungsi hybrid mengikuti rancangan penerapan.",
+        q: "Berapa biayanya?",
+        a: "Untuk informasi harga, silakan hubungi tim penjualan kami.",
+      },
+      {
+        q: "Apakah AntrePintar® bisa digunakan untuk banyak cabang?",
+        a: "Bisa.",
+      },
+      {
+        q: "Berapa jumlah konter maksimal untuk AntrePintar®?",
+        a: "Paket AntrePintar® tersedia dalam 3 pilihan: Kecil (1–4 konter), Medium (5–7 konter), dan Besar (8–10 konter).",
+      },
+      {
+        q: "Komponen perangkat keras apa saja yang didapatkan dalam paket AntrePintar® Managed Service?",
+        a: "Perangkat Exaque Hub akan dipinjamkan selama periode kontrak.",
+      },
+      {
+        q: "Komponen perangkat keras apa saja yang diperlukan dalam paket AntrePintar® stand-alone?",
+        a: "Perangkat Exaque Hub wajib tersedia untuk skema stand-alone (beli putus). Perangkat tambahan yang umum digunakan meliputi kios, layar di ruang tunggu, dan pencetak tiket. Namun, perangkat tambahan tersebut tidak wajib jika Anda menggunakan sistem antrean virtual dengan tiket seluler.",
+      },
+      {
+        q: "Apakah opsi stand-alone (beli putus) bisa di-upgrade ke Managed Service?",
+        a: "Bisa.",
+      },
+      {
+        q: "Apakah AntrePintar® dapat disesuaikan untuk keperluan branding?",
+        a: "AntrePintar® dapat disesuaikan agar selaras dengan pencitraan merek (branding) Anda. Antarmuka pengguna pada kios, tampilan media, maupun aplikasi seluler dapat diatur dengan menyertakan logo dan warna perusahaan, sehingga menghadirkan pengalaman yang konsisten dengan identitas merek bagi pelanggan.",
+      },
+      {
+        q: "Bagaimana AntrePintar® berintegrasi dengan sistem yang sudah ada?",
+        a: "Saat ini AntrePintar® belum mendukung integrasi dengan sistem lain.",
+      },
+      {
+        q: "Bagaimana cara menjadwalkan sesi demo?",
+        a: "Hubungi tim penjualan kami untuk menjadwalkan demo.",
       },
     ],
   },
@@ -36,34 +79,80 @@ const FAQ_GROUPS = [
     label: "Exaque Enterprise",
     items: [
       {
-        q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
-        a: "Tidak. Saat ini Exaque Enterprise hanya tersedia melalui skema Managed Service.",
-      },
-      {
         q: "Apa perbedaan Exaque Enterprise dan AntrePintar®?",
-        a: "AntrePintar® berfokus pada manajemen antrean yang praktis, termasuk laporan standar. Exaque Enterprise dirancang untuk manajemen perjalanan pelanggan yang lebih kompleks dan analisis kinerja jaringan cabang.",
+        a: "AntrePintar® fokus pada manajemen antrean dan laporan operasional dasar. Exaque Enterprise menangani perjalanan pelanggan lebih luas, termasuk janji temu, umpan balik serta pengukuran kinerja cabang secara lebih mendalam.",
       },
       {
-        q: "Apakah dapat digunakan pada banyak cabang?",
-        a: "Exaque Enterprise dirancang untuk kebutuhan jaringan cabang; cakupan dan konfigurasi disesuaikan dengan institusi.",
+        q: "Apakah Exaque Enterprise dapat digunakan pada banyak cabang?",
+        a: "Ya. Exaque Enterprise dirancang untuk pengelolaan jaringan cabang. Cakupan, kapasitas dan struktur akses disesuaikan dengan kebutuhan perusahaan.",
+      },
+      {
+        q: "Apakah pelanggan harus membuat janji temu?",
+        a: "Tidak. Sistem dapat dikonfigurasi untuk mengelola pelanggan yang datang langsung maupun memiliki janji temu.",
+      },
+      {
+        q: "Apakah bisa diintegrasikan dengan sistem yang sudah ada?",
+        a: "Kebutuhan integrasi akan dievaluasi berdasarkan sistem yang digunakan, kapabilitas versi aplikasi, keamanan data dan ruang lingkup yang disepakati.",
+      },
+      {
+        q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
+        a: "Tidak. Exaque Enterprise tersedia melalui Managed Service.",
+      },
+      {
+        q: "Berapa biayanya?",
+        a: "Untuk informasi harga, silakan hubungi tim penjualan kami.",
+      },
+      {
+        q: "Bagaimana menjadwalkan demo?",
+        a: "Gunakan tombol Minta Demo untuk menghubungi tim penjualan Exaque dan menjadwalkan sesi demo.",
       },
     ],
   },
   {
-    id: "sol",
-    label: "Manajemen Antrean & Perjalanan Pelanggan",
+    id: "antrean",
+    label: "Manajemen Antrean",
     items: [
       {
-        q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
-        a: "Manajemen antrean mengatur giliran dan pemanggilan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+        q: "Apakah pelanggan wajib mencetak tiket?",
+        a: "Tidak. Pilihan tiket virtual dan tiket kertas disesuaikan dengan kebutuhan layanan.",
       },
       {
-        q: "Apakah sistem lama harus diganti seluruhnya?",
-        a: "Belum tentu. Perangkat dan lingkungan yang ada perlu ditinjau untuk menentukan kompatibilitas dan kebutuhan pembaruan.",
+        q: "Apakah media display dan panggilan suara dapat digunakan bersamaan?",
+        a: "Ya, sesuai perangkat dan konfigurasi yang disepakati.",
       },
       {
-        q: "Apakah antrean ponsel menggantikan tiket cetak?",
-        a: "Tidak harus. Kedua cara dapat digunakan sesuai kebutuhan dan konfigurasi.",
+        q: "Apakah sistem menjamin waktu tunggu tertentu?",
+        a: "Tidak. Waktu tunggu dipengaruhi oleh jumlah pelanggan, kapasitas petugas dan proses pelayanan. Sistem membantu mengatur giliran dan menyediakan informasi untuk evaluasi.",
+      },
+      {
+        q: "Apakah perangkat yang sudah ada dapat dipertahankan?",
+        a: "Kompatibilitas dan kondisi perangkat harus ditinjau sebelum implementasi.",
+      },
+      {
+        q: "Apa perbedaan dengan Manajemen Perjalanan Pelanggan?",
+        a: "Manajemen Antrean berfokus pada kedatangan, menunggu, pemanggilan, pelayanan dan laporan berkala. Manajemen Perjalanan Pelanggan mencakup tahapan yang lebih luas serta pengukuran Branch Performance.",
+      },
+    ],
+  },
+  {
+    id: "perjalanan",
+    label: "Manajemen Perjalanan Pelanggan",
+    items: [
+      {
+        q: "Apa perbedaan Manajemen Antrean dan Manajemen Perjalanan Pelanggan?",
+        a: "Manajemen Antrean mengatur alur sejak kedatangan hingga pelayanan serta laporan operasional. Manajemen Perjalanan Pelanggan menghubungkan tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+      },
+      {
+        q: "Apakah semua modul harus diaktifkan?",
+        a: "Tidak. Modul disesuaikan dengan kebutuhan dan konfigurasi yang disepakati.",
+      },
+      {
+        q: "Apakah data dapat digunakan untuk membandingkan cabang?",
+        a: "Ya, sesuai konfigurasi, definisi indikator yang konsisten, dan ketersediaan data.",
+      },
+      {
+        q: "Apakah Exaque Enterprise dapat dibeli secara putus?",
+        a: "Saat ini Exaque Enterprise tersedia hanya melalui Managed Service.",
       },
     ],
   },
@@ -72,16 +161,28 @@ const FAQ_GROUPS = [
     label: "Managed Service",
     items: [
       {
-        q: "Apa saja yang dikelola Exaque?",
-        a: "Hosting, pengelolaan aplikasi, dan dukungan teknis sesuai produk, konfigurasi, serta perjanjian layanan.",
+        q: "Apakah Managed Service sama dengan membeli sistem antrean?",
+        a: "Tidak. Managed Service merupakan layanan pengelolaan sistem dengan komitmen yang disepakati, bukan sekadar pembelian perangkat.",
       },
       {
-        q: "Bagaimana komitmen dukungan dan keamanan?",
-        a: "Lingkup dukungan, layanan, tata kelola akses, penempatan data dan SLA disepakati dalam kontrak berdasarkan kebutuhan institusi.",
+        q: "Apakah sistem lama harus diganti?",
+        a: "Tidak otomatis. Kondisi dan kompatibilitas sistem, lisensi serta perangkat ditinjau terlebih dahulu.",
       },
       {
-        q: "Apakah Managed Service dapat berkembang mengikuti cabang?",
-        a: "Konfigurasi dan kapasitas dapat direncanakan sesuai skala jaringan serta kebutuhan layanan.",
+        q: "Apakah pemantauan dilakukan setiap hari?",
+        a: "Jam layanan, frekuensi pemantauan, indikator dan waktu respons ditentukan dalam perjanjian layanan.",
+      },
+      {
+        q: "Apakah performa cabang dijamin?",
+        a: "Exaque berkomitmen pada SLA layanan yang disepakati. Performa cabang dipengaruhi staf, kebijakan, permintaan layanan dan pelaksanaan tindakan.",
+      },
+      {
+        q: "Apakah perangkat dan lisensi termasuk?",
+        a: "Komponen yang termasuk atau di luar layanan dirinci sesuai produk, arsitektur dan proposal.",
+      },
+      {
+        q: "Bagaimana biaya ditentukan?",
+        a: "Penawaran mempertimbangkan cabang aktif, periode, cakupan layanan, infrastruktur dan pekerjaan implementasi.",
       },
     ],
   },
@@ -91,16 +192,16 @@ export default function InformasiFaq() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <div className="bg-white text-ink font-jakarta">
+    <div className="bg-white text-ink font-jakarta antialiased">
       <SEOMeta
         title="FAQ | Exaque"
-        description="Temukan jawaban berdasarkan produk dan solusi Exaque: AntrePintar®, Exaque Enterprise, Manajemen Antrean, Manajemen Perjalanan Pelanggan, dan Managed Service."
+        description="Temukan jawaban atas pertanyaan seputar produk dan solusi Exaque: AntrePintar®, Exaque Enterprise, Manajemen Antrean, Manajemen Perjalanan Pelanggan, dan Managed Service."
         url="https://exaque.com/informasi/faq"
         exactTitle={true}
       />
 
       {/* 1. HERO */}
-      <section className="bg-soft-2027 border-b border-line-2027 py-14 md:py-20">
+      <section className="bg-white border-b border-line-2027 py-14 md:py-20">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <HeroReveal>
             <nav className="text-[13px] text-ink-secondary mb-6 flex flex-wrap items-center gap-1.5">
@@ -113,48 +214,69 @@ export default function InformasiFaq() {
               <span className="text-ink font-semibold">FAQ</span>
             </nav>
 
-            <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
-              Pertanyaan yang sering diajukan
-            </h1>
-            <p className="text-[16px] md:text-[17.5px] text-ink-secondary leading-[1.68] mb-7 max-w-[680px]">
-              Temukan jawaban berdasarkan produk dan solusi.
-            </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-4">
+                  Pertanyaan yang{" "}
+                  <span className="text-maroon">sering diajukan</span>
+                </h1>
+                <p className="text-[16px] md:text-[17.5px] text-ink-secondary leading-[1.68] mb-7">
+                  Temukan jawaban atas pertanyaan seputar produk dan solusi
+                  Exaque.
+                </p>
 
-            <div className="flex flex-wrap gap-2.5">
-              {FAQ_GROUPS.map((group) => (
-                <a
-                  key={group.id}
-                  href={`#${group.id}`}
-                  className="px-4 py-2 rounded-full text-[13.5px] font-semibold bg-white border border-line-2027 text-ink hover:border-maroon hover:text-maroon transition-colors"
-                >
-                  {group.label}
-                </a>
-              ))}
+                <div className="flex flex-wrap gap-2">
+                  {FAQ_GROUPS.map((group) => (
+                    <a
+                      key={group.id}
+                      href={`#${group.id}`}
+                      className="px-3.5 py-1.5 rounded-full text-[13px] font-semibold bg-soft-2027 border border-line-2027 text-ink hover:border-maroon hover:text-maroon transition-colors"
+                    >
+                      {group.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-soft-2027 shadow-[0_18px_42px_-24px_rgba(35,10,20,0.2)]">
+                  <img
+                    src={faqHeroImg}
+                    alt="Konsultasi antara pelanggan dan petugas mengenai solusi layanan Exaque"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-auto block object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </HeroReveal>
         </div>
       </section>
 
       {/* 2. FAQ GROUPS */}
-      <section className="py-16 md:py-22">
-        <div className="max-w-[860px] mx-auto px-5 md:px-6 space-y-14">
+      <section className="py-16 md:py-22 bg-soft-2027">
+        <div className="max-w-[900px] mx-auto px-5 md:px-6 space-y-12">
           {FAQ_GROUPS.map((group) => (
             <Reveal key={group.id}>
-              <div id={group.id} className="scroll-mt-24">
+              <div
+                id={group.id}
+                className="scroll-mt-24 p-6 sm:p-8 rounded-xl bg-white border border-line-2027"
+              >
                 <h2 className="text-[22px] md:text-[26px] font-extrabold tracking-[-0.02em] text-ink mb-5">
                   {group.label}
                 </h2>
-                <div className="divide-y divide-line-2027 border-y border-line-2027">
+                <div className="divide-y divide-line-2027 border-t border-line-2027">
                   {group.items.map((item) => (
-                    <details key={item.q} className="group py-5">
-                      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[16px] font-bold text-ink hover:text-maroon transition-colors">
+                    <details key={item.q} className="group py-4 sm:py-5">
+                      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[15.5px] sm:text-[16px] font-bold text-ink hover:text-maroon transition-colors">
                         <span>{item.q}</span>
                         <span
-                    aria-hidden="true"
-                    className="shrink-0 w-6 h-6 rounded-full border border-line-2027 grid place-items-center text-maroon text-[16px] leading-none transition-transform duration-200 group-open:rotate-45 group-open:bg-rose-2027"
-                  >
-                    +
-                  </span>
+                          aria-hidden="true"
+                          className="shrink-0 w-6 h-6 rounded-full border border-line-2027 grid place-items-center text-maroon text-[16px] leading-none transition-transform duration-200 group-open:rotate-45 group-open:bg-rose-2027"
+                        >
+                          +
+                        </span>
                       </summary>
                       <p className="mt-3 text-[15px] text-ink-secondary leading-[1.68]">
                         {item.a}
