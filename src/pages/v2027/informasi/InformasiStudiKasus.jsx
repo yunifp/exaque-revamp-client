@@ -8,7 +8,6 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
-import StoryMainSection from "../../../components/informasi/storymainsection";
 import indosatLogo from "../../../assets/v2027/indosat.png";
 import indosatHeroImg from "../../../assets/v2027/v17b-studi-kasus-1.webp";
 import qrImg from "../../../assets/v2027/qr.jpg";
@@ -501,22 +500,7 @@ export default function InformasiStudiKasus() {
         </div>
       </section>
 
-      {/* 8. KISAH PELANGGAN CMS (LIVE BACKEND API) */}
-      <section className="py-16 md:py-20 bg-soft-2027 border-t border-line-2027">
-        <div className="max-w-[1140px] mx-auto px-5 md:px-6 mb-4">
-          <Reveal>
-            <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-              Kisah Pelanggan Lainnya
-            </p>
-            <h2 className="text-[26px] md:text-[32px] font-extrabold tracking-[-0.025em] text-ink">
-              Pengalaman implementasi di berbagai institusi.
-            </h2>
-          </Reveal>
-        </div>
-        <StoryMainSection />
-      </section>
-
-      {/* 9. CTA */}
+      {/* 8. CTA */}
       <section className="py-14 md:py-16 bg-wine-dark text-white">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-[640px]">
