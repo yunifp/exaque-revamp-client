@@ -191,9 +191,14 @@ export default function Home2027() {
 
       {/* 2. Client Logos Trust Strip (Infinite Marquee) */}
       <div className="border-b border-line-2027 bg-white overflow-hidden">
+        <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 pt-5 pb-1">
+          <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
+            Dipercaya oleh:
+          </p>
+        </div>
         <div
           aria-label="Logo klien Exaque"
-          className="relative max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+          className="relative max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 pt-3 pb-6 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         >
           <div className="flex w-max animate-logo-marquee hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[0, 1].map((dupIdx) => (

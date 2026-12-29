@@ -1,27 +1,33 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import SEOMeta from "../components/common/SEOMeta";
-import heroMobileTicketImg from "../assets/hero-panduan-antrean-ponsel.webp";
-import videoThumbImg from "../assets/panduan-antrean-ponsel-video-thumb.jpg";
-import relatedArticleImg from "../assets/panduan-antrean-ponsel-related.webp";
-import ctaTeamImg from "../assets/panduan-antrean-ponsel-cta.webp";
+import { useDemoModal } from "../components/v2027/DemoModalContext";
+import {
+  HeroReveal,
+  Reveal,
+} from "../components/v2027/Motion2027";
+import videoThumb from "../assets/v2027/v17-panduan-keandalan-antrean-ponsel-1.jpg";
+import indosatLogo from "../assets/v2027/indosat.png";
+
+const PAGE_URL = "https://exaque.com/panduan-keandalan-antrean-ponsel";
+const OG_IMAGE = "https://exaque.com/og-panduan-antrean-ponsel.jpg";
+const YOUTUBE_EMBED =
+  "https://www.youtube-nocookie.com/embed/XJt0elOdlis?autoplay=1&rel=0&playsinline=1";
+const YOUTUBE_WATCH = "https://www.youtube.com/watch?v=XJt0elOdlis";
 
 const TOC_ITEMS = [
-  { id: "ilustrasi-alur", label: "Ilustrasi alur pelanggan" },
-  { id: "uji-1", label: "Status antrean" },
-  { id: "uji-2", label: "Pemanggilan" },
-  { id: "uji-3", label: "Gangguan koneksi" },
-  { id: "uji-4", label: "Dukungan operasional & SLA" },
-  { id: "studi-kasus", label: "Baca juga artikel kami" },
+  { href: "#uji-1", label: "Status antrean" },
+  { href: "#uji-2", label: "Pemanggilan" },
+  { href: "#uji-3", label: "Gangguan koneksi" },
+  { href: "#uji-4", label: "Dukungan & SLA" },
 ];
 
 const EVALUATION_AREAS = [
   {
     id: "uji-1",
-    number: "1.",
+    num: "01.",
     title: "Status antrean sesuai kondisi pelayanan",
-    hasFootnote: true,
-    footnote: "*Selagi browser masih dibuka",
+    hasAsterisk: true,
     intro:
       "Pelanggan perlu mengetahui perkembangan antreannya. Informasi yang tertinggal dapat membuat pelanggan tetap menunggu ketika gilirannya sudah dipanggil.",
     tests: [
@@ -29,12 +35,17 @@ const EVALUATION_AREAS = [
       "Bandingkan nomor, status, dan konter tujuan pada kedua sisi.",
       "Periksa apakah pembaruan berjalan otomatis dan apakah gangguan koneksi terlihat jelas.",
     ],
-    warning:
+    watch:
       "Pelanggan harus berulang kali menyegarkan halaman atau tidak dapat mengetahui apakah informasi yang dilihat masih berlaku.",
+    footnote: (
+      <>
+        *Selagi <em>browser</em> masih dibuka
+      </>
+    ),
   },
   {
     id: "uji-2",
-    number: "2.",
+    num: "02.",
     title: "Pemanggilan antrean jelas dan mudah dipahami",
     intro:
       "Saat nomor antrean dipanggil, pelanggan harus mendapatkan informasi yang jelas mengenai gilirannya dan lokasi pelayanan yang harus dituju.",
@@ -43,12 +54,16 @@ const EVALUATION_AREAS = [
       "Periksa kesesuaian informasi pada ponsel, layar, atau kanal pemanggilan yang digunakan.",
       "Uji saat halaman berada di latar belakang dan layar ponsel terkunci; catat batasan serta alternatif pemberitahuannya.",
     ],
-    warning:
-      "Notifikasi dijanjikan tanpa penjelasan tentang izin, perangkat, browser, dan kondisi yang diperlukan.",
+    watch: (
+      <>
+        Notifikasi dijanjikan tanpa penjelasan tentang izin, perangkat,{" "}
+        <em>browser</em>, dan kondisi yang diperlukan.
+      </>
+    ),
   },
   {
     id: "uji-3",
-    number: "3.",
+    num: "03.",
     title: "Nomor antrean tidak hilang saat koneksi terputus",
     intro:
       "Koneksi dapat terganggu. Evaluasi perlu mencakup kejelasan status, konsistensi data, dan prosedur agar pelayanan dapat dilanjutkan.",
@@ -57,12 +72,12 @@ const EVALUATION_AREAS = [
       "Simulasikan gangguan koneksi perangkat petugas di lingkungan pengujian.",
       "Periksa apakah tiket tetap dikenali, status kembali sesuai, dan tidak terjadi pencatatan ganda.",
     ],
-    warning:
+    watch:
       "Tampilan tetap seolah normal saat koneksi terputus, tiket terduplikasi, atau petugas tidak memiliki prosedur pelayanan sementara.",
   },
   {
     id: "uji-4",
-    number: "4.",
+    num: "04.",
     title: "Dukungan operasional dan SLA yang jelas",
     intro:
       "Pastikan tim cabang maupun kantor pusat mudah mendapatkan bantuan saat terjadi gangguan, dengan prosedur penanganan dan SLA yang jelas.",
@@ -71,527 +86,343 @@ const EVALUATION_AREAS = [
       "Periksa catatan kejadian yang tersedia untuk menelusuri masalah.",
       "Tinjau bagaimana masalah berulang dievaluasi dan tindakan perbaikannya ditindaklanjuti.",
     ],
-    warning:
+    watch:
       "Dukungan hanya dijelaskan sebagai “hubungi kami jika ada masalah”, tanpa proses dan penanggung jawab yang jelas.",
   },
 ];
 
-function PanduanKeandalanAntreanPonsel() {
-  const [activeId, setActiveId] = useState("ilustrasi-alur");
-  const [tocOpen, setTocOpen] = useState(true);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+export default function PanduanKeandalanAntreanPonsel() {
+  const { openDemoModal } = useDemoModal();
+  const [playVideo, setPlayVideo] = useState(false);
 
-  // Sync TOC open state on mobile vs desktop
-  useEffect(() => {
-    const syncToc = () => {
-      if (window.innerWidth < 768) {
-        setTocOpen(false);
-      } else {
-        setTocOpen(true);
-      }
-    };
-    syncToc();
-    window.addEventListener("resize", syncToc);
-    return () => window.removeEventListener("resize", syncToc);
-  }, []);
-
-  // Scroll-spy for TOC active highlight
-  useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const sectionIds = TOC_ITEMS.map((item) => item.id);
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
-          );
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: "4 Cara Memilih Antrean Ponsel yang Andal",
+        description:
+          "Panduan praktis bagi tim operasional, CX, dan IT untuk memilih dan menguji keandalan sistem antrean ponsel sebelum diterapkan di cabang.",
+        image: OG_IMAGE,
+        mainEntityOfPage: PAGE_URL,
+        author: {
+          "@type": "Organization",
+          name: "Exaque",
+          url: "https://exaque.com",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "PT Exaque Mandiri Makmur",
+          url: "https://exaque.com",
+        },
       },
       {
-        rootMargin: "-100px 0px -55% 0px",
-        threshold: 0.05,
-      }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  const handleTocClick = (e, id) => {
-    e.preventDefault();
-    const target = document.getElementById(id);
-    if (target) {
-      const offset = window.innerWidth < 768 ? 84 : 100;
-      const top =
-        target.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      setActiveId(id);
-      if (window.innerWidth < 768) {
-        setTocOpen(false);
-      }
-    }
+        "@type": "HowTo",
+        name: "4 Cara Memilih Antrean Ponsel yang Andal",
+        step: EVALUATION_AREAS.map((area, i) => ({
+          "@type": "HowToStep",
+          position: i + 1,
+          name: area.title,
+          text: area.intro,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Beranda",
+            item: "https://exaque.com/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Panduan Keandalan Antrean Ponsel",
+            item: PAGE_URL,
+          },
+        ],
+      },
+      {
+        "@type": "VideoObject",
+        name: "Ilustrasi Perjalanan Pelanggan dengan Antrean Ponsel Exaque",
+        description:
+          "Ilustrasi dari mengambil nomor hingga kembali untuk dilayani menggunakan antrean ponsel.",
+        thumbnailUrl: OG_IMAGE,
+        embedUrl: "https://www.youtube-nocookie.com/embed/XJt0elOdlis",
+        contentUrl: YOUTUBE_WATCH,
+        uploadDate: "2026-12-17",
+      },
+    ],
   };
 
-  const pageUrl = "https://exaque.com/panduan-keandalan-antrean-ponsel";
-  const ogImageUrl = "https://exaque.com/og-panduan-antrean-ponsel.jpg";
-
-  const structuredSchemas = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: "Cara memilih antrean ponsel yang andal",
-      alternativeHeadline: "Apakah sistem antrean ponsel Anda sudah andal?",
-      description:
-        "Pelajari cara memilih antrean ponsel yang andal melalui empat area evaluasi: status antrean, pemanggilan, gangguan koneksi, dan dukungan operasional.",
-      image: [ogImageUrl],
-      inLanguage: "id-ID",
-      datePublished: "2026-12-17",
-      dateModified: "2026-12-23",
-      author: {
-        "@type": "Organization",
-        name: "PT Exaque Mandiri Makmur",
-        url: "https://exaque.com",
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "PT Exaque Mandiri Makmur",
-        url: "https://exaque.com",
-        logo: {
-          "@type": "ImageObject",
-          url: "https://exaque.com/logo.png",
-        },
-      },
-      mainEntityOfPage: {
-        "@type": "WebPage",
-        "@id": pageUrl,
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: "Cara Memilih Antrean Ponsel (Mobile Ticket) yang Andal",
-      description:
-        "Empat area evaluasi untuk menilai keandalan sistem antrean ponsel sebelum diterapkan di cabang.",
-      image: ogImageUrl,
-      inLanguage: "id-ID",
-      step: EVALUATION_AREAS.map((area, idx) => ({
-        "@type": "HowToStep",
-        position: idx + 1,
-        name: area.title,
-        text: `${area.intro} ${area.tests.join(" ")}`,
-        url: `${pageUrl}#${area.id}`,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Beranda",
-          item: "https://exaque.com/",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Cara Memilih Antrean Ponsel yang Andal",
-          item: pageUrl,
-        },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "VideoObject",
-      name: "Solusi Kemudahan Perjalanan Pelanggan di Cabang — Exaque",
-      description:
-        "Ilustrasi pengalaman pelanggan saat menggunakan antrean ponsel (mobile ticket), dari mengambil nomor hingga kembali untuk dilayani.",
-      thumbnailUrl: [
-        "https://img.youtube.com/vi/XJt0elOdlis/maxresdefault.jpg",
-        ogImageUrl,
-      ],
-      uploadDate: "2026-12-17T00:00:00+07:00",
-      embedUrl: "https://www.youtube-nocookie.com/embed/XJt0elOdlis",
-      contentUrl: "https://www.youtube.com/watch?v=XJt0elOdlis",
-      publisher: {
-        "@type": "Organization",
-        name: "PT Exaque Mandiri Makmur",
-        url: "https://exaque.com",
-      },
-    },
-  ];
-
   return (
-    <div className="bg-white text-[#364152] min-h-screen antialiased">
+    <div className="bg-white text-ink font-jakarta antialiased">
       <SEOMeta
-        title="Cara memilih antrean ponsel yang andal | Exaque"
-        description="Pelajari cara memilih antrean ponsel yang andal melalui empat area evaluasi: status antrean, pemanggilan, gangguan koneksi, dan dukungan operasional."
-        url={pageUrl}
+        title="4 Cara Memilih Antrean Ponsel yang Andal | Exaque"
+        description="Apakah sistem antrean ponsel Anda sudah andal? Panduan praktis untuk tim operasional, CX, dan IT."
+        image={OG_IMAGE}
+        url={PAGE_URL}
         type="article"
-        image={ogImageUrl}
         exactTitle={true}
-        schemas={structuredSchemas}
+        schemaData={schemaData}
       />
 
-      {/* Hero Section */}
-      <section
-        aria-labelledby="hero-title"
-        className="relative min-h-[430px] md:min-h-[600px] flex items-center justify-center rounded-b-2xl overflow-hidden text-white bg-[#383636] bg-cover bg-[62%_center] md:bg-center print:min-h-0 print:bg-white print:text-[#111]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.60), rgba(0, 0, 0, 0.60)), url(${heroMobileTicketImg})`,
-        }}
-      >
-        <div className="w-full max-w-[1536px] mx-auto px-5 md:px-6 text-center pt-[94px] pb-[54px] md:pt-[100px] md:pb-20 print:py-4">
-          <h1
-            id="hero-title"
-            className="text-[30px] md:text-[36px] xl:text-[44px] font-bold leading-[1.22] md:leading-[1.25] tracking-[-0.3px] max-w-[1100px] mx-auto mb-5 md:mb-6"
-          >
-            Cara memilih antrean ponsel yang andal
-          </h1>
-          <p className="text-[17px] md:text-[20px] leading-[1.5] max-w-[970px] mx-auto mb-4 md:mb-[18px] text-white/95">
-            Apakah sistem antrean ponsel Anda sudah andal?
-          </p>
-          <p className="text-[14px] md:text-[15px] leading-[1.5] text-gray-100 m-0">
-            4 area evaluasi untuk tim operasional, CX, dan IT
-          </p>
+      {/* 1. HERO */}
+      <section className="bg-soft-2027 border-b border-line-2027 py-14 md:py-20">
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6">
+          <HeroReveal>
+            <nav className="text-[13px] text-ink-secondary mb-6 flex flex-wrap items-center gap-1.5">
+              <Link to="/" className="hover:text-maroon transition-colors">
+                Beranda
+              </Link>
+              <span>/</span>
+              <span>Sumber Daya</span>
+              <span>/</span>
+              <span className="text-ink font-semibold">
+                Panduan Keandalan Antrean Ponsel
+              </span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
+                  4 cara memilih antrean ponsel{" "}
+                  <span className="text-maroon">yang andal.</span>
+                </h1>
+                <p className="text-[16px] md:text-[17px] text-ink-secondary leading-[1.68] mb-7">
+                  Apakah sistem antrean ponsel Anda sudah andal? Panduan praktis
+                  untuk tim operasional, CX, dan IT.
+                </p>
+                <a
+                  href="#uji-1"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-maroon hover:bg-wine text-white transition-all hover:-translate-y-0.5"
+                >
+                  Jelajahi 4 cara <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-black shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-video relative">
+                  {playVideo ? (
+                    <iframe
+                      src={YOUTUBE_EMBED}
+                      title="Ilustrasi perjalanan pelanggan dengan antrean ponsel"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="w-full h-full border-0"
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPlayVideo(true)}
+                      aria-label="Putar video ilustrasi perjalanan pelanggan"
+                      className="group relative w-full h-full block cursor-pointer"
+                    >
+                      <img
+                        src={videoThumb}
+                        alt="Cuplikan video Exaque: ilustrasi perjalanan pelanggan dengan antrean ponsel"
+                        fetchPriority="high"
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-black/25 group-hover:bg-black/35 transition-colors flex items-center justify-center"
+                      >
+                        <span className="w-16 h-16 rounded-full bg-maroon/95 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            className="w-7 h-7 ml-1"
+                          >
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </span>
+                      </span>
+                    </button>
+                  )}
+                </div>
+                <div className="mt-3 text-[13px] text-ink-secondary">
+                  <a
+                    href={YOUTUBE_WATCH}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-maroon hover:underline underline-offset-4"
+                  >
+                    Tonton video di YouTube ↗
+                  </a>
+                  <p className="mt-1">
+                    Ilustrasi dari mengambil nomor hingga kembali untuk
+                    dilayani, bukan hasil pengujian. Video membutuhkan koneksi
+                    internet.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </HeroReveal>
         </div>
       </section>
 
-      {/* Main Content + Sticky TOC Layout */}
-      <div className="w-full max-w-[1280px] mx-auto px-5 md:px-6 pt-[26px] pb-9 md:pt-12 md:pb-[58px] block md:grid md:grid-cols-[minmax(185px,0.85fr)_minmax(0,2.65fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] items-start md:gap-8 xl:gap-12">
-        {/* Table of Contents */}
-        <nav
-          aria-label="Daftar Isi"
-          className="mb-[30px] md:mb-0 md:sticky md:top-[100px] bg-[#f9fafb] border border-[#f3f4f6] rounded-xl md:rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,0.055)] px-[18px] py-4 md:p-5 xl:p-6 print:hidden"
-        >
-          <button
-            type="button"
-            onClick={() => setTocOpen((prev) => !prev)}
-            aria-expanded={tocOpen}
-            className="w-full flex items-center justify-between gap-3 text-left text-[17px] md:text-[18px] font-bold text-[#101828] leading-[1.4] md:pb-2.5 md:border-b md:border-[#d1d5db] md:mb-3.5 md:pointer-events-none cursor-pointer focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#d583a4] focus-visible:ring-offset-4 rounded"
-          >
-            <span>Daftar Isi</span>
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className={`md:hidden transition-transform duration-150 ${
-                tocOpen ? "rotate-180" : ""
-              }`}
-            >
-              <path d="m4 6 4 4 4-4" />
-            </svg>
-          </button>
-
-          <div
-            className={`${
-              tocOpen
-                ? "grid border-t border-[#e5e7eb] mt-3 pt-3.5 md:border-t-0 md:mt-0 md:pt-0"
-                : "hidden md:grid"
-            } gap-3`}
-          >
-            {TOC_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleTocClick(e, item.id)}
-                  className={`text-[14px] leading-[1.4] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#d583a4] focus-visible:ring-offset-4 rounded ${
-                    isActive
-                      ? "text-accent font-semibold"
-                      : "text-[#4b5563] hover:text-accent"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              );
-            })}
+      {/* STICKY SUB-NAV */}
+      <nav
+        aria-label="Navigasi panduan"
+        className="sticky top-[76px] lg:top-[84px] z-30 bg-white/95 backdrop-blur border-b border-line-2027"
+      >
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-ink-secondary">
+            4 cara memilih
+          </span>
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-[13.5px] font-semibold">
+            {TOC_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-ink-secondary hover:text-maroon transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
-        </nav>
+        </div>
+      </nav>
 
-        {/* Article Column */}
-        <article id="panduan" className="min-w-0">
-          {/* Video Ilustrasi Alur */}
-          <section
-            id="ilustrasi-alur"
-            aria-labelledby="video-heading"
-            className="mb-[34px] md:mb-12 scroll-mt-[84px] md:scroll-mt-[100px]"
-          >
-            <h2
-              id="video-heading"
-              className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]"
-            >
-              Dari mengambil nomor hingga kembali untuk dilayani
-            </h2>
-
-            <figure className="mb-[19px]">
-              <div className="relative w-full aspect-video bg-[#171717] overflow-hidden rounded-[10px] md:rounded-[14px] shadow-[0_3px_13px_rgba(17,24,39,0.1)] print:shadow-none">
-                {isVideoPlaying ? (
-                  <iframe
-                    src="https://www.youtube-nocookie.com/embed/XJt0elOdlis?autoplay=1&rel=0&playsinline=1"
-                    title="Solusi kemudahan perjalanan pelanggan di cabang — Exaque"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="absolute inset-0 w-full h-full border-0"
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setIsVideoPlaying(true)}
-                    aria-label="Putar video Solusi kemudahan perjalanan pelanggan di cabang"
-                    className="group relative block w-full h-full p-0 border-0 bg-[#161616] text-white cursor-pointer focus-visible:outline-[3px] focus-visible:outline-white focus-visible:-outline-offset-[7px]"
-                  >
-                    <img
-                      src={videoThumbImg}
-                      width={1280}
-                      height={720}
-                      alt="Thumbnail video Exaque: Seamless Customer Journey"
-                      className="w-full h-full object-cover block"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-b from-black/[0.03] to-black/[0.16] pointer-events-none"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="grid place-items-center absolute z-10 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-accent group-hover:bg-accent-hover text-white w-[63px] h-[48px] md:w-[76px] md:h-[55px] rounded-[13px] md:rounded-2xl shadow-[0_5px_24px_rgba(0,0,0,0.35)] transition-all duration-200 group-hover:scale-[1.06] print:hidden"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="30"
-                        height="30"
-                        fill="currentColor"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                  </button>
-                )}
-              </div>
-
-              <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[12px] md:text-[13px] leading-[1.5] text-[#4b5563] pt-2.5">
-                <span>
-                  Solusi kemudahan perjalanan pelanggan di cabang · Exaque
-                </span>
-                <a
-                  href="https://www.youtube.com/watch?v=XJt0elOdlis"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent font-semibold hover:underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#d583a4] focus-visible:ring-offset-4 rounded"
-                >
-                  Tonton di YouTube ↗
-                </a>
-              </figcaption>
-            </figure>
-
-            <p className="text-[16px] leading-[1.625] mb-4">
-              Video ini merupakan ilustrasi pengalaman pelanggan saat
-              menggunakan antrean ponsel, dari mengambil nomor hingga kembali
-              untuk dilayani.
-            </p>
-            <div className="px-4 py-[15px] md:px-5 md:py-4 rounded-[10px] bg-[#f9fafb] border-l-4 border-accent text-[15px] leading-[1.6] text-[#364152]">
-              <strong className="text-[#101828]">
-                Ilustrasi, bukan hasil pengujian.
-              </strong>{" "}
-              Keempat area di bawah tetap perlu diperiksa secara terpisah dalam
-              demonstrasi dan kondisi cabang Anda.
-            </div>
-          </section>
-
-          {/* 4 Area Pengujian */}
+      {/* 2. EMPAT AREA EVALUASI */}
+      <section className="py-16 md:py-22">
+        <div className="max-w-[960px] mx-auto px-5 md:px-6 divide-y divide-line-2027">
           {EVALUATION_AREAS.map((area) => (
-            <section
-              key={area.id}
-              id={area.id}
-              className="mb-[34px] md:mb-12 scroll-mt-[84px] md:scroll-mt-[100px] break-inside-avoid"
-            >
-              <h2 className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]">
-                <span className="text-accent">{area.number}</span> {area.title}
-                {area.hasFootnote && (
-                  <sup
-                    aria-label="Lihat catatan"
-                    className="ml-1 text-[0.66em] align-super leading-none text-accent font-bold"
-                  >
-                    *
-                  </sup>
-                )}
-              </h2>
-              <p className="text-[16px] leading-[1.625] mb-4">{area.intro}</p>
+            <Reveal key={area.id}>
+              <section
+                id={area.id}
+                className="py-12 first:pt-0 last:pb-0 scroll-mt-32"
+              >
+                <h2 className="text-[24px] md:text-[30px] font-extrabold tracking-[-0.025em] leading-[1.2] text-ink mb-3 flex items-baseline gap-3">
+                  <span className="text-maroon shrink-0">{area.num}</span>
+                  <span>
+                    {area.title}
+                    {area.hasAsterisk && (
+                      <sup className="text-maroon ml-1">*</sup>
+                    )}
+                  </span>
+                </h2>
+                <p className="text-[15.5px] md:text-[16.5px] text-ink-secondary leading-[1.7] mb-6">
+                  {area.intro}
+                </p>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-3.5 lg:gap-5 mt-5 items-stretch">
-                {/* Yang perlu diuji */}
-                <div className="border border-[#e5e7eb] rounded-xl md:rounded-2xl px-[18px] py-[19px] md:px-[23px] md:py-6 shadow-[0_1px_3px_rgba(0,0,0,0.047)] min-w-0 bg-white">
-                  <h3 className="flex items-center gap-2.5 text-[16px] md:text-[17px] leading-[1.35] font-bold text-[#101828] mb-3.5">
-                    <span
-                      aria-hidden="true"
-                      className="grid place-items-center w-[30px] h-[30px] shrink-0 rounded-[9px] text-accent bg-[#fce7ef] text-[18px] font-semibold"
-                    >
-                      ✓
-                    </span>
-                    <span>Yang perlu Anda uji atau tanyakan</span>
-                  </h3>
-                  <ul className="list-none m-0 p-0 grid gap-[13px] text-[15px] leading-[1.6]">
-                    {area.tests.map((item, idx) => (
-                      <li key={idx} className="relative pl-[23px]">
-                        <span
-                          aria-hidden="true"
-                          className="absolute left-0 top-[1px] text-accent font-semibold"
-                        >
-                          ✓
-                        </span>
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                  <div className="md:col-span-7 p-6 rounded-xl border border-line-2027 bg-white">
+                    <h3 className="text-[15.5px] font-bold text-ink mb-3">
+                      Yang perlu Anda uji atau tanyakan
+                    </h3>
+                    <ul className="space-y-2.5 text-[14.5px] text-ink-secondary leading-[1.62]">
+                      {area.tests.map((t) => (
+                        <li key={t} className="flex items-start gap-2.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-maroon mt-2 shrink-0" />
+                          <span>{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <aside className="md:col-span-5 p-6 rounded-xl border border-maroon/20 bg-rose-2027/45">
+                    <h3 className="text-[15.5px] font-bold text-maroon mb-2.5">
+                      Perlu dicermati
+                    </h3>
+                    <p className="text-[14.5px] text-ink leading-[1.65]">
+                      {area.watch}
+                    </p>
+                  </aside>
                 </div>
 
-                {/* Perlu dicermati */}
-                <aside className="bg-[#fff5f6] border border-[#f8d6df] rounded-xl md:rounded-2xl px-[18px] py-[19px] md:px-[23px] md:py-6 min-w-0">
-                  <h3 className="flex items-center gap-2.5 text-[16px] md:text-[17px] leading-[1.35] font-bold text-[#101828] mb-3.5">
-                    <span
-                      aria-hidden="true"
-                      className="grid place-items-center w-[30px] h-[30px] shrink-0 rounded-full text-[15px] font-semibold border border-[#f4c1ce] text-accent bg-white"
-                    >
-                      !
-                    </span>
-                    <span>Perlu dicermati</span>
-                  </h3>
-                  <p className="text-[15px] leading-[1.6] m-0 text-[#364152]">
-                    {area.warning}
+                {area.footnote && (
+                  <p className="mt-3 text-[13px] text-ink-secondary">
+                    {area.footnote}
                   </p>
-                </aside>
-              </div>
-
-              {area.footnote && (
-                <p
-                  role="note"
-                  className="mt-3 mb-0 text-[14px] leading-[1.5] text-[#4b5563] italic"
-                >
-                  {area.footnote}
-                </p>
-              )}
-            </section>
+                )}
+              </section>
+            </Reveal>
           ))}
+        </div>
+      </section>
 
-          {/* Baca Juga Artikel Kami */}
-          <section
-            id="studi-kasus"
-            aria-labelledby="case-study-heading"
-            className="mb-0 scroll-mt-[84px] md:scroll-mt-[100px] break-inside-avoid"
-          >
-            <h2
-              id="case-study-heading"
-              className="text-[25px] md:text-[30px] leading-[1.25] md:leading-[1.2] font-bold tracking-[-0.2px] text-[#101828] mb-4 md:mb-[22px]"
-            >
-              Baca juga artikel kami:
-            </h2>
-
-            <Link
-              to="/blog/tiga-tahun-seluruh-gerai-nol-insiden-mobile-ticket-di-jaringan-layanan-nasional"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Baca artikel Tiga Tahun, Seluruh Gerai, Nol Insiden: Mobile Ticket di Jaringan Layanan Nasional"
-              className="group grid grid-cols-1 md:grid-cols-[minmax(0,42%)_minmax(0,1fr)] items-center bg-white border border-[#e1e4e8] hover:border-accent rounded-[14px] overflow-hidden shadow-[0_3px_14px_rgba(16,24,40,0.045)] hover:shadow-[0_5px_18px_rgba(16,24,40,0.07)] transition-all duration-200 no-underline focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#d583a4] focus-visible:ring-offset-4"
-            >
-              <img
-                src={relatedArticleImg}
-                width={1600}
-                height={900}
-                loading="lazy"
-                alt="Thumbnail artikel Mobile Ticket: lebih dari 200 gerai layanan, lebih dari 1,6 juta tiket layanan, dan 0 insiden aplikasi."
-                className="block w-full h-auto aspect-video object-contain object-center bg-white"
-              />
-              <div className="p-5 md:px-[26px] md:py-6 flex flex-col justify-center items-start gap-3.5 md:gap-[17px] min-w-0">
-                <h3 className="text-[19px] md:text-[clamp(18px,2vw,24px)] leading-[1.4] tracking-[-0.2px] text-[#101828] font-bold m-0">
-                  Tiga Tahun, Seluruh Gerai, Nol Insiden: Mobile Ticket di
-                  Jaringan Layanan Nasional
-                </h3>
-                <span className="inline-flex items-center gap-[7px] text-[14px] font-semibold text-accent group-hover:underline">
-                  <span>Baca artikel</span>
-                  <span aria-hidden="true">↗</span>
-                </span>
+      {/* 3. STUDI KASUS INDOSAT LINK */}
+      <section className="py-16 md:py-20 bg-soft-2027 border-y border-line-2027">
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6">
+          <Reveal>
+            <div className="p-7 md:p-9 rounded-xl border border-line-2027 bg-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="max-w-[680px]">
+                <img
+                  src={indosatLogo}
+                  alt="Indosat Ooredoo Hutchison"
+                  className="h-9 md:h-10 w-auto object-contain mb-4"
+                />
+                <h2 className="text-[24px] md:text-[30px] font-extrabold tracking-[-0.02em] text-ink mb-2">
+                  Tiga tahun tanpa insiden aplikasi.
+                </h2>
+                <p className="text-[15px] text-ink-secondary leading-[1.68]">
+                  Pelajari bagaimana implementasi <em>Mobile Ticket</em> di
+                  jaringan layanan nasional Indosat dikelola, termasuk
+                  arsitektur, keamanan dan hasil penerapan.
+                </p>
               </div>
-            </Link>
-          </section>
-        </article>
-      </div>
-
-      {/* CTA Section */}
-      <section
-        id="diskusi"
-        className="bg-[#dee1e3] pt-[38px] pb-6 md:py-16 print:bg-white print:py-5"
-      >
-        <div className="w-full max-w-[1536px] sm:max-w-[640px] md:max-w-[768px] lg:max-w-[1024px] xl:max-w-[1280px] 2xl:max-w-[1536px] mx-auto px-5 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 lg:gap-[30px] xl:gap-12">
-          <div className="w-full md:w-[65%] max-w-[870px] min-w-0">
-            <p className="text-[16px] md:text-[18px] text-[#4b5563] mb-3 md:mb-[18px]">
-              Pendekatan Exaque
-            </p>
-            <h2 className="text-[32px] md:text-[36px] xl:text-[48px] leading-[1.25] font-bold text-[#1f2937] mb-4 md:mb-5 max-w-[800px] tracking-[-0.5px]">
-              Mulai dari kondisi cabang Anda.
-            </h2>
-            <p className="text-[16px] leading-[1.625] max-w-[740px] mb-[15px] text-[#364152]">
-              Bagi Exaque, evaluasi antrean ponsel perlu mencakup pengalaman
-              pelanggan, kemudahan kerja petugas, dan dukungan operasional.
-              Ketiganya menjadi dasar untuk membahas solusi yang sesuai dengan
-              kebutuhan pelayanan.
-            </p>
-            <p className="text-[16px] leading-[1.625] max-w-[740px] mb-[15px] text-[#364152]">
-              Ceritakan alur pelayanan dan kendala yang ingin Anda atasi.
-              Diskusikan kebutuhan sistem manajemen antrean dan customer journey
-              management bersama tim Exaque.
-            </p>
-            <Link
-              to="/kontak"
-              className="inline-flex justify-center items-center bg-accent hover:bg-accent-hover text-white px-5 md:px-[30px] py-3 rounded-2xl shadow-[0_3px_8px_rgba(0,0,0,0.13)] font-semibold leading-[1.4] mt-1.5 mb-[15px] transition-colors duration-150 max-w-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#d583a4] focus-visible:ring-offset-4 print:hidden"
-            >
-              Konsultasi Sekarang
-            </Link>
-            <p className="text-[14px] m-0 text-[#4b5563]">
-              Hubungi tim Exaque melalui halaman kontak atau email{" "}
-              <a
-                href="mailto:info@exaque.com"
-                className="font-semibold text-[#1f2937] hover:text-accent underline underline-offset-2"
+              <Link
+                to="/informasi/studi-kasus"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-maroon hover:bg-wine text-white transition-all shrink-0"
               >
-                info@exaque.com
-              </a>
-              .
+                Lihat studi kasus Indosat <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. PENDEKATAN EXAQUE */}
+      <section className="py-14 md:py-18">
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
+                  Pendekatan Exaque
+                </p>
+                <h2 className="text-[26px] md:text-[32px] font-extrabold tracking-[-0.025em] leading-[1.18] text-ink">
+                  Mulai dari kondisi cabang Anda.
+                </h2>
+              </div>
+              <div className="lg:col-span-7 space-y-3.5 text-[15.5px] text-ink-secondary leading-[1.7]">
+                <p>
+                  Bagi Exaque, evaluasi antrean ponsel perlu mencakup pengalaman
+                  pelanggan, kemudahan kerja petugas, dan dukungan operasional.
+                  Ketiganya menjadi dasar untuk membahas solusi yang sesuai
+                  dengan kebutuhan pelayanan.
+                </p>
+                <p>Ceritakan alur pelayanan dan kendala yang ingin Anda atasi.</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. CTA */}
+      <section className="py-14 md:py-16 bg-wine-dark text-white">
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-[640px]">
+            <h2 className="text-[26px] md:text-[32px] font-extrabold tracking-[-0.02em] leading-[1.18] mb-2">
+              Diskusikan kebutuhan antrean ponsel Anda.
+            </h2>
+            <p className="text-[15.5px] text-white/80 leading-[1.6]">
+              Diskusikan kebutuhan sistem manajemen antrean dan perjalanan
+              pelanggan bersama tim Exaque.
             </p>
           </div>
-
-          <div className="self-center md:self-auto w-[min(100%,290px)] md:flex-[0_1_395px] flex justify-center print:hidden">
-            <img
-              src={ctaTeamImg}
-              width={395}
-              height={434}
-              alt="Tim Exaque siap membantu mendiskusikan kebutuhan layanan Anda"
-              loading="lazy"
-              className="block max-w-full h-auto"
-            />
-          </div>
+          <button
+            type="button"
+            onClick={() => openDemoModal("Manajemen Antrean")}
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[9px] text-[15px] font-semibold bg-white text-maroon hover:bg-rose-2027 transition-all shrink-0 cursor-pointer"
+          >
+            Minta Demo <span aria-hidden="true">→</span>
+          </button>
         </div>
       </section>
     </div>
   );
 }
-
-export default PanduanKeandalanAntreanPonsel;
