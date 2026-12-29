@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import LogoRed from "../../assets/v2027/logo.png";
-import AnniversarySvg from "../../assets/v2027/anniversary.svg";
+import AnimatedLogo10th from "../common/AnimatedLogo10th";
 import { useDemoModal } from "./DemoModalContext";
 
 const ANNIVERSARY_END = new Date("2027-11-10T00:00:00+07:00").getTime();
@@ -126,16 +126,11 @@ export default function Navbar2027() {
                 href="https://10anniversary.exaque.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Microsite 10th Anniversary Exaque"
+                aria-label="Perayaan 10 Tahun Exaque - Kunjungi Microsite"
+                title="Perayaan 10 Tahun Exaque (10anniversary.exaque.com)"
                 className="shrink-0 flex items-center justify-center transition-transform duration-200 hover:scale-105 focus-visible:outline-[3px] focus-visible:outline-[#d16a93] focus-visible:outline-offset-4 rounded"
               >
-                <img
-                  src={AnniversarySvg}
-                  alt="10th Anniversary Exaque"
-                  width={48}
-                  height={48}
-                  className="w-10 h-10 sm:w-12 sm:h-12 object-contain block"
-                />
+                <AnimatedLogo10th isSolid={true} size="normal" />
               </a>
               <span
                 aria-hidden="true"
