@@ -210,6 +210,10 @@ const App = () => {
               <Route path="/kisah-pelanggan" element={<InformasiStudiKasus />} />
               <Route path="/kisah-pelanggan/:slug" element={<DetailKisahPelanggan />} />
               <Route path="/blog" element={<InformasiBlog />} />
+              <Route
+                path="/blog/tiga-tahun-seluruh-gerai-nol-insiden-mobile-ticket-di-jaringan-layanan-nasional"
+                element={<Navigate to="/informasi/studi-kasus" replace />}
+              />
               <Route path="/blog/:slug" element={<DetailBlog />} />
               <Route path="/faq" element={<Navigate to="/informasi/faq" replace />} />
               <Route path="/sistem-manajemen-antrian" element={<PanduanSistemManajemenAntrean />} />
