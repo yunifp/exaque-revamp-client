@@ -30,17 +30,29 @@ const NAV_GROUPS = [
       {
         to: "/solusi/manajemen-antrean",
         title: "Manajemen Antrean",
-        desc: "Connected — mengatur antrean dan waktu tunggu.",
+        desc: (
+          <>
+            <em>Connected</em> — mengatur antrean dan waktu tunggu.
+          </>
+        ),
       },
       {
         to: "/solusi/manajemen-perjalanan-pelanggan",
         title: "Manajemen Perjalanan Pelanggan",
-        desc: "Measured — mengukur kinerja pelayanan.",
+        desc: (
+          <>
+            <em>Measured</em> — mengukur kinerja pelayanan.
+          </>
+        ),
       },
       {
         to: "/solusi/managed-services",
-        title: "Managed Service",
-        desc: "Managed — pengelolaan sistem oleh Exaque.",
+        title: <em>Managed Service</em>,
+        desc: (
+          <>
+            <em>Managed</em> — pengelolaan sistem oleh Exaque.
+          </>
+        ),
       },
     ],
   },

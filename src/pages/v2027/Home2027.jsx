@@ -13,7 +13,6 @@ import {
 import heroImg from "../../assets/v2027/v17b-index-1.webp";
 import logoIndosat from "../../assets/v2027/indosat.png";
 import logoBcaFinance from "../../assets/v2027/bcaf.png";
-import logoAllianz from "../../assets/v2027/allianz.png";
 import logoAxaMandiri from "../../assets/v2027/axa.png";
 import logoManulife from "../../assets/v2027/manulife.png";
 import logoPrudential from "../../assets/v2027/prudential.png";
@@ -38,7 +37,6 @@ import podcastVideo from "../../assets/v2027/podcast.mp4";
 const CLIENT_LOGOS = [
   { src: logoIndosat, alt: "Indosat Ooredoo Hutchison" },
   { src: logoBcaFinance, alt: "BCA Finance" },
-  { src: logoAllianz, alt: "Allianz" },
   { src: logoAxaMandiri, alt: "AXA Mandiri" },
   { src: logoManulife, alt: "Manulife" },
   { src: logoPrudential, alt: "Prudential" },
@@ -47,7 +45,8 @@ const CLIENT_LOGOS = [
 const PILLARS = [
   {
     icon: iconConnected,
-    title: "Connected",
+    key: "Connected",
+    title: <em>Connected</em>,
     question: "Saya membutuhkan sistem antrean.",
     desc: "Atur giliran, hubungkan pelanggan dengan petugas, dan kendalikan waktu tunggu.",
     to: "/solusi/manajemen-antrean",
@@ -55,7 +54,8 @@ const PILLARS = [
   },
   {
     icon: iconMeasured,
-    title: "Measured",
+    key: "Measured",
+    title: <em>Measured</em>,
     question: "Saya ingin meningkatkan kinerja cabang.",
     desc: "Kelola perjalanan pelanggan dan manfaatkan data pelayanan untuk menentukan prioritas perbaikan.",
     to: "/solusi/manajemen-perjalanan-pelanggan",
@@ -63,11 +63,12 @@ const PILLARS = [
   },
   {
     icon: iconManaged,
-    title: "Managed",
+    key: "Managed",
+    title: <em>Managed</em>,
     question: "Saya ingin sistem antrean dikelola.",
     desc: "Percayakan pengelolaan infrastruktur, aplikasi, dan dukungan teknis pada Exaque.",
     to: "/solusi/managed-services",
-    cta: "Managed Service",
+    cta: <em>Managed Service</em>,
   },
 ];
 
@@ -98,7 +99,7 @@ const INDUSTRIES = [
   },
   {
     icon: iconMultifinance,
-    title: "Multifinance",
+    title: <em>Multifinance</em>,
     desc: "Pengajuan pelunasan dipercepat, pengambilan BPKB, dan layanan lainnya",
   },
   {
@@ -133,19 +134,39 @@ const SECURITY_ITEMS = [
 const HOME_FAQS_V11 = [
   {
     q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
-    a: "Tidak. Saat ini Exaque Enterprise hanya tersedia melalui skema Managed Service.",
+    a: (
+      <>
+        Tidak. Saat ini Exaque Enterprise hanya tersedia melalui skema{" "}
+        <em>Managed Service</em>.
+      </>
+    ),
   },
   {
     q: "Apakah AntrePintar® bisa dibeli secara putus?",
-    a: "Bisa. Skema default adalah Managed Service; opsi beli putus tersedia dengan cakupan sesuai penawaran.",
+    a: (
+      <>
+        Bisa. Skema <em>default</em> adalah <em>Managed Service</em>; opsi beli
+        putus tersedia dengan cakupan sesuai penawaran.
+      </>
+    ),
   },
   {
     q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
     a: "Manajemen antrean mengatur giliran dan pemanggilan pelanggan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
   },
   {
-    q: "Apakah printer sudah termasuk paket?",
-    a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri dengan spesifikasi yang direkomendasikan Exaque.",
+    q: (
+      <>
+        Apakah <em>printer</em> sudah termasuk paket?
+      </>
+    ),
+    a: (
+      <>
+        Tidak. <em>Printer</em> dapat diperoleh melalui Exaque atau melalui{" "}
+        <em>marketplace</em> secara mandiri dengan spesifikasi yang
+        direkomendasikan Exaque.
+      </>
+    ),
   },
 ];
 
@@ -269,7 +290,7 @@ export default function Home2027() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PILLARS.map((pillar) => (
               <StaggerItem
-                key={pillar.title}
+                key={pillar.key}
                 as="article"
                 className="flex flex-col justify-between p-7 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-all duration-200"
               >
@@ -384,7 +405,7 @@ export default function Home2027() {
 
           <Reveal delay={0.1} direction="right">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-3">
-              Connected
+              <em>Connected</em>
             </p>
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Hubungkan pelanggan dan layanan dalam satu alur antrean.
@@ -419,7 +440,7 @@ export default function Home2027() {
         <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-10 lg:gap-14 items-center">
           <Reveal direction="left">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-3">
-              Measured
+              <em>Measured</em>
             </p>
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Data pelayanan yang membantu Anda mengambil keputusan.
@@ -474,7 +495,7 @@ export default function Home2027() {
 
           <Reveal delay={0.1} direction="right">
             <p className="text-[12px] font-bold uppercase tracking-[0.095em] text-maroon mb-3">
-              Managed
+              <em>Managed</em>
             </p>
             <h2 className="text-[clamp(28px,3.2vw,42px)] font-extrabold tracking-[-0.04em] leading-[1.14] text-ink">
               Pengelolaan sistem tanpa menambah beban tim internal.
@@ -487,7 +508,9 @@ export default function Home2027() {
               to="/solusi/managed-services"
               className="group mt-6 inline-flex items-center gap-2.5 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
             >
-              <span>Kenali Managed Service</span>
+              <span>
+                Kenali <em>Managed Service</em>
+              </span>
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 group-hover:translate-x-1"
@@ -509,9 +532,9 @@ export default function Home2027() {
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {INDUSTRIES.map((sector) => (
+            {INDUSTRIES.map((sector, idx) => (
               <StaggerItem
-                key={sector.title}
+                key={idx}
                 as="article"
                 className="p-6 rounded-[8px] border border-line-2027 bg-white hover:border-maroon/35 hover:shadow-[0_12px_28px_rgba(33,31,35,0.06)] transition-all duration-200"
               >
@@ -634,8 +657,8 @@ export default function Home2027() {
               Pengalaman sejak 2016.
             </h2>
             <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary">
-              Kenali perjalanan Exaque dan perspektif founder mengenai teknologi
-              serta kualitas layanan pelanggan.
+              Kenali perjalanan Exaque dan perspektif <em>founder</em> mengenai
+              teknologi serta kualitas layanan pelanggan.
             </p>
             <Link
               to="/informasi/tentang-exaque"

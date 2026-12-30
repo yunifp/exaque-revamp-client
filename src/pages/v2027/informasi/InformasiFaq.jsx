@@ -12,19 +12,39 @@ const FAQ_GROUPS = [
     items: [
       {
         q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
-        a: "Tidak. Saat ini Exaque Enterprise hanya tersedia melalui skema Managed Service.",
+        a: (
+          <>
+            Tidak. Saat ini Exaque Enterprise hanya tersedia melalui skema{" "}
+            <em>Managed Service</em>.
+          </>
+        ),
       },
       {
         q: "Apakah AntrePintar® bisa dibeli secara putus?",
-        a: "Bisa. Skema default adalah Managed Service; opsi beli putus tersedia dengan cakupan sesuai penawaran.",
+        a: (
+          <>
+            Bisa. Skema <em>default</em> adalah <em>Managed Service</em>; opsi
+            beli putus tersedia dengan cakupan sesuai penawaran.
+          </>
+        ),
       },
       {
         q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
         a: "Manajemen antrean mengatur giliran dan pemanggilan pelanggan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
       },
       {
-        q: "Apakah printer sudah termasuk paket?",
-        a: "Tidak. Printer dapat diperoleh melalui Exaque atau melalui marketplace secara mandiri dengan spesifikasi yang direkomendasikan Exaque.",
+        q: (
+          <>
+            Apakah <em>printer</em> sudah termasuk paket?
+          </>
+        ),
+        a: (
+          <>
+            Tidak. <em>Printer</em> dapat diperoleh melalui Exaque atau melalui{" "}
+            <em>marketplace</em> secara mandiri dengan spesifikasi yang
+            direkomendasikan Exaque.
+          </>
+        ),
       },
     ],
   },
@@ -49,20 +69,56 @@ const FAQ_GROUPS = [
         a: "Paket AntrePintar® tersedia dalam 3 pilihan: Kecil (1–4 konter), Medium (5–7 konter), dan Besar (8–10 konter).",
       },
       {
-        q: "Komponen perangkat keras apa saja yang didapatkan dalam paket AntrePintar® Managed Service?",
+        q: (
+          <>
+            Komponen perangkat keras apa saja yang didapatkan dalam paket
+            AntrePintar® <em>Managed Service</em>?
+          </>
+        ),
         a: "Perangkat Exaque Hub akan dipinjamkan selama periode kontrak.",
       },
       {
-        q: "Komponen perangkat keras apa saja yang diperlukan dalam paket AntrePintar® stand-alone?",
-        a: "Perangkat Exaque Hub wajib tersedia untuk skema stand-alone (beli putus). Perangkat tambahan yang umum digunakan meliputi kios, layar di ruang tunggu, dan pencetak tiket. Namun, perangkat tambahan tersebut tidak wajib jika Anda menggunakan sistem antrean virtual dengan tiket seluler.",
+        q: (
+          <>
+            Komponen perangkat keras apa saja yang diperlukan dalam paket
+            AntrePintar® <em>stand-alone</em>?
+          </>
+        ),
+        a: (
+          <>
+            Perangkat Exaque Hub wajib tersedia untuk skema <em>stand-alone</em>{" "}
+            (beli putus). Perangkat tambahan yang umum digunakan meliputi kios,
+            layar di ruang tunggu, dan pencetak tiket. Namun, perangkat tambahan
+            tersebut tidak wajib jika Anda menggunakan sistem antrean virtual
+            dengan tiket seluler.
+          </>
+        ),
       },
       {
-        q: "Apakah opsi stand-alone (beli putus) bisa di-upgrade ke Managed Service?",
+        q: (
+          <>
+            Apakah opsi <em>stand-alone</em> (beli putus) bisa di-
+            <em>upgrade</em> ke <em>Managed Service</em>?
+          </>
+        ),
         a: "Bisa.",
       },
       {
-        q: "Apakah AntrePintar® dapat disesuaikan untuk keperluan branding?",
-        a: "AntrePintar® dapat disesuaikan agar selaras dengan pencitraan merek (branding) Anda. Antarmuka pengguna pada kios, tampilan media, maupun aplikasi seluler dapat diatur dengan menyertakan logo dan warna perusahaan, sehingga menghadirkan pengalaman yang konsisten dengan identitas merek bagi pelanggan.",
+        q: (
+          <>
+            Apakah AntrePintar® dapat disesuaikan untuk keperluan{" "}
+            <em>branding</em>?
+          </>
+        ),
+        a: (
+          <>
+            AntrePintar® dapat disesuaikan agar selaras dengan pencitraan merek
+            (<em>branding</em>) Anda. Antarmuka pengguna pada kios, tampilan
+            media, maupun aplikasi seluler dapat diatur dengan menyertakan logo
+            dan warna perusahaan, sehingga menghadirkan pengalaman yang
+            konsisten dengan identitas merek bagi pelanggan.
+          </>
+        ),
       },
       {
         q: "Bagaimana AntrePintar® berintegrasi dengan sistem yang sudah ada?",
@@ -158,11 +214,20 @@ const FAQ_GROUPS = [
   },
   {
     id: "ms",
-    label: "Managed Service",
+    label: <em>Managed Service</em>,
     items: [
       {
-        q: "Apakah Managed Service sama dengan membeli sistem antrean?",
-        a: "Tidak. Managed Service merupakan layanan pengelolaan sistem dengan komitmen yang disepakati, bukan sekadar pembelian perangkat.",
+        q: (
+          <>
+            Apakah <em>Managed Service</em> sama dengan membeli sistem antrean?
+          </>
+        ),
+        a: (
+          <>
+            Tidak. <em>Managed Service</em> merupakan layanan pengelolaan sistem
+            dengan komitmen yang disepakati, bukan sekadar pembelian perangkat.
+          </>
+        ),
       },
       {
         q: "Apakah sistem lama harus diganti?",
@@ -267,8 +332,8 @@ export default function InformasiFaq() {
                   {group.label}
                 </h2>
                 <div className="divide-y divide-line-2027 border-t border-line-2027">
-                  {group.items.map((item) => (
-                    <details key={item.q} className="group py-4 sm:py-5">
+                  {group.items.map((item, idx) => (
+                    <details key={idx} className="group py-4 sm:py-5">
                       <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[15.5px] sm:text-[16px] font-bold text-ink hover:text-maroon transition-colors">
                         <span>{item.q}</span>
                         <span

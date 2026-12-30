@@ -124,7 +124,7 @@ export default function Footer2027() {
                   to="/solusi/managed-services"
                   className="hover:text-maroon transition-colors"
                 >
-                  Managed Service
+                  <em>Managed Service</em>
                 </Link>
               </li>
             </ul>

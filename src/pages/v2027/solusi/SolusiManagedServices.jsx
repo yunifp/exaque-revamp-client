@@ -203,7 +203,7 @@ export default function SolusiManagedServices() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6">
                 <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
-                  Managed · Exaque Managed Service
+                  <em>Managed</em> · Exaque <em>Managed Service</em>
                 </p>
                 <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
                   Sistem terkelola.{" "}
@@ -338,7 +338,7 @@ export default function SolusiManagedServices() {
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                Business Support dalam praktik
+                <em>Business Support</em> dalam praktik
               </p>
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
                 Dari temuan di cabang ke tindak lanjut yang jelas.

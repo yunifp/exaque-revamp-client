@@ -73,7 +73,12 @@ const FAQ_ITEMS = [
     a: "Tidak. Pilihan tiket virtual dan tiket kertas disesuaikan dengan kebutuhan layanan.",
   },
   {
-    q: "Apakah media display dan panggilan suara dapat digunakan bersamaan?",
+    q: (
+      <>
+        Apakah <em>media display</em> dan panggilan suara dapat digunakan
+        bersamaan?
+      </>
+    ),
     a: "Ya, sesuai perangkat dan konfigurasi yang disepakati.",
   },
   {
@@ -86,7 +91,13 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apa perbedaan dengan Manajemen Perjalanan Pelanggan?",
-    a: "Manajemen Antrean berfokus pada kedatangan, menunggu, pemanggilan, pelayanan dan laporan berkala. Manajemen Perjalanan Pelanggan mencakup tahapan yang lebih luas serta pengukuran Branch Performance.",
+    a: (
+      <>
+        Manajemen Antrean berfokus pada kedatangan, menunggu, pemanggilan,
+        pelayanan dan laporan berkala. Manajemen Perjalanan Pelanggan mencakup
+        tahapan yang lebih luas serta pengukuran <em>Branch Performance</em>.
+      </>
+    ),
   },
 ];
 
@@ -119,7 +130,7 @@ export default function SolusiManajemenAntrean() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6">
                 <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
-                  Connected · Manajemen Antrean
+                  <em>Connected</em> · Manajemen Antrean
                 </p>
                 <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
                   Waktu tunggu lebih terkendali.{" "}

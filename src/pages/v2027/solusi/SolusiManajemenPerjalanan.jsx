@@ -9,10 +9,9 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
-import cjmHeroImg from "../../../assets/v2027/cjm-hero-v9.webp";
-import journeyBeforeImg from "../../../assets/v2027/journey-before.jpg";
-import journeyAtImg from "../../../assets/v2027/v19u-flow-dilayani.webp";
-import journeyAfterImg from "../../../assets/v2027/journey-after.jpg";
+import journeyBeforeImg from "../../../assets/v2027/v19r-ee-sebelum-kunjungan.webp";
+import journeyAtImg from "../../../assets/v2027/v19r-ee-pelayanan-konter.webp";
+import journeyAfterImg from "../../../assets/v2027/v19r-ee-umpan-balik.webp";
 
 const JOURNEY_PHASES = [
   {
@@ -29,7 +28,7 @@ const JOURNEY_PHASES = [
   {
     title: "Saat pelayanan",
     img: journeyAtImg,
-    alt: "Petugas konter melayani pelanggan secara langsung.",
+    alt: "Petugas melayani pelanggan menggunakan aplikasi Exaque Counter.",
     desc: "Arahkan pelanggan ke layanan sesuai kebutuhannya.",
     bullets: [
       <>
@@ -38,7 +37,6 @@ const JOURNEY_PHASES = [
       "Alur layanan dan perpindahan antar layanan sesuai konfigurasi.",
     ],
     dataText: "Waktu tunggu, durasi layanan, volume dan alur pelayanan.",
-    contain: true,
   },
   {
     title: "Setelah pelayanan",
@@ -152,18 +150,18 @@ export default function SolusiManajemenPerjalanan() {
               </span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-5">
                 <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
                   <em>Measured</em> · Manajemen Perjalanan Pelanggan
                 </p>
-                <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
+                <h1 className="text-[34px] sm:text-[42px] lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
                   Setiap interaksi berarti.{" "}
                   <span className="text-maroon block mt-1">
                     Setiap perjalanan dapat diukur.
                   </span>
                 </h1>
-                <p className="text-[16px] md:text-[17px] text-ink-secondary leading-[1.68] mb-7">
+                <p className="text-[15.5px] md:text-[16.5px] text-ink-secondary leading-[1.68] mb-7">
                   Hubungkan pengalaman pelanggan sebelum, saat dan setelah
                   pelayanan. Pahami kinerja perjalanan pelanggan serta performa
                   jaringan cabang melalui data yang relevan.
@@ -185,28 +183,43 @@ export default function SolusiManajemenPerjalanan() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)]">
-                  <img
-                    src={cjmHeroImg}
-                    alt="Perjalanan pelanggan dari janji temu, layanan di cabang hingga umpan balik"
-                    className="w-full h-auto block object-cover"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-2.5 mt-3 text-center">
+              {/* Hero Triptych 3 Foto Vertikal */}
+              <div className="lg:col-span-7">
+                <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
                   {[
-                    "Sebelum pelayanan",
-                    "Saat pelayanan",
-                    "Setelah pelayanan",
-                  ].map((stage) => (
-                    <div
-                      key={stage}
-                      className="py-2 px-2 rounded-lg bg-white border border-line-2027 text-[12px] sm:text-[13px] font-bold text-ink"
+                    {
+                      img: journeyBeforeImg,
+                      alt: "Pelanggan membuat janji temu di ponsel sebelum datang ke cabang",
+                      label: "Sebelum pelayanan",
+                    },
+                    {
+                      img: journeyAtImg,
+                      alt: "Petugas melayani pelanggan menggunakan aplikasi Exaque Counter",
+                      label: "Saat pelayanan",
+                    },
+                    {
+                      img: journeyAfterImg,
+                      alt: "Pelanggan memberikan penilaian melalui ponsel setelah selesai dilayani",
+                      label: "Setelah pelayanan",
+                    },
+                  ].map((panel) => (
+                    <figure
+                      key={panel.label}
+                      className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_14px_32px_-20px_rgba(35,10,20,0.22)] flex flex-col"
                     >
-                      {stage}
-                    </div>
+                      <div className="aspect-[3/4] w-full overflow-hidden bg-soft-2027">
+                        <img
+                          src={panel.img}
+                          alt={panel.alt}
+                          fetchPriority="high"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <figcaption className="py-2.5 px-2 text-center text-[11.5px] sm:text-[13px] font-bold text-ink bg-white border-t border-line-2027">
+                        {panel.label}
+                      </figcaption>
+                    </figure>
                   ))}
                 </div>
               </div>
@@ -247,9 +260,7 @@ export default function SolusiManajemenPerjalanan() {
                       alt={phase.alt}
                       loading="lazy"
                       decoding="async"
-                      className={`w-full h-full ${
-                        phase.contain ? "object-contain bg-white" : "object-cover"
-                      }`}
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
@@ -294,7 +305,7 @@ export default function SolusiManajemenPerjalanan() {
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                Branch Performance
+                <em>Branch Performance</em>
               </p>
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
                 Dari data perjalanan pelanggan menjadi keputusan bisnis.
@@ -451,10 +462,10 @@ export default function SolusiManajemenPerjalanan() {
                 Dari wawasan menuju tindakan.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Measured menyediakan informasi untuk memahami kinerja. Bila
-                institusi membutuhkan dukungan dalam menelaah temuan dan
-                mengawal tindak lanjut, Business Support dapat disepakati
-                melalui Managed Service.
+                <em>Measured</em> menyediakan informasi untuk memahami kinerja.
+                Bila institusi membutuhkan dukungan dalam menelaah temuan dan
+                mengawal tindak lanjut, <em>Business Support</em> dapat
+                disepakati melalui <em>Managed Service</em>.
               </p>
             </div>
           </Reveal>
@@ -498,8 +509,9 @@ export default function SolusiManajemenPerjalanan() {
                 Dirancang untuk kebutuhan jaringan cabang yang lebih kompleks.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68] mb-7">
-                Kelola alur perjalanan pelanggan dan analisis Branch Performance
-                dalam platform yang tersedia melalui Managed Service.
+                Kelola alur perjalanan pelanggan dan analisis{" "}
+                <em>Branch Performance</em> dalam <em>platform</em> yang
+                tersedia melalui <em>Managed Service</em>.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link

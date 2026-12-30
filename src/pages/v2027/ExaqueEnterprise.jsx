@@ -10,13 +10,16 @@ import {
   StaggerItem,
 } from "../../components/v2027/Motion2027";
 
-import enterpriseEcosystemImg from "../../assets/v2027/enterprise-ecosystem.png";
-import journeyBeforeImg from "../../assets/v2027/journey-before.jpg";
-import qrImg from "../../assets/v2027/qr.jpg";
-import waitingImg from "../../assets/v2027/waiting.jpg";
-import counterImg from "../../assets/v2027/counter.jpg";
-import journeyAfterImg from "../../assets/v2027/asset12.jpg";
-import dashboardImg from "../../assets/v2027/asset14.png";
+import enterpriseEcosystemImg from "../../assets/v2027/v19r-ee-hero.webp";
+import journeyBeforeImg from "../../assets/v2027/v19r-ee-sebelum-kunjungan.webp";
+import alurJanjiTemuImg from "../../assets/v2027/v19r-ee-alur-janji-temu.webp";
+import qrImg from "../../assets/v2027/v19r-ee-tiket-ponsel.webp";
+import pendaftaranMandiriImg from "../../assets/v2027/v19r-ee-pendaftaran-mandiri.webp";
+import waitingImg from "../../assets/v2027/v19r-ee-papan-digital.webp";
+import panggilanSuaraImg from "../../assets/v2027/v19r-ee-panggilan-suara.webp";
+import counterImg from "../../assets/v2027/v19r-ee-pelayanan-konter.webp";
+import journeyAfterImg from "../../assets/v2027/v19r-ee-umpan-balik.webp";
+import dashboardImg from "../../assets/v2027/v19r-ee-dashboard.webp";
 import iconAntrePintar from "../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
 
@@ -189,10 +192,10 @@ export default function ExaqueEnterprise() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-video">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-[4/3]">
                   <img
                     src={enterpriseEcosystemImg}
-                    alt="Ekosistem cabang dengan janji temu, pendaftaran kedatangan, antrean, pelayanan konter, umpan balik dan pengukuran kinerja"
+                    alt="Alur layanan cabang, dari kedatangan dan antrean hingga pelayanan, umpan balik, serta pemantauan kinerja"
                     className="w-full h-full object-cover"
                     fetchPriority="high"
                     decoding="async"
@@ -310,27 +313,14 @@ export default function ExaqueEnterprise() {
                   className="w-full h-auto block object-cover"
                 />
               </div>
-              <div className="p-5 rounded-xl bg-white border border-line-2027">
-                <strong className="block text-[13px] font-bold uppercase tracking-[0.04em] text-maroon mb-3">
-                  Contoh alur janji temu
-                </strong>
-                <div className="flex flex-wrap items-center gap-2 text-[13.5px] font-semibold text-ink">
-                  <span className="px-3 py-1.5 rounded-lg bg-soft-2027 border border-line-2027">
-                    Pilih layanan &amp; jadwal
-                  </span>
-                  <span aria-hidden="true" className="text-maroon">
-                    →
-                  </span>
-                  <span className="px-3 py-1.5 rounded-lg bg-soft-2027 border border-line-2027">
-                    Terima konfirmasi
-                  </span>
-                  <span aria-hidden="true" className="text-maroon">
-                    →
-                  </span>
-                  <span className="px-3 py-1.5 rounded-lg bg-soft-2027 border border-line-2027">
-                    <em>Check-in</em> saat tiba
-                  </span>
-                </div>
+              <div className="p-4 rounded-xl bg-white border border-line-2027">
+                <img
+                  src={alurJanjiTemuImg}
+                  alt="Contoh alur janji temu: Pilih layanan & jadwal, Terima konfirmasi, Check-in saat tiba"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block object-contain"
+                />
               </div>
             </Reveal>
           </div>
@@ -361,11 +351,12 @@ export default function ExaqueEnterprise() {
             {/* Tiket antrean ponsel */}
             <StaggerItem>
               <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-soft-2027">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-soft-2027">
                   <img
                     src={qrImg}
-                    alt="Pelanggan mengambil nomor antrean virtual dengan memindai kode QR"
+                    alt="Pelanggan datang langsung tanpa janji temu dan memindai kode QR untuk mengambil nomor antrean"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -374,9 +365,9 @@ export default function ExaqueEnterprise() {
                     Tiket antrean ponsel
                   </h3>
                   <p className="text-[14.5px] text-ink-secondary leading-[1.65] mb-3">
-                    Ambil nomor melalui QR atau tautan web yang tersedia. Pantau
-                    status antrean melalui ponsel tanpa harus terus berada di
-                    ruang tunggu.
+                    Ambil nomor melalui QR atau tautan <em>web</em> yang
+                    tersedia. Pantau status antrean melalui ponsel tanpa harus
+                    terus berada di ruang tunggu.
                   </p>
                   <p className="mt-auto text-[13px] text-ink-secondary">
                     Informasi giliran, estimasi waktu tunggu dan notifikasi
@@ -389,34 +380,14 @@ export default function ExaqueEnterprise() {
             {/* Pendaftaran mandiri */}
             <StaggerItem>
               <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="aspect-[16/10] w-full bg-soft-2027 border-b border-line-2027 p-6 flex items-center justify-center gap-6">
-                  <div className="w-[150px] rounded-xl bg-white border-2 border-ink/15 p-3.5 shadow-sm">
-                    <strong className="block text-[12px] font-extrabold text-ink">
-                      Selamat datang
-                    </strong>
-                    <span className="block text-[11px] text-ink-secondary mb-2.5">
-                      Pilih layanan Anda
-                    </span>
-                    <div className="space-y-1.5 text-[11px] font-semibold">
-                      <div className="px-2.5 py-1.5 rounded bg-maroon text-white">
-                        <em>Customer Service</em>
-                      </div>
-                      <div className="px-2.5 py-1.5 rounded bg-soft-2027 text-ink border border-line-2027">
-                        Teller
-                      </div>
-                    </div>
-                  </div>
-                  <div className="w-[120px] rounded-xl bg-white border border-dashed border-maroon/40 p-3.5 text-center shadow-sm">
-                    <small className="block text-[9.5px] font-bold tracking-wider text-ink-secondary">
-                      NOMOR ANTREAN
-                    </small>
-                    <strong className="block text-[26px] font-extrabold text-maroon leading-tight my-1">
-                      A017
-                    </strong>
-                    <span className="block text-[11px] text-ink-secondary">
-                      <em>Customer Service</em>
-                    </span>
-                  </div>
+                <div className="aspect-[4/3] w-full overflow-hidden bg-soft-2027 border-b border-line-2027">
+                  <img
+                    src={pendaftaranMandiriImg}
+                    alt="Pelanggan mengambil nomor melalui perangkat antrean atau melakukan check-in janji temu secara mandiri"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
                   <h3 className="text-[19px] font-bold text-ink mb-2">
@@ -435,11 +406,12 @@ export default function ExaqueEnterprise() {
             {/* Papan informasi digital */}
             <StaggerItem>
               <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="aspect-[16/10] w-full overflow-hidden bg-soft-2027">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-soft-2027">
                   <img
                     src={waitingImg}
-                    alt="Ruang tunggu dengan layar nomor antrean dan nomor konter"
+                    alt="Layar informasi digital menampilkan nomor antrean yang dipanggil dan konter pelayanan"
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -459,31 +431,14 @@ export default function ExaqueEnterprise() {
             {/* Pengumuman suara otomatis */}
             <StaggerItem>
               <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="aspect-[16/10] w-full bg-soft-2027 border-b border-line-2027 p-6 flex flex-col items-center justify-center text-center">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-maroon mb-1.5">
-                    SEDANG DIPANGGIL
-                  </span>
-                  <div className="text-[32px] font-extrabold tracking-tight text-ink mb-3">
-                    A017{" "}
-                    <span className="text-[18px] font-bold text-maroon ml-2">
-                      Konter 3
-                    </span>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="flex items-end gap-1.5 h-6 mb-3"
-                  >
-                    {[40, 75, 100, 60, 90, 50, 85, 65, 35].map((h, i) => (
-                      <span
-                        key={i}
-                        style={{ height: `${h}%` }}
-                        className="w-1.5 rounded-full bg-maroon/70"
-                      />
-                    ))}
-                  </div>
-                  <p className="text-[13px] font-medium text-ink-secondary italic">
-                    “Nomor A017, silakan menuju konter 3.”
-                  </p>
+                <div className="aspect-[4/3] w-full overflow-hidden bg-soft-2027 border-b border-line-2027">
+                  <img
+                    src={panggilanSuaraImg}
+                    alt="Pemanggilan nomor antrean melalui suara otomatis di ruang layanan"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
                   <h3 className="text-[19px] font-bold text-ink mb-2">
