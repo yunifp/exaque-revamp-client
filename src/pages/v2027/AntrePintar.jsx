@@ -373,7 +373,7 @@ export default function AntrePintar() {
                   Pengelolaan aplikasi, <em>hosting</em>, dan dukungan teknis
                   menjadi bagian dari layanan yang Anda gunakan.
                 </p>
-                <ul className="space-y-4 mt-auto">
+                <ul className="space-y-4">
                   {[
                     {
                       t: (
@@ -443,7 +443,7 @@ export default function AntrePintar() {
                   />
                 </div>
 
-                <ul className="space-y-3 text-[13.5px] text-ink-secondary mt-auto">
+                <ul className="space-y-3 text-[13.5px] text-ink-secondary">
                   <li>
                     <strong className="text-ink">
                       Operasional lokal hingga 24 jam:
