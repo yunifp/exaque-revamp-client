@@ -29,13 +29,16 @@ const JOURNEY_PHASES = [
   {
     title: "Saat pelayanan",
     img: journeyAtImg,
-    alt: "Pelanggan berinteraksi dengan petugas layanan",
+    alt: "Petugas konter melayani pelanggan secara langsung.",
     desc: "Arahkan pelanggan ke layanan sesuai kebutuhannya.",
     bullets: [
-      "Check-in, manajemen antrean dan pemanggilan.",
+      <>
+        <em>Check-in</em>, manajemen antrean dan pemanggilan.
+      </>,
       "Alur layanan dan perpindahan antar layanan sesuai konfigurasi.",
     ],
     dataText: "Waktu tunggu, durasi layanan, volume dan alur pelayanan.",
+    contain: true,
   },
   {
     title: "Setelah pelayanan",
@@ -149,61 +152,64 @@ export default function SolusiManajemenPerjalanan() {
               </span>
             </nav>
 
-            <div className="max-w-[780px] mb-10">
-              <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
-                Measured · Manajemen Perjalanan Pelanggan
-              </p>
-              <h1 className="text-[36px] sm:text-[44px] lg:text-[50px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
-                Setiap interaksi berarti.{" "}
-                <span className="text-maroon block mt-1">
-                  Setiap perjalanan dapat diukur.
-                </span>
-              </h1>
-              <p className="text-[16px] md:text-[17.5px] text-ink-secondary leading-[1.68] mb-7">
-                Hubungkan pengalaman pelanggan sebelum, saat dan setelah
-                pelayanan. Pahami kinerja perjalanan pelanggan serta performa
-                jaringan cabang melalui data yang relevan.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => openDemoModal("Manajemen Perjalanan Pelanggan")}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-maroon hover:bg-wine text-white transition-all hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Minta Demo <span aria-hidden="true">→</span>
-                </button>
-                <a
-                  href="#branch-performance"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-white text-ink border border-line-2027 hover:border-maroon hover:text-maroon transition-all"
-                >
-                  Lihat Branch Performance
-                </a>
-              </div>
-            </div>
-
-            <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.2)]">
-              <img
-                src={cjmHeroImg}
-                alt="Perjalanan pelanggan dari janji temu, layanan di cabang hingga umpan balik"
-                className="w-full h-auto block object-cover"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
-
-            <div className="grid grid-cols-3 gap-3 mt-4 text-center">
-              {[
-                "Sebelum pelayanan",
-                "Saat pelayanan",
-                "Setelah pelayanan",
-              ].map((stage) => (
-                <div
-                  key={stage}
-                  className="py-2.5 px-3 rounded-lg bg-white border border-line-2027 text-[13px] md:text-[14px] font-bold text-ink"
-                >
-                  {stage}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
+                  <em>Measured</em> · Manajemen Perjalanan Pelanggan
+                </p>
+                <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
+                  Setiap interaksi berarti.{" "}
+                  <span className="text-maroon block mt-1">
+                    Setiap perjalanan dapat diukur.
+                  </span>
+                </h1>
+                <p className="text-[16px] md:text-[17px] text-ink-secondary leading-[1.68] mb-7">
+                  Hubungkan pengalaman pelanggan sebelum, saat dan setelah
+                  pelayanan. Pahami kinerja perjalanan pelanggan serta performa
+                  jaringan cabang melalui data yang relevan.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal("Manajemen Perjalanan Pelanggan")}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-maroon hover:bg-wine text-white transition-all hover:-translate-y-0.5 cursor-pointer"
+                  >
+                    Minta Demo <span aria-hidden="true">→</span>
+                  </button>
+                  <a
+                    href="#branch-performance"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-white text-ink border border-line-2027 hover:border-maroon hover:text-maroon transition-all"
+                  >
+                    Lihat <em>Branch Performance</em>
+                  </a>
                 </div>
-              ))}
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)]">
+                  <img
+                    src={cjmHeroImg}
+                    alt="Perjalanan pelanggan dari janji temu, layanan di cabang hingga umpan balik"
+                    className="w-full h-auto block object-cover"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-2.5 mt-3 text-center">
+                  {[
+                    "Sebelum pelayanan",
+                    "Saat pelayanan",
+                    "Setelah pelayanan",
+                  ].map((stage) => (
+                    <div
+                      key={stage}
+                      className="py-2 px-2 rounded-lg bg-white border border-line-2027 text-[12px] sm:text-[13px] font-bold text-ink"
+                    >
+                      {stage}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </HeroReveal>
         </div>
@@ -235,12 +241,15 @@ export default function SolusiManajemenPerjalanan() {
                       {phase.title}
                     </h3>
                   </div>
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-soft-2027">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-soft-2027 border-b border-line-2027">
                     <img
                       src={phase.img}
                       alt={phase.alt}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      decoding="async"
+                      className={`w-full h-full ${
+                        phase.contain ? "object-contain bg-white" : "object-cover"
+                      }`}
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
