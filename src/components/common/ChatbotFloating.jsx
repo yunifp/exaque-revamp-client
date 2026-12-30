@@ -130,7 +130,7 @@ const ChatbotFloating = () => {
         setTimeout(() => {
           setMessages(prev => [...prev, {
             role: "model",
-            text: "Exaque menyediakan platform Enterprise Customer Journey Management terintegrasi (Qmatic Orchestra, Antrean Virtual, Mobile Ticket, dll). Mau mulai dari mana?",
+            text: "Exaque menyediakan dua pilihan produk utama: **AntrePintar®** (sistem antrean hybrid praktis mulai dari satu cabang) dan **Exaque Enterprise** (berbasis **Orchestra** untuk manajemen perjalanan pelanggan & kinerja jaringan cabang). Mau mulai dari mana?",
             options: ["Lihat solusi kami", "Studi kasus sektor saya", "Jadwalkan demo"]
           }]);
         }, 500);
