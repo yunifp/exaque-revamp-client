@@ -289,12 +289,12 @@ export default function PanduanKeandalanAntreanPonsel() {
       {/* 2. EMPAT AREA EVALUASI */}
       <section className="py-16 md:py-22">
         <div className="max-w-[960px] mx-auto px-5 md:px-6 divide-y divide-line-2027">
-          {EVALUATION_AREAS.map((area) => (
-            <Reveal key={area.id}>
-              <section
-                id={area.id}
-                className="py-12 first:pt-0 last:pb-0 scroll-mt-32"
-              >
+          {EVALUATION_AREAS.map((area, idx) => (
+            <Reveal
+              key={area.id}
+              className={`${idx === 0 ? "pb-12 md:pb-16" : idx === EVALUATION_AREAS.length - 1 ? "pt-12 md:pt-16" : "py-12 md:py-16"}`}
+            >
+              <section id={area.id} className="scroll-mt-36">
                 <h2 className="text-[24px] md:text-[30px] font-extrabold tracking-[-0.025em] leading-[1.2] text-ink mb-3 flex items-baseline gap-3">
                   <span className="text-maroon shrink-0">{area.num}</span>
                   <span>
