@@ -11,6 +11,14 @@ import {
 } from "../../../components/v2027/Motion2027";
 import queueHeroImg from "../../../assets/v2027/queue-hero-v9.webp";
 import queueWorkflowImg from "../../../assets/v2027/queue-workflow.webp";
+import flowAmbilNomorImg from "../../../assets/v2027/v19u-flow-ambil-nomor.webp";
+import flowMenungguImg from "../../../assets/v2027/v19u-flow-menunggu.webp";
+import flowDilayaniImg from "../../../assets/v2027/v19u-flow-dilayani.webp";
+import reportRingkasanImg from "../../../assets/v2027/v19u-report-ringkasan.webp";
+import reportPolaWaktuImg from "../../../assets/v2027/v19u-report-pola-waktu.webp";
+import reportAktivitasStafImg from "../../../assets/v2027/v19u-report-aktivitas-staf.webp";
+import iconAntrePintar from "../../../assets/v2027/v17b-index-5.png";
+import iconEnterprise from "../../../assets/v2027/v17b-index-6.png";
 
 const WORKFLOW_STEPS = [
   {
@@ -22,7 +30,7 @@ const WORKFLOW_STEPS = [
       "Tiket kertas melalui perangkat cetak atau dibantu petugas.",
     ],
     alt: "Pelanggan memindai QR dan mengambil alternatif tiket kertas",
-    posClass: "top-0 left-0",
+    img: flowAmbilNomorImg,
   },
   {
     eyebrow: "Menunggu",
@@ -33,7 +41,7 @@ const WORKFLOW_STEPS = [
       "Panggilan suara membantu pelanggan mengenali giliran.",
     ],
     alt: "Ruang tunggu dengan media display dan pengeras suara",
-    posClass: "top-0 right-0",
+    img: flowMenungguImg,
   },
   {
     eyebrow: "Dipanggil dan dilayani",
@@ -44,7 +52,7 @@ const WORKFLOW_STEPS = [
       "Penyelesaian pelayanan dan pencatatan durasi layanan.",
     ],
     alt: "Petugas konter melayani pelanggan sesuai giliran",
-    posClass: "bottom-0 left-0",
+    img: flowDilayaniImg,
   },
   {
     eyebrow: "Laporan berkala",
@@ -224,13 +232,23 @@ export default function SolusiManajemenAntrean() {
               <StaggerItem key={step.eyebrow}>
                 <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
                   <div className="relative aspect-video w-full overflow-hidden bg-[#faf6f7] border-b border-line-2027">
-                    <img
-                      src={queueWorkflowImg}
-                      alt={step.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className={`absolute block w-[202%] h-[202%] max-w-none object-fill ${step.posClass}`}
-                    />
+                    {step.img ? (
+                      <img
+                        src={step.img}
+                        alt={step.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={queueWorkflowImg}
+                        alt={step.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className={`absolute block w-[202%] h-[202%] max-w-none object-fill ${step.posClass}`}
+                      />
+                    )}
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
                     <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-1.5">
@@ -279,92 +297,54 @@ export default function SolusiManajemenAntrean() {
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Ringkasan Antrean */}
-            <StaggerItem>
-              <article className="h-full p-6 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="h-[110px] rounded-lg bg-soft-2027 border border-line-2027 p-4 mb-5 flex items-end justify-between gap-4">
-                  <div className="flex flex-col gap-2 w-1/2">
-                    <span className="h-2 rounded bg-maroon/25 w-4/5" />
-                    <span className="h-2 rounded bg-maroon/15 w-full" />
-                    <span className="h-2 rounded bg-maroon/15 w-3/5" />
-                  </div>
-                  <div className="flex items-end gap-2 h-full w-1/2 justify-end">
-                    <span className="w-4 rounded-t bg-maroon/50 h-[60%]" />
-                    <span className="w-4 rounded-t bg-maroon h-[90%]" />
-                    <span className="w-4 rounded-t bg-maroon/35 h-[48%]" />
-                  </div>
-                </div>
-                <h3 className="text-[18px] font-bold text-ink mb-2">
-                  Ringkasan Antrean
-                </h3>
-                <p className="text-[14.5px] text-ink-secondary leading-[1.62] mb-4">
-                  Jumlah tiket, hasil pelayanan, rata-rata waktu tunggu dan
-                  durasi layanan.
-                </p>
-                <p className="mt-auto text-[13.5px] font-semibold text-maroon pt-3 border-t border-line-2027">
-                  Berapa banyak pelanggan yang datang dan dilayani?
-                </p>
-              </article>
-            </StaggerItem>
-
-            {/* Pola Layanan per Waktu */}
-            <StaggerItem>
-              <article className="h-full p-6 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="h-[110px] rounded-lg bg-soft-2027 border border-line-2027 p-4 mb-5 flex items-end justify-between gap-2">
-                  {[36, 78, 98, 64, 35].map((h, i) => (
-                    <span
-                      key={i}
-                      style={{ height: `${h}%` }}
-                      className={`flex-1 rounded-t ${
-                        i === 2 ? "bg-maroon" : "bg-maroon/45"
-                      }`}
+            {[
+              {
+                img: reportRingkasanImg,
+                alt: "Ilustrasi laporan Ringkasan Antrean",
+                title: "Ringkasan Antrean",
+                desc: "Jumlah tiket, hasil pelayanan, rata-rata waktu tunggu dan durasi layanan.",
+                question: "Berapa banyak pelanggan yang datang dan dilayani?",
+              },
+              {
+                img: reportPolaWaktuImg,
+                alt: "Ilustrasi laporan Pola Layanan per Waktu",
+                title: "Pola Layanan per Waktu",
+                desc: "Volume kedatangan dan waktu layanan menurut periode.",
+                question: "Kapan permintaan layanan meningkat?",
+              },
+              {
+                img: reportAktivitasStafImg,
+                alt: "Ilustrasi laporan Aktivitas Pelayanan Staf",
+                title: "Aktivitas Pelayanan Staf",
+                desc: "Jumlah tiket yang dilayani dan durasi aktivitas pelayanan per staf.",
+                question: "Bagaimana distribusi aktivitas pelayanan?",
+              },
+            ].map((rep) => (
+              <StaggerItem key={rep.title}>
+                <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-soft-2027 border-b border-line-2027">
+                    <img
+                      src={rep.img}
+                      alt={rep.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
                     />
-                  ))}
-                </div>
-                <h3 className="text-[18px] font-bold text-ink mb-2">
-                  Pola Layanan per Waktu
-                </h3>
-                <p className="text-[14.5px] text-ink-secondary leading-[1.62] mb-4">
-                  Volume kedatangan dan waktu layanan menurut periode.
-                </p>
-                <p className="mt-auto text-[13.5px] font-semibold text-maroon pt-3 border-t border-line-2027">
-                  Kapan permintaan layanan meningkat?
-                </p>
-              </article>
-            </StaggerItem>
-
-            {/* Aktivitas Pelayanan Staf */}
-            <StaggerItem>
-              <article className="h-full p-6 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                <div className="h-[110px] rounded-lg bg-soft-2027 border border-line-2027 p-4 mb-5 flex flex-col justify-between">
-                  <div className="grid grid-cols-3 gap-2 text-[11px] font-bold text-maroon uppercase tracking-wide">
-                    <span>Staf</span>
-                    <span>Tiket</span>
-                    <span>Durasi</span>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <span className="h-2 rounded bg-maroon/25" />
-                    <span className="h-2 rounded bg-maroon/40" />
-                    <span className="h-2 rounded bg-maroon/20" />
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="text-[18px] font-bold text-ink mb-2">
+                      {rep.title}
+                    </h3>
+                    <p className="text-[14.5px] text-ink-secondary leading-[1.62] mb-4">
+                      {rep.desc}
+                    </p>
+                    <p className="mt-auto text-[13.5px] font-semibold text-maroon pt-3 border-t border-line-2027">
+                      {rep.question}
+                    </p>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <span className="h-2 rounded bg-maroon/20" />
-                    <span className="h-2 rounded bg-maroon/30" />
-                    <span className="h-2 rounded bg-maroon/25" />
-                  </div>
-                </div>
-                <h3 className="text-[18px] font-bold text-ink mb-2">
-                  Aktivitas Pelayanan Staf
-                </h3>
-                <p className="text-[14.5px] text-ink-secondary leading-[1.62] mb-4">
-                  Jumlah tiket yang dilayani dan durasi aktivitas pelayanan per
-                  staf.
-                </p>
-                <p className="mt-auto text-[13.5px] font-semibold text-maroon pt-3 border-t border-line-2027">
-                  Bagaimana distribusi aktivitas pelayanan?
-                </p>
-              </article>
-            </StaggerItem>
+                </article>
+              </StaggerItem>
+            ))}
           </StaggerGrid>
 
           <p className="mt-6 text-[13px] text-ink-secondary">
@@ -392,6 +372,16 @@ export default function SolusiManajemenAntrean() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                <img
+                  src={iconAntrePintar}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2.5">
                   AntrePintar®
                 </h3>
@@ -410,6 +400,16 @@ export default function SolusiManajemenAntrean() {
 
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                <img
+                  src={iconEnterprise}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2.5">
                   Exaque Enterprise
                 </h3>

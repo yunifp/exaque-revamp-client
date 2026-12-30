@@ -12,6 +12,9 @@ import aboutHeroImg from "../../../assets/v2027/v17-tentang-exaque-1.png";
 import teamExaqueImg from "../../../assets/v2027/team-exaque.webp";
 import founderImg from "../../../assets/v2027/v19-founder-poster.webp";
 import podcastVideo from "../../../assets/v2027/podcast.mp4";
+import iconConnected from "../../../assets/v2027/v17b-index-2.png";
+import iconMeasured from "../../../assets/v2027/v17b-index-3.png";
+import iconManaged from "../../../assets/v2027/v17b-index-4.png";
 
 const MILESTONES = [
   {
@@ -51,18 +54,21 @@ const WHY_EXAQUE = [
 
 const PILLARS = [
   {
+    icon: iconConnected,
     title: <em>Connected</em>,
     desc: "Hubungkan pelanggan dan layanan dalam satu alur antrean.",
     to: "/solusi/manajemen-antrean",
     linkLabel: "Manajemen Antrean",
   },
   {
+    icon: iconMeasured,
     title: <em>Measured</em>,
     desc: "Ukur perjalanan pelanggan dan kinerja pelayanan untuk menentukan prioritas perbaikan.",
     to: "/solusi/manajemen-perjalanan-pelanggan",
     linkLabel: "Manajemen Perjalanan Pelanggan",
   },
   {
+    icon: iconManaged,
     title: <em>Managed</em>,
     desc: "Kelola sistem dan dukungan teknis agar organisasi dapat berfokus pada pelayanan.",
     to: "/solusi/managed-services",
@@ -285,18 +291,36 @@ export default function InformasiTentangExaque() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PILLARS.map((pillar) => (
               <StaggerItem key={pillar.to}>
-                <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                  <h3 className="text-[21px] font-extrabold text-maroon mb-2">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-[15px] text-ink-secondary leading-[1.65] mb-5">
-                    {pillar.desc}
-                  </p>
+                <article className="h-full p-7 rounded-[8px] border border-line-2027 bg-white flex flex-col justify-between hover:border-maroon/40 hover:shadow-[0_14px_32px_rgba(33,31,35,0.08)] transition-all duration-200">
+                  <div>
+                    <img
+                      src={pillar.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={52}
+                      height={52}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-12 h-12 object-contain mb-4 block"
+                    />
+                    <h3 className="text-[22px] font-extrabold tracking-[-0.03em] text-ink mb-2.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[15px] text-ink-secondary leading-[1.7] mb-5">
+                      {pillar.desc}
+                    </p>
+                  </div>
                   <Link
                     to={pillar.to}
-                    className="mt-auto inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-maroon hover:text-wine"
+                    className="group mt-auto inline-flex items-center gap-2 text-[14px] font-bold text-maroon hover:underline underline-offset-4"
                   >
-                    {pillar.linkLabel} <span aria-hidden="true">→</span>
+                    <span>{pillar.linkLabel}</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
                   </Link>
                 </article>
               </StaggerItem>

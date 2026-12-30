@@ -17,6 +17,8 @@ import waitingImg from "../../assets/v2027/waiting.jpg";
 import counterImg from "../../assets/v2027/counter.jpg";
 import journeyAfterImg from "../../assets/v2027/asset12.jpg";
 import dashboardImg from "../../assets/v2027/asset14.png";
+import iconAntrePintar from "../../assets/v2027/v17b-index-5.png";
+import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
 
 const JOURNEY_STAGES = [
   {
@@ -814,6 +816,16 @@ export default function ExaqueEnterprise() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+                <img
+                  src={iconAntrePintar}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[21px] font-bold text-ink mb-2">
                   AntrePintar<sup className="text-[0.6em] ml-0.5">®</sup>
                 </h3>
@@ -849,6 +861,16 @@ export default function ExaqueEnterprise() {
 
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border-2 border-maroon bg-soft-2027 flex flex-col">
+                <img
+                  src={iconEnterprise}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[21px] font-bold text-ink mb-2">
                   Exaque Enterprise
                 </h3>

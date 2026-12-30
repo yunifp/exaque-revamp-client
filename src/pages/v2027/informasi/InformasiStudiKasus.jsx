@@ -10,9 +10,9 @@ import {
 } from "../../../components/v2027/Motion2027";
 import indosatLogo from "../../../assets/v2027/indosat.png";
 import indosatHeroImg from "../../../assets/v2027/v17b-studi-kasus-1.webp";
-import qrImg from "../../../assets/v2027/qr.jpg";
-import apTiketImg from "../../../assets/v2027/ap-tiket-digital.webp";
-import apDilayaniImg from "../../../assets/v2027/ap-dilayani.webp";
+import qrImg from "../../../assets/v2027/v19u-flow-ambil-nomor.webp";
+import apTiketImg from "../../../assets/v2027/v19u-flow-menunggu.webp";
+import apDilayaniImg from "../../../assets/v2027/v19u-flow-dilayani.webp";
 
 const CHALLENGES = [
   {

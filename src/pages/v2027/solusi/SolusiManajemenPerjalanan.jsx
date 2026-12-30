@@ -11,7 +11,7 @@ import {
 } from "../../../components/v2027/Motion2027";
 import cjmHeroImg from "../../../assets/v2027/cjm-hero-v9.webp";
 import journeyBeforeImg from "../../../assets/v2027/journey-before.jpg";
-import journeyAtImg from "../../../assets/v2027/journey-at.jpg";
+import journeyAtImg from "../../../assets/v2027/v19u-flow-dilayani.webp";
 import journeyAfterImg from "../../../assets/v2027/journey-after.jpg";
 
 const JOURNEY_PHASES = [

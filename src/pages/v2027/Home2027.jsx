@@ -24,7 +24,7 @@ import iconAntrePintar from "../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
 import connectedNewImg from "../../assets/v2027/v17b-index-7.webp";
 import dashboardImg from "../../assets/v2027/v17b-index-8.webp";
-import managedNewImg from "../../assets/v2027/managed-new.png";
+import managedNewImg from "../../assets/v2027/v19u-home-managed.webp";
 import iconPerbankan from "../../assets/v2027/v17b-index-9.png";
 import iconMultifinance from "../../assets/v2027/v17b-index-10.png";
 import iconAsuransi from "../../assets/v2027/v17b-index-11.png";

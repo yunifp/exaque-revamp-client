@@ -11,12 +11,18 @@ import {
 } from "../../components/v2027/Motion2027";
 
 import apHeroImg from "../../assets/v2027/v17b-antrepintar-1.webp";
-import apAmbilNomorImg from "../../assets/v2027/ap-ambil-nomor.webp";
-import apTungguImg from "../../assets/v2027/ap-tunggu.webp";
-import apDilayaniImg from "../../assets/v2027/ap-dilayani.webp";
-import apTiketDigitalImg from "../../assets/v2027/ap-tiket-digital.webp";
-import apAndroidPrinterImg from "../../assets/v2027/v17-antrepintar-1.png";
+import apAmbilNomorImg from "../../assets/v2027/v19u-flow-ambil-nomor.webp";
+import apTungguImg from "../../assets/v2027/v19u-flow-menunggu.webp";
+import apDilayaniImg from "../../assets/v2027/v19u-flow-dilayani.webp";
+import apTiketDigitalImg from "../../assets/v2027/v19u-ap-tiket-digital.webp";
+import apAndroidPrinterImg from "../../assets/v2027/v19u-ap-android-printer.webp";
 import apAllInOneImg from "../../assets/v2027/ap-all-in-one.webp";
+import apExaqueHubImg from "../../assets/v2027/v19u-ap-exaque-hub.webp";
+import reportRingkasanImg from "../../assets/v2027/v19u-report-ringkasan.webp";
+import reportPolaWaktuImg from "../../assets/v2027/v19u-report-pola-waktu.webp";
+import reportAktivitasStafImg from "../../assets/v2027/v19u-report-aktivitas-staf.webp";
+import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
+import iconConnected from "../../assets/v2027/v17b-index-2.png";
 
 const HOW_IT_WORKS = [
   {
@@ -82,20 +88,20 @@ const DEVICES = [
 
 const OPERATIONAL_REPORTS = [
   {
-    question: "Bagaimana hasil pelayanan?",
-    bars: [70, 48, 32, 90],
+    img: reportRingkasanImg,
+    alt: "Ilustrasi laporan Ringkasan Antrean",
     title: "Ringkasan Antrean",
     desc: "Volume tiket dan status pelayanan, rata-rata waktu tunggu dan durasi pelayanan, serta rincian layanan.",
   },
   {
-    question: "Kapan kebutuhan layanan meningkat?",
-    bars: [30, 62, 92, 70, 40],
+    img: reportPolaWaktuImg,
+    alt: "Ilustrasi laporan Pola Layanan per Waktu",
     title: "Pola Layanan per Waktu",
     desc: "Jumlah tiket, waktu tunggu dan durasi pelayanan berdasarkan periode.",
   },
   {
-    question: "Bagaimana distribusi aktivitas staf?",
-    bars: [75, 55, 85, 46],
+    img: reportAktivitasStafImg,
+    alt: "Ilustrasi laporan Aktivitas Pelayanan Staf",
     title: "Aktivitas Pelayanan Staf",
     desc: "Tiket yang dilayani, rata-rata serta total durasi pelayanan, dan jenis layanan per staf.",
   },
@@ -426,54 +432,15 @@ export default function AntrePintar() {
                   pada layar TV melalui koneksi HDMI langsung.
                 </p>
 
-                {/* Hub Architecture Diagram */}
-                <div className="p-4 rounded-xl bg-soft-2027 border border-line-2027 mb-5 text-center">
-                  <div className="inline-block px-4 py-2 rounded-lg bg-white border border-line-2027 shadow-2xs">
-                    <b className="block text-[13px] text-ink">Server Exaque</b>
-                    <span className="text-[11px] text-ink-secondary">
-                      <em>Cloud</em>
-                    </span>
-                  </div>
-                  <div className="my-1.5 text-[11px] font-semibold text-maroon">
-                    ↓ Internet ↓
-                  </div>
-                  <div className="p-3.5 rounded-lg bg-white border border-maroon/25">
-                    <small className="block text-[10.5px] font-bold uppercase tracking-wider text-ink-secondary mb-2">
-                      Di cabang Anda
-                    </small>
-                    <div className="inline-block px-4 py-2 rounded-lg bg-maroon text-white mb-3">
-                      <b className="block text-[13px]">Exaque Hub</b>
-                      <span className="text-[11px] text-white/85">
-                        Penghubung sistem &amp; perangkat lokal
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                      <div className="p-3 rounded-lg bg-soft-2027 border border-line-2027">
-                        <span className="inline-block px-2 py-0.5 rounded bg-rose-2027 text-maroon text-[10px] font-bold mb-1.5">
-                          HDMI
-                        </span>
-                        <b className="block text-[13px] text-ink">Layar TV</b>
-                        <small className="text-[11.5px] text-ink-secondary">
-                          <em>Media Display</em>
-                        </small>
-                      </div>
-                      <div className="p-3 rounded-lg bg-soft-2027 border border-line-2027">
-                        <span className="inline-block px-2 py-0.5 rounded bg-rose-2027 text-maroon text-[10px] font-bold mb-1.5">
-                          LAN
-                        </span>
-                        <b className="block text-[13px] text-ink">LAN cabang</b>
-                        <div className="mt-2 space-y-1 text-[11.5px] text-ink-secondary">
-                          <div>
-                            • <em>Printer All-in-One</em> (Opsional)
-                          </div>
-                          <div>• Konter 1, 2, dst.</div>
-                          <div>
-                            • <em>Supervisor</em>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                {/* Hub Architecture Diagram Image */}
+                <div className="rounded-xl overflow-hidden bg-soft-2027 border border-line-2027 mb-5">
+                  <img
+                    src={apExaqueHubImg}
+                    alt="Diagram koneksi Server Exaque di cloud melalui internet ke Exaque Hub, lalu ke layar TV melalui HDMI dan perangkat cabang melalui LAN"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto block object-contain"
+                  />
                 </div>
 
                 <ul className="space-y-3 text-[13.5px] text-ink-secondary mt-auto">
@@ -647,32 +614,24 @@ export default function AntrePintar() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {OPERATIONAL_REPORTS.map((rep) => (
               <StaggerItem key={rep.title}>
-                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white flex flex-col">
-                  <div className="p-4 rounded-lg bg-soft-2027 border border-line-2027 mb-5">
-                    <p className="text-[12.5px] font-semibold text-maroon mb-3">
-                      {rep.question}
-                    </p>
-                    <div
-                      aria-hidden="true"
-                      className="h-20 flex items-end gap-2"
-                    >
-                      {rep.bars.map((h, i) => (
-                        <span
-                          key={i}
-                          style={{ height: `${h}%` }}
-                          className={`flex-1 rounded-t ${
-                            h >= 85 ? "bg-maroon" : "bg-maroon/40"
-                          }`}
-                        />
-                      ))}
-                    </div>
+                <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-soft-2027 border-b border-line-2027">
+                    <img
+                      src={rep.img}
+                      alt={rep.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                  <h3 className="text-[18.5px] font-bold text-ink mb-2">
-                    {rep.title}
-                  </h3>
-                  <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
-                    {rep.desc}
-                  </p>
+                  <div className="p-6">
+                    <h3 className="text-[18.5px] font-bold text-ink mb-2">
+                      {rep.title}
+                    </h3>
+                    <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
+                      {rep.desc}
+                    </p>
+                  </div>
                 </article>
               </StaggerItem>
             ))}
@@ -740,7 +699,17 @@ export default function AntrePintar() {
           </Reveal>
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StaggerItem>
-              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                <img
+                  src={iconEnterprise}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2">
                   Exaque Enterprise
                 </h3>
@@ -757,7 +726,17 @@ export default function AntrePintar() {
               </article>
             </StaggerItem>
             <StaggerItem>
-              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                <img
+                  src={iconConnected}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2">
                   Manajemen Antrean
                 </h3>

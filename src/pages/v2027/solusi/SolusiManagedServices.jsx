@@ -12,6 +12,8 @@ import {
 import managedHeroImg from "../../../assets/v2027/managed-hero-v11.png";
 import managedSupportImg from "../../../assets/v2027/managed-support-v9.webp";
 import indosatLogo from "../../../assets/v2027/indosat.png";
+import iconAntrePintar from "../../../assets/v2027/v17b-index-5.png";
+import iconEnterprise from "../../../assets/v2027/v17b-index-6.png";
 
 const CHALLENGES = [
   {
@@ -727,7 +729,17 @@ export default function SolusiManagedServices() {
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StaggerItem>
-              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                <img
+                  src={iconAntrePintar}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2.5">
                   AntrePintar®
                 </h3>
@@ -746,7 +758,17 @@ export default function SolusiManagedServices() {
             </StaggerItem>
 
             <StaggerItem>
-              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                <img
+                  src={iconEnterprise}
+                  alt=""
+                  aria-hidden="true"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2.5">
                   Exaque Enterprise
                 </h3>
