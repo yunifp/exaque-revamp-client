@@ -308,7 +308,7 @@ const FAQ_GROUPS = [
               to="/solusi/manajemen-perjalanan-pelanggan#branch-performance"
               className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
             >
-              Pelajari Branch Performance.
+              Pelajari <em>Branch Performance</em>.
             </Link>
           </>
         ),

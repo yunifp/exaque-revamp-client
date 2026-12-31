@@ -120,7 +120,11 @@ const ENTERPRISE_FAQS = [
   },
   {
     q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
-    a: "Tidak. Exaque Enterprise tersedia melalui Managed Service.",
+    a: (
+      <>
+        Tidak. Exaque Enterprise tersedia melalui <em>Managed Service</em>.
+      </>
+    ),
   },
   {
     q: "Berapa biayanya?",
@@ -169,7 +173,7 @@ export default function ExaqueEnterprise() {
                 <p className="text-[16px] md:text-[17px] text-ink-secondary leading-[1.68] mb-7">
                   Kelola janji temu, kedatangan langsung, antrean, pelayanan,
                   hingga umpan balik pelanggan. Pantau dan evaluasi kinerja
-                  seluruh cabang dari satu platform terpusat.
+                  seluruh cabang dari satu <em>platform</em> terpusat.
                 </p>
                 <div className="flex flex-wrap gap-3 mb-4">
                   <button

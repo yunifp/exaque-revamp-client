@@ -162,20 +162,55 @@ const ANTREPINTAR_FAQS = [
     a: "Paket AntrePintar tersedia dalam 3 pilihan: Kecil (1–4 konter), Medium (5–7 konter), dan Besar (8–10 konter).",
   },
   {
-    q: "Komponen perangkat keras apa saja yang didapatkan dalam paket AntrePintar Managed Service?",
+    q: (
+      <>
+        Komponen perangkat keras apa saja yang didapatkan dalam paket
+        AntrePintar® <em>Managed Service</em>?
+      </>
+    ),
     a: "Perangkat Exaque Hub akan dipinjamkan selama periode kontrak.",
   },
   {
-    q: "Komponen perangkat keras apa saja yang diperlukan dalam paket AntrePintar stand-alone?",
-    a: "Perangkat Exaque Hub wajib tersedia untuk skema stand-alone (beli putus). Perangkat tambahan yang umum digunakan meliputi kios, layar di ruang tunggu, dan pencetak tiket. Namun, perangkat tambahan tersebut tidak wajib jika Anda menggunakan sistem antrean virtual dengan tiket seluler.",
+    q: (
+      <>
+        Komponen perangkat keras apa saja yang diperlukan dalam paket
+        AntrePintar® <em>stand-alone</em>?
+      </>
+    ),
+    a: (
+      <>
+        Perangkat Exaque Hub wajib tersedia untuk skema <em>stand-alone</em>{" "}
+        (beli putus). Perangkat tambahan yang umum digunakan meliputi kios,
+        layar di ruang tunggu, dan pencetak tiket. Namun, perangkat tambahan
+        tersebut tidak wajib jika Anda menggunakan sistem antrean virtual dengan
+        tiket seluler.
+      </>
+    ),
   },
   {
-    q: "Apakah opsi stand-alone (beli putus) bisa di-upgrade ke Managed Service?",
+    q: (
+      <>
+        Apakah opsi <em>stand-alone</em> (beli putus) bisa di-<em>upgrade</em>{" "}
+        ke <em>Managed Service</em>?
+      </>
+    ),
     a: "Bisa.",
   },
   {
-    q: "Apakah AntrePintar dapat disesuaikan untuk keperluan branding?",
-    a: "AntrePintar dapat disesuaikan agar selaras dengan pencitraan merek (branding) Anda. Antarmuka pengguna pada kios, tampilan media, maupun aplikasi seluler dapat diatur dengan menyertakan logo dan warna perusahaan, sehingga menghadirkan pengalaman yang konsisten dengan identitas merek bagi pelanggan.",
+    q: (
+      <>
+        Apakah AntrePintar® dapat disesuaikan untuk keperluan <em>branding</em>?
+      </>
+    ),
+    a: (
+      <>
+        AntrePintar® dapat disesuaikan agar selaras dengan pencitraan merek (
+        <em>branding</em>) Anda. Antarmuka pengguna pada kios, tampilan media,
+        maupun aplikasi seluler dapat diatur dengan menyertakan logo dan warna
+        perusahaan, sehingga menghadirkan pengalaman yang konsisten dengan
+        identitas merek bagi pelanggan.
+      </>
+    ),
   },
   {
     q: "Bagaimana AntrePintar berintegrasi dengan sistem yang sudah ada?",

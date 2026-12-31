@@ -188,7 +188,7 @@ const FAQ_ITEMS = [
           href="#branch-performance"
           className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
         >
-          Pelajari Branch Performance.
+          Pelajari <em>Branch Performance</em>.
         </a>
       </>
     ),

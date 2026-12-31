@@ -56,7 +56,8 @@ export default function Kontak2027() {
             </h2>
             <p className="text-[15px] leading-[1.7] text-ink-secondary">
               Isi formulir di bawah ini untuk menjadwalkan diskusi kebutuhan
-              cabang, permintaan demo produk, atau penawaran Managed Services.
+              cabang, permintaan demo produk, atau penawaran{" "}
+              <em>Managed Service</em>.
             </p>
           </StaggerItem>
         </StaggerGrid>
