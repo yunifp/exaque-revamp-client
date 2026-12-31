@@ -118,13 +118,30 @@ const ChatbotFloating = () => {
            }]);
         }, 500);
       } else if (option === "Lihat solusi kami") {
-        setChatPhase("CAPTURE");
         setTimeout(() => {
-           setMessages(prev => [...prev, {
-              role: "model",
-              text: "Solusi Enterprise Customer Journey Management kami terbukti membantu banyak perusahaan. Mau saya kirim brosur lengkap + opsi jadwal demo ke email kantor Anda?",
-              isForm: true
-           }]);
+          setMessages(prev => [...prev, {
+            role: "model",
+            text: "Exaque menyediakan tiga pilar solusi dan dua pilihan produk utama untuk kebutuhan pelayanan cabang Anda:\n\n• **Manajemen Antrean** (*Connected*): Mengatur pengambilan nomor, informasi giliran, pelayanan di konter, hingga laporan operasional berkala.\n• **Manajemen Perjalanan Pelanggan** (*Measured*): Menghubungkan tahapan sebelum, saat, dan setelah pelayanan serta pengukuran *Branch Performance*.\n• **Managed Service** (*Managed*): Pengelolaan *hosting*, aplikasi, pemantauan sistem, dan dukungan teknis sesuai SLA.\n\n**Pilihan Produk:**\n• **AntrePintar®** — Sistem antrean praktis (1–10 konter), tersedia *Managed Service* maupun *stand-alone*.\n• **Exaque Enterprise** — Manajemen perjalanan pelanggan & kinerja jaringan cabang berbasis **Orchestra** (*Managed Service*).\n\nSolusi atau produk mana yang ingin Anda ketahui lebih lanjut?",
+            options: ["AntrePintar®", "Exaque Enterprise", "Exaque Managed Service", "Jadwalkan demo"]
+          }]);
+        }, 500);
+      } else if (option === "AntrePintar®") {
+        setLeadData(prev => ({ ...prev, niat: "AntrePintar®" }));
+        setTimeout(() => {
+          setMessages(prev => [...prev, {
+            role: "model",
+            text: "**AntrePintar®** adalah sistem manajemen antrean praktis untuk 1–10 konter (paket Kecil 1–4, Medium 5–7, Besar 8–10 konter).\n\n• Mendukung tiket virtual (QR) maupun tiket kertas dengan perangkat fleksibel.\n• Dilengkapi **Exaque Hub** agar operasional cabang tetap berjalan lokal hingga 24 jam saat internet terputus.\n• Tiga laporan operasional standar (format `.xlsx`) dikirim berkala melalui email.\n• Tersedia dalam skema **Managed Service** (direkomendasikan) maupun **stand-alone (beli putus)**.\n\nIngin menjadwalkan sesi demo AntrePintar® bersama tim Exaque?",
+            options: ["Jadwalkan demo", "Exaque Enterprise", "Exaque Managed Service"]
+          }]);
+        }, 500);
+      } else if (option === "Exaque Enterprise") {
+        setLeadData(prev => ({ ...prev, niat: "Exaque Enterprise" }));
+        setTimeout(() => {
+          setMessages(prev => [...prev, {
+            role: "model",
+            text: "**Exaque Enterprise** dirancang untuk jaringan cabang yang lebih kompleks, menghubungkan seluruh perjalanan pelanggan:\n\n• **Sebelum kunjungan**: Manajemen janji temu, perencanaan sumber daya, dan pesan otomatis.\n• **Saat kunjungan**: Tiket ponsel, pendaftaran mandiri, *media display*, panggilan suara, dan pengelolaan konter.\n• **Setelah kunjungan & Analitik**: Survei umpan balik pelanggan dan dasbor **Branch Performance** antarcabang.\n• Tersedia melalui skema **Managed Service**.\n\nIngin melihat demonstrasi Exaque Enterprise bersama tim kami?",
+            options: ["Jadwalkan demo", "AntrePintar®", "Exaque Managed Service"]
+          }]);
         }, 500);
       } else if (option === "Exaque Managed Service" || option === "Tentang Managed Service") {
         setLeadData(prev => ({ ...prev, niat: "Exaque Managed Service" }));
@@ -133,7 +150,7 @@ const ChatbotFloating = () => {
           setIsLoading(false);
           setMessages(prev => [...prev, {
             role: "model",
-            text: "Dengan **Exaque Managed Service**, Anda cukup berlangganan untuk memantau dan mengelola performa layanan setiap cabang aktif tanpa investasi perangkat rumit.\n\n• **Pantau Indikator Harian**: Waktu tunggu, durasi layanan, & deviasi SLA.\n• **Validasi & Rekomendasi**: Menelaah akar masalah operasional bersama PIC cabang & kawal perbaikan.\n• **Dukungan Penuh**: Platform & technical support, business support, dan SLA tertulis.\n\nMau kami bantu jadwalkan **Assessment Cabang** atau kirimkan overview lengkap ke email kantor Anda?",
+            text: "Dengan **Exaque Managed Service**, sistem antrean Anda dikelola Exaque sehingga tim cabang dapat fokus melayani pelanggan:\n\n• **Hosting**: Penyediaan dan pengelolaan server oleh Exaque beserta pencadangan data sesuai kesepakatan.\n• **Pengelolaan Aplikasi**: Pemeliharaan, pemantauan kondisi sistem, dan pembaruan aplikasi.\n• **Dukungan Teknis**: Pemantauan harian (Senin–Jumat 08:00–19:00 WIB, Sabtu & Minggu 10:00–22:00 WIB) dan penanganan gangguan sesuai SLA.\n\nMau kami bantu jadwalkan sesi demo atau diskusi kebutuhan cabang Anda?",
             isForm: true
           }]);
           setChatPhase("CAPTURE");
