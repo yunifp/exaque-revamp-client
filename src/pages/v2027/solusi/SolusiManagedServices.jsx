@@ -46,6 +46,12 @@ const ICONS = {
       <path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
     </svg>
   ),
+  eye: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  ),
   cloud: (
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
       <path d="M7 18a5 5 0 1 1 1-10 6 6 0 0 1 11 3 4 4 0 0 1-1 7z" />
@@ -144,7 +150,7 @@ const BENEFITS = [
     desc: "Tim Exaque membantu memantau sistem, menangani gangguan, dan melakukan pemeliharaan sesuai perjanjian layanan.",
   },
   {
-    icon: ICONS.users,
+    icon: ICONS.eye,
     title: "Lebih fokus pada pelayanan",
     desc: "Tim cabang dapat fokus melayani pelanggan, sementara pengelolaan sistem dan penanganan gangguan teknis ditangani Exaque sesuai cakupan layanan.",
   },
