@@ -9,15 +9,17 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
+import heroMppImg from "../../../assets/v2027/v23-hero-mpp.png";
 import journeyBeforeImg from "../../../assets/v2027/v19r-ee-sebelum-kunjungan.webp";
 import journeyAtImg from "../../../assets/v2027/v19r-ee-pelayanan-konter.webp";
-import journeyAfterImg from "../../../assets/v2027/v19r-ee-umpan-balik.webp";
+import journeyAfterImg from "../../../assets/v2027/v23-after-visit-4star.png";
+import enterprise3BranchImg from "../../../assets/v2027/v23-mpp-enterprise-3branch.webp";
 
 const JOURNEY_PHASES = [
   {
     title: "Sebelum pelayanan",
     img: journeyBeforeImg,
-    alt: "Pelanggan menyiapkan kunjungan melalui ponsel",
+    alt: "Pelanggan membuat janji temu di ponsel sebelum datang ke cabang.",
     desc: "Berikan pilihan dan kejelasan sebelum pelanggan datang.",
     bullets: [
       "Penjadwalan janji temu.",
@@ -36,18 +38,55 @@ const JOURNEY_PHASES = [
       </>,
       "Alur layanan dan perpindahan antar layanan sesuai konfigurasi.",
     ],
-    dataText: "Waktu tunggu, durasi layanan, volume dan alur pelayanan.",
+    dataText: "Waktu tunggu, waktu pelayanan, volume dan alur pelayanan.",
   },
   {
     title: "Setelah pelayanan",
     img: journeyAfterImg,
-    alt: "Pelanggan menggunakan ponsel setelah berkunjung",
+    alt: "Pelanggan memberikan penilaian empat dari lima bintang setelah pelayanan.",
     desc: "Pahami hasil pelayanan dan masukan pelanggan.",
     bullets: [
       "Penyelesaian dan pencatatan hasil pelayanan.",
       "Umpan balik pelanggan sesuai modul yang tersedia.",
     ],
     dataText: "Hasil pelayanan dan masukan pelanggan yang tersedia.",
+  },
+];
+
+const MODULE_GROUPS = [
+  {
+    stage: "Sebelum pelayanan",
+    modules: [
+      {
+        title: "Manajemen janji temu",
+        desc: "Pelanggan memilih cabang, jenis layanan dan jadwal yang tersedia sebelum datang. Cabang dapat mempersiapkan pelayanan lebih awal.",
+      },
+      {
+        title: "Perencanaan sumber daya",
+        desc: "Atur ketersediaan petugas dan kapasitas layanan berdasarkan jadwal serta kebutuhan kunjungan.",
+      },
+      {
+        title: "Pesan otomatis",
+        desc: "Kirim konfirmasi, pengingat janji temu dan informasi pelayanan melalui kanal pesan yang diaktifkan.",
+      },
+    ],
+  },
+  {
+    stage: "Saat pelayanan",
+    modules: [
+      {
+        title: "Pendaftaran & tiket antrean",
+        desc: "Pelanggan yang datang langsung atau memiliki janji temu dapat mendaftar dan mengambil nomor melalui ponsel atau perangkat pendaftaran mandiri.",
+      },
+      {
+        title: "Informasi giliran & panggilan suara",
+        desc: "Tampilkan nomor antrean dan konter tujuan pada layar informasi serta sampaikan panggilan melalui pengumuman suara otomatis.",
+      },
+      {
+        title: "Manajemen antrean & pelayanan",
+        desc: "Petugas mengatur urutan antrean, memanggil pelanggan, mengarahkan ke layanan yang diperlukan dan mencatat penyelesaian pelayanan.",
+      },
+    ],
   },
 ];
 
@@ -88,7 +127,7 @@ const BUSINESS_QUESTIONS = [
   },
   {
     q: "Apakah kapasitas pelayanan sesuai kebutuhan?",
-    a: "Tinjau hubungan antara volume kunjungan, aktivitas konter dan durasi pelayanan.",
+    a: "Tinjau hubungan antara volume kunjungan, aktivitas konter dan waktu pelayanan.",
   },
   {
     q: "Apakah perubahan operasional memberikan hasil?",
@@ -105,20 +144,58 @@ const INSIGHT_LOOP = [
 
 const FAQ_ITEMS = [
   {
+    q: "Apa itu manajemen perjalanan pelanggan?",
+    a: "Manajemen Perjalanan Pelanggan adalah pendekatan untuk mengelola dan mengukur interaksi pelanggan sebelum, saat, dan setelah pelayanan. Tujuannya adalah menciptakan pengalaman yang lebih konsisten dan membantu perusahaan memahami kinerja pelayanan.",
+  },
+  {
     q: "Apa perbedaan Manajemen Antrean dan Manajemen Perjalanan Pelanggan?",
-    a: "Manajemen Antrean mengatur alur sejak kedatangan hingga pelayanan serta laporan operasional. Manajemen Perjalanan Pelanggan menghubungkan tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+    a: "Manajemen Antrean berfokus pada kedatangan pelanggan, waktu tunggu, pemanggilan, pelayanan di konter, dan laporan operasional. Manajemen Perjalanan Pelanggan memiliki cakupan lebih luas, termasuk janji temu, umpan balik pelanggan, dan pengukuran kinerja sepanjang perjalanan pelanggan.",
+  },
+  {
+    q: "Apakah semua pelanggan harus membuat janji temu?",
+    a: "Tidak. Perusahaan dapat melayani pelanggan yang membuat janji temu maupun pelanggan yang datang langsung dalam alur pelayanan yang disesuaikan dengan kebutuhan cabang.",
   },
   {
     q: "Apakah semua modul harus diaktifkan?",
-    a: "Tidak. Modul disesuaikan dengan kebutuhan dan konfigurasi yang disepakati.",
+    a: (
+      <>
+        Tidak. Perusahaan dapat memilih modul sesuai kebutuhan operasional,
+        misalnya memulai dari manajemen antrean dan pengukuran kinerja, lalu
+        menambahkan janji temu atau umpan balik pelanggan sesuai konfigurasi
+        yang disepakati.{" "}
+        <a
+          href="#modul"
+          className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+        >
+          Lihat daftar modul.
+        </a>
+      </>
+    ),
   },
   {
-    q: "Apakah data dapat digunakan untuk membandingkan cabang?",
-    a: "Ya, sesuai konfigurasi, definisi indikator yang konsisten, dan ketersediaan data.",
+    q: "Apakah solusi ini dapat digunakan untuk mengelola banyak cabang?",
+    a: "Ya. Kantor pusat dapat meninjau data pelayanan dari berbagai cabang, membandingkan kinerja, dan menentukan cabang yang memerlukan perhatian berdasarkan indikator serta hak akses yang disepakati.",
   },
   {
-    q: "Apakah Exaque Enterprise dapat dibeli secara putus?",
-    a: "Saat ini Exaque Enterprise tersedia hanya melalui Managed Service.",
+    q: "Bagaimana cara mengukur keberhasilan pelayanan?",
+    a: (
+      <>
+        Melalui <em>Branch Performance</em>, perusahaan dapat memantau indikator
+        seperti jumlah kunjungan, rata-rata waktu tunggu, waktu pelayanan,
+        pencapaian target layanan, serta pola aktivitas petugas. Indikator
+        disesuaikan dengan tujuan dan data yang tersedia.{" "}
+        <a
+          href="#branch-performance"
+          className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+        >
+          Pelajari Branch Performance.
+        </a>
+      </>
+    ),
+  },
+  {
+    q: "Bagaimana mengetahui pengalaman pelanggan setelah pelayanan?",
+    a: "Perusahaan dapat mengumpulkan penilaian dan komentar melalui survei umpan balik setelah pelayanan. Hasilnya dapat ditinjau bersama data kunjungan dan waktu tunggu, sesuai konfigurasi, untuk mengidentifikasi peluang perbaikan pelayanan.",
   },
 ];
 
@@ -150,12 +227,12 @@ export default function SolusiManajemenPerjalanan() {
               </span>
             </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
                 <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
                   <em>Measured</em> · Manajemen Perjalanan Pelanggan
                 </p>
-                <h1 className="text-[34px] sm:text-[42px] lg:text-[44px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
+                <h1 className="text-[34px] sm:text-[42px] lg:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
                   Setiap interaksi berarti.{" "}
                   <span className="text-maroon block mt-1">
                     Setiap perjalanan dapat diukur.
@@ -183,44 +260,15 @@ export default function SolusiManajemenPerjalanan() {
                 </div>
               </div>
 
-              {/* Hero Triptych 3 Foto Vertikal */}
-              <div className="lg:col-span-7">
-                <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
-                  {[
-                    {
-                      img: journeyBeforeImg,
-                      alt: "Pelanggan membuat janji temu di ponsel sebelum datang ke cabang",
-                      label: "Sebelum pelayanan",
-                    },
-                    {
-                      img: journeyAtImg,
-                      alt: "Petugas melayani pelanggan menggunakan aplikasi Exaque Counter",
-                      label: "Saat pelayanan",
-                    },
-                    {
-                      img: journeyAfterImg,
-                      alt: "Pelanggan memberikan penilaian melalui ponsel setelah selesai dilayani",
-                      label: "Setelah pelayanan",
-                    },
-                  ].map((panel) => (
-                    <figure
-                      key={panel.label}
-                      className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_14px_32px_-20px_rgba(35,10,20,0.22)] flex flex-col"
-                    >
-                      <div className="aspect-[3/4] w-full overflow-hidden bg-soft-2027">
-                        <img
-                          src={panel.img}
-                          alt={panel.alt}
-                          fetchPriority="high"
-                          decoding="async"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <figcaption className="py-2.5 px-2 text-center text-[11.5px] sm:text-[13px] font-bold text-ink bg-white border-t border-line-2027">
-                        {panel.label}
-                      </figcaption>
-                    </figure>
-                  ))}
+              <div className="lg:col-span-6">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-[4/3]">
+                  <img
+                    src={heroMppImg}
+                    alt="Tiga tahap perjalanan pelanggan: sebelum pelayanan, saat pelayanan, dan setelah pelayanan."
+                    fetchPriority="high"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </div>
@@ -260,7 +308,7 @@ export default function SolusiManajemenPerjalanan() {
                       alt={phase.alt}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col">
@@ -268,8 +316,8 @@ export default function SolusiManajemenPerjalanan() {
                       {phase.desc}
                     </p>
                     <ul className="space-y-1.5 text-[14px] text-ink-secondary mb-5">
-                      {phase.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2">
+                      {phase.bullets.map((b, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-maroon mt-2 shrink-0" />
                           <span>{b}</span>
                         </li>
@@ -290,13 +338,110 @@ export default function SolusiManajemenPerjalanan() {
           </StaggerGrid>
 
           <p className="mt-6 text-[13px] text-ink-secondary">
-            Cakupan modul, kanal, dan data disesuaikan dengan produk serta
-            konfigurasi institusi.
+            Pilihan fungsi pada setiap tahapan dijelaskan dalam modul berikut.
           </p>
         </div>
       </section>
 
-      {/* 3. BRANCH PERFORMANCE */}
+      {/* 3. MODUL MANAJEMEN PERJALANAN PELANGGAN */}
+      <section
+        id="modul"
+        className="py-16 md:py-22 border-t border-line-2027 scroll-mt-24"
+      >
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6">
+          <Reveal>
+            <div className="max-w-[780px] mb-10">
+              <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
+                Modul Manajemen Perjalanan Pelanggan
+              </h2>
+              <p className="text-[16px] text-ink-secondary leading-[1.68]">
+                Pilih fungsi yang sesuai dengan proses pelayanan perusahaan
+                Anda. Modul dapat saling terhubung untuk mendukung perjalanan
+                pelanggan, mulai dari perencanaan kunjungan hingga evaluasi
+                hasil pelayanan.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="space-y-8">
+            {MODULE_GROUPS.map((group) => (
+              <div key={group.stage}>
+                <h3 className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-maroon mb-4">
+                  {group.stage}
+                </h3>
+                <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {group.modules.map((mod) => (
+                    <StaggerItem key={mod.title}>
+                      <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                        <h4 className="text-[17px] font-bold text-ink mb-2">
+                          {mod.title}
+                        </h4>
+                        <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
+                          {mod.desc}
+                        </p>
+                      </article>
+                    </StaggerItem>
+                  ))}
+                </StaggerGrid>
+              </div>
+            ))}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-maroon mb-4">
+                  Setelah pelayanan
+                </h3>
+                <Reveal>
+                  <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                    <h4 className="text-[17px] font-bold text-ink mb-2">
+                      Umpan balik pelanggan
+                    </h4>
+                    <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
+                      Kumpulkan penilaian atau komentar setelah pelayanan untuk
+                      memahami pengalaman pelanggan dan melengkapi data
+                      operasional.
+                    </p>
+                  </article>
+                </Reveal>
+              </div>
+
+              <div>
+                <h3 className="text-[13px] font-extrabold uppercase tracking-[0.06em] text-maroon mb-4">
+                  Sepanjang perjalanan pelanggan
+                </h3>
+                <Reveal delay={0.08}>
+                  <article className="h-full p-6 rounded-xl border border-maroon/30 bg-rose-2027/35 hover:border-maroon/50 hover:shadow-md transition-all flex flex-col">
+                    <h4 className="text-[17px] font-bold text-ink mb-2">
+                      <em>Branch Performance</em>
+                    </h4>
+                    <p className="text-[14.5px] text-ink-secondary leading-[1.65] mb-4">
+                      Pantau volume kunjungan, waktu tunggu, waktu pelayanan,
+                      tingkat layanan dan pola kinerja antarcabang melalui
+                      dasbor dan laporan yang tersedia.
+                    </p>
+                    <a
+                      href="#branch-performance"
+                      className="mt-auto inline-flex items-center gap-1.5 text-[14px] font-bold text-maroon hover:text-wine"
+                    >
+                      Lihat pengukuran kinerja cabang{" "}
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </article>
+                </Reveal>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-8 text-[13px] text-ink-secondary">
+            Modul di atas dikelompokkan berdasarkan fungsi pelayanan, bukan
+            paket berlangganan yang terpisah. Cakupan fungsi, kanal komunikasi,
+            dan indikator data disesuaikan dengan kebutuhan serta konfigurasi
+            Exaque Enterprise yang disepakati.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. BRANCH PERFORMANCE */}
       <section
         id="branch-performance"
         className="py-16 md:py-22 bg-soft-2027 border-y border-line-2027 scroll-mt-24"
@@ -305,15 +450,15 @@ export default function SolusiManajemenPerjalanan() {
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                <em>Branch Performance</em>
+                Manajemen Perjalanan Pelanggan · <em>Branch Performance</em>
               </p>
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
                 Dari data perjalanan pelanggan menjadi keputusan bisnis.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Branch Performance membantu kantor pusat dan pengelola cabang
-                memahami perbedaan kinerja, pola permintaan layanan, serta
-                indikator yang perlu mendapat perhatian.
+                <em>Branch Performance</em> membantu kantor pusat dan pengelola
+                cabang memahami perbedaan kinerja, pola permintaan layanan,
+                serta indikator yang perlu mendapat perhatian.
               </p>
             </div>
           </Reveal>
@@ -346,7 +491,7 @@ export default function SolusiManajemenPerjalanan() {
                   </div>
                   <div className="p-3.5 rounded-lg bg-soft-2027 border border-line-2027">
                     <small className="block text-[12px] text-ink-secondary mb-1">
-                      Rata-rata tunggu
+                      Rata-rata waktu tunggu
                     </small>
                     <b className="text-[20px] md:text-[22px] font-extrabold text-ink">
                       7,5 mnt
@@ -354,7 +499,7 @@ export default function SolusiManajemenPerjalanan() {
                   </div>
                   <div className="p-3.5 rounded-lg bg-soft-2027 border border-line-2027">
                     <small className="block text-[12px] text-ink-secondary mb-1">
-                      Dalam target
+                      Dalam target tunggu
                     </small>
                     <b className="text-[20px] md:text-[22px] font-extrabold text-maroon">
                       84%
@@ -422,7 +567,7 @@ export default function SolusiManajemenPerjalanan() {
         </div>
       </section>
 
-      {/* 4. PERTANYAAN BISNIS */}
+      {/* 5. PERTANYAAN BISNIS */}
       <section className="py-16 md:py-22">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
@@ -453,7 +598,7 @@ export default function SolusiManajemenPerjalanan() {
         </div>
       </section>
 
-      {/* 5. DARI WAWASAN MENUJU TINDAKAN */}
+      {/* 6. DARI WAWASAN MENUJU TINDAKAN */}
       <section className="py-16 md:py-22 border-t border-line-2027">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
@@ -492,55 +637,72 @@ export default function SolusiManajemenPerjalanan() {
             to="/solusi/managed-services"
             className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-maroon hover:text-wine"
           >
-            Pelajari Managed Service <span aria-hidden="true">→</span>
+            Pelajari <em>Managed Service</em> <span aria-hidden="true">→</span>
           </Link>
         </div>
       </section>
 
-      {/* 6. EXAQUE ENTERPRISE */}
-      <section className="py-16 md:py-20 bg-soft-2027 border-y border-line-2027">
+      {/* 7. EXAQUE ENTERPRISE */}
+      <section
+        id="exaque-enterprise"
+        className="py-16 md:py-20 bg-soft-2027 border-y border-line-2027"
+      >
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
-            <div className="max-w-[740px]">
-              <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                Exaque Enterprise
-              </p>
-              <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Dirancang untuk kebutuhan jaringan cabang yang lebih kompleks.
-              </h2>
-              <p className="text-[16px] text-ink-secondary leading-[1.68] mb-7">
-                Kelola alur perjalanan pelanggan dan analisis{" "}
-                <em>Branch Performance</em> dalam <em>platform</em> yang
-                tersedia melalui <em>Managed Service</em>.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  to="/produk/exaque-enterprise"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-white text-ink border border-line-2027 hover:border-maroon hover:text-maroon transition-all"
-                >
-                  Lihat Exaque Enterprise <span aria-hidden="true">→</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => openDemoModal("Manajemen Perjalanan Pelanggan")}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-maroon hover:bg-wine text-white transition-all cursor-pointer"
-                >
-                  Minta Demo <span aria-hidden="true">→</span>
-                </button>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
+                  Exaque Enterprise
+                </p>
+                <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
+                  Dirancang untuk kebutuhan jaringan cabang yang lebih kompleks.
+                </h2>
+                <p className="text-[16px] text-ink-secondary leading-[1.68] mb-7">
+                  Kelola alur perjalanan pelanggan dan analisis{" "}
+                  <em>Branch Performance</em> dalam <em>platform</em> yang
+                  tersedia melalui <em>Managed Service</em>.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/produk/exaque-enterprise"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-white text-ink border border-line-2027 hover:border-maroon hover:text-maroon transition-all"
+                  >
+                    Lihat Exaque Enterprise <span aria-hidden="true">→</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal("Manajemen Perjalanan Pelanggan")}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-[9px] text-[14.5px] font-semibold bg-maroon hover:bg-wine text-white transition-all cursor-pointer"
+                  >
+                    Minta Demo <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_14px_34px_-22px_rgba(35,10,20,0.2)] aspect-[4/3]">
+                  <img
+                    src={enterprise3BranchImg}
+                    alt="Ilustrasi tiga cabang layanan dengan skala berbeda yang terhubung ke satu tampilan analitik Branch Performance."
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 7. FAQ */}
+      {/* 8. FAQ */}
       <FaqAccordion2027
         id="faq"
         title="Pertanyaan yang sering diajukan"
         items={FAQ_ITEMS}
       />
 
-      {/* 8. CTA */}
+      {/* 9. CTA */}
       <section className="py-14 md:py-16 bg-wine-dark text-white">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-[640px]">
@@ -548,7 +710,7 @@ export default function SolusiManajemenPerjalanan() {
               Lihat perjalanan pelanggan secara menyeluruh.
             </h2>
             <p className="text-[15.5px] text-white/80 leading-[1.6]">
-              Kenali alur layanan dan data Branch Performance melalui
+              Kenali alur layanan dan data <em>Branch Performance</em> melalui
               demonstrasi Exaque Enterprise.
             </p>
           </div>

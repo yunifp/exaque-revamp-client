@@ -9,8 +9,8 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
-import queueHeroImg from "../../../assets/v2027/queue-hero-v9.webp";
-import queueWorkflowImg from "../../../assets/v2027/queue-workflow.webp";
+import queueHeroImg from "../../../assets/v2027/v23-hero-manajemen-antrean.png";
+import laporanBerkalaImg from "../../../assets/v2027/v23-laporan-berkala.jpg";
 import flowAmbilNomorImg from "../../../assets/v2027/v19u-flow-ambil-nomor.webp";
 import flowMenungguImg from "../../../assets/v2027/v19u-flow-menunggu.webp";
 import flowDilayaniImg from "../../../assets/v2027/v19u-flow-dilayani.webp";
@@ -29,19 +29,24 @@ const WORKFLOW_STEPS = [
       "Tiket virtual melalui ponsel, misalnya dengan memindai QR.",
       "Tiket kertas melalui perangkat cetak atau dibantu petugas.",
     ],
-    alt: "Pelanggan memindai QR dan mengambil alternatif tiket kertas",
+    alt: "Pelanggan mengambil nomor antrean dengan memindai QR atau menggunakan perangkat pencetak tiket.",
     img: flowAmbilNomorImg,
+    objectMode: "object-contain",
   },
   {
     eyebrow: "Menunggu",
     title: "Menunggu dengan kepastian.",
     desc: "Pelanggan memperoleh informasi yang diperlukan tanpa terus-menerus bertanya kepada petugas.",
     bullets: [
-      "Media display menunjukkan nomor yang dipanggil dan konter tujuan.",
+      <>
+        <em>Media display</em> menunjukkan nomor yang dipanggil dan konter
+        tujuan.
+      </>,
       "Panggilan suara membantu pelanggan mengenali giliran.",
     ],
-    alt: "Ruang tunggu dengan media display dan pengeras suara",
+    alt: "Pelanggan memantau sisa antrean di ponsel dan melihat nomor panggilan di layar TV.",
     img: flowMenungguImg,
+    objectMode: "object-contain",
   },
   {
     eyebrow: "Dipanggil dan dilayani",
@@ -49,53 +54,81 @@ const WORKFLOW_STEPS = [
     desc: "Petugas memanggil pelanggan sesuai layanan dan pengaturan antrean.",
     bullets: [
       "Pemanggilan nomor ke konter yang sesuai.",
-      "Penyelesaian pelayanan dan pencatatan durasi layanan.",
+      "Penyelesaian pelayanan dan pencatatan waktu pelayanan.",
     ],
-    alt: "Petugas konter melayani pelanggan sesuai giliran",
+    alt: "Petugas konter melayani pelanggan secara langsung.",
     img: flowDilayaniImg,
+    objectMode: "object-contain",
   },
   {
     eyebrow: "Laporan berkala",
     title: "Pahami kondisi antrean Anda.",
-    desc: "Pengelola cabang dapat meninjau volume layanan, waktu tunggu dan aktivitas yang tercatat secara berkala.",
+    desc: "Pengelola cabang dapat meninjau volume layanan, waktu tunggu dan aktivitas yang tercatat berdasarkan laporan (format xlsx) yang diterima melalui email secara berkala.",
     bullets: [
       "Kenali pola kunjungan dan distribusi pekerjaan.",
       "Gunakan laporan sebagai masukan evaluasi operasional.",
     ],
-    alt: "Supervisor melihat contoh laporan antrean berkala",
-    posClass: "bottom-0 right-0",
+    alt: "Pengelola cabang meninjau laporan antrean berkala pada laptop.",
+    img: laporanBerkalaImg,
+    objectMode: "object-cover",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    q: "Apakah pelanggan wajib mencetak tiket?",
-    a: "Tidak. Pilihan tiket virtual dan tiket kertas disesuaikan dengan kebutuhan layanan.",
+    q: "Apa itu manajemen antrean?",
+    a: "Manajemen Antrean adalah cara mengatur alur pelayanan pelanggan sejak kedatangan, pengambilan nomor antrean, menunggu, hingga dipanggil dan dilayani di konter. Data pelayanan yang tercatat dapat digunakan untuk mengevaluasi kondisi antrean secara berkala.",
   },
   {
-    q: (
+    q: "Apa manfaat Manajemen Antrean bagi perusahaan dan pelanggan?",
+    a: "Bagi pelanggan, urutan pelayanan dan informasi giliran menjadi lebih jelas. Bagi perusahaan, sistem membantu petugas mengatur antrean, mengelola alur pelayanan, serta menyediakan data untuk meninjau kebutuhan operasional.",
+  },
+  {
+    q: "Apakah pelanggan wajib mencetak tiket antrean?",
+    a: "Tidak. Pelanggan dapat menggunakan tiket virtual melalui ponsel, misalnya dengan memindai QR, atau tiket kertas melalui perangkat cetak sesuai kebutuhan dan konfigurasi layanan.",
+  },
+  {
+    q: "Bagaimana pelanggan mengetahui giliran mereka?",
+    a: "Nomor antrean dan konter tujuan dapat ditampilkan pada layar informasi di ruang tunggu. Panggilan suara otomatis dapat digunakan bersamaan agar informasi giliran lebih mudah diketahui.",
+  },
+  {
+    q: "Apakah Manajemen Antrean dapat membantu mengurangi waktu tunggu?",
+    a: "Ya, dengan membantu pengaturan giliran dan menyediakan data untuk evaluasi kapasitas pelayanan. Namun, sistem tidak menjamin waktu tunggu tertentu karena jumlah pelanggan, ketersediaan petugas, dan proses pelayanan juga memengaruhi waktu tunggu.",
+  },
+  {
+    q: "Laporan apa saja yang penting dipantau?",
+    a: (
       <>
-        Apakah <em>media display</em> dan panggilan suara dapat digunakan
-        bersamaan?
+        Ringkasan Antrean, Pola Layanan per Waktu, dan Aktivitas Pelayanan Staf
+        membantu pengelola memahami volume kunjungan, waktu tunggu, waktu
+        pelayanan, serta distribusi aktivitas petugas.{" "}
+        <a
+          href="#laporan"
+          className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+        >
+          Lihat tiga laporan operasional.
+        </a>
       </>
     ),
-    a: "Ya, sesuai perangkat dan konfigurasi yang disepakati.",
   },
   {
-    q: "Apakah sistem menjamin waktu tunggu tertentu?",
-    a: "Tidak. Waktu tunggu dipengaruhi oleh jumlah pelanggan, kapasitas petugas dan proses pelayanan. Sistem membantu mengatur giliran dan menyediakan informasi untuk evaluasi.",
+    q: "Apakah perangkat yang sudah ada dapat digunakan kembali?",
+    a: "Bisa, apabila perangkat masih layak digunakan dan kompatibel dengan sistem yang akan diterapkan. Kompatibilitas dan kebutuhan perangkat perlu ditinjau sebelum implementasi.",
   },
   {
-    q: "Apakah perangkat yang sudah ada dapat dipertahankan?",
-    a: "Perangkat dapat dipertahankan apabila kondisinya baik dan sesuai dengan spesifikasi yang direkomendasikan Exaque.",
-  },
-  {
-    q: "Apa perbedaan dengan Manajemen Perjalanan Pelanggan?",
+    q: "Apa perbedaan Manajemen Antrean dan Manajemen Perjalanan Pelanggan?",
     a: (
       <>
         Manajemen Antrean berfokus pada kedatangan, menunggu, pemanggilan,
-        pelayanan dan laporan berkala. Manajemen Perjalanan Pelanggan mencakup
-        tahapan yang lebih luas serta pengukuran <em>Branch Performance</em>.
+        pelayanan di konter, serta laporan operasional. Manajemen Perjalanan
+        Pelanggan mencakup tahapan yang lebih luas, termasuk janji temu, umpan
+        balik, serta pengukuran kinerja sepanjang perjalanan pelanggan.{" "}
+        <Link
+          to="/solusi/manajemen-perjalanan-pelanggan"
+          className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+        >
+          Pelajari Manajemen Perjalanan Pelanggan.
+        </Link>
       </>
     ),
   },
@@ -161,10 +194,10 @@ export default function SolusiManajemenAntrean() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-video">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-[4/3]">
                   <img
                     src={queueHeroImg}
-                    alt="Ruang pelayanan tertata dengan media display, pelanggan menunggu dan konter"
+                    alt="Ilustrasi ruang tunggu dan konter cabang dengan papan informasi antrean."
                     className="w-full h-full object-cover"
                     fetchPriority="high"
                   />
@@ -181,12 +214,12 @@ export default function SolusiManajemenAntrean() {
           <Reveal>
             <div className="max-w-[740px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Waktu tunggu bukan hanya soal durasi.
+                Waktu tunggu bukan sekadar hitungan menit.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
                 Pelanggan menilai pelayanan sejak masuk antrean. Mengelola waktu
-                tunggu berarti memahami durasi yang tercatat sekaligus
-                pengalaman selama menunggu.
+                tunggu berarti memahami berapa lama pelanggan menunggu dan
+                bagaimana pengalaman mereka selama berada dalam antrean.
               </p>
             </div>
           </Reveal>
@@ -242,24 +275,14 @@ export default function SolusiManajemenAntrean() {
             {WORKFLOW_STEPS.map((step) => (
               <StaggerItem key={step.eyebrow}>
                 <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#faf6f7] border-b border-line-2027">
-                    {step.img ? (
-                      <img
-                        src={step.img}
-                        alt={step.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <img
-                        src={queueWorkflowImg}
-                        alt={step.alt}
-                        loading="lazy"
-                        decoding="async"
-                        className={`absolute block w-[202%] h-[202%] max-w-none object-fill ${step.posClass}`}
-                      />
-                    )}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#faf6f7] border-b border-line-2027">
+                    <img
+                      src={step.img}
+                      alt={step.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full ${step.objectMode}`}
+                    />
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
                     <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-1.5">
@@ -272,8 +295,8 @@ export default function SolusiManajemenAntrean() {
                       {step.desc}
                     </p>
                     <ul className="space-y-1.5 text-[14px] text-ink-secondary mt-auto">
-                      {step.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2">
+                      {step.bullets.map((b, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-maroon mt-2 shrink-0" />
                           <span>{b}</span>
                         </li>
@@ -286,14 +309,14 @@ export default function SolusiManajemenAntrean() {
           </StaggerGrid>
 
           <p className="mt-6 text-[13px] text-ink-secondary">
-            Pilihan perangkat, media display, panggilan suara dan cakupan
-            laporan mengikuti produk serta konfigurasi yang disepakati.
+            Pilihan perangkat, <em>media display</em>, panggilan suara dan
+            cakupan laporan mengikuti produk serta konfigurasi yang disepakati.
           </p>
         </div>
       </section>
 
       {/* 4. TIGA LAPORAN OPERASIONAL */}
-      <section id="laporan" className="py-16 md:py-22">
+      <section id="laporan" className="py-16 md:py-22 scroll-mt-24">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[740px] mb-10">
@@ -311,35 +334,35 @@ export default function SolusiManajemenAntrean() {
             {[
               {
                 img: reportRingkasanImg,
-                alt: "Ilustrasi laporan Ringkasan Antrean",
+                alt: "Contoh ringkasan antrean: 128 tiket masuk, 116 tiket dilayani, rata-rata waktu tunggu 6 menit dan waktu pelayanan 4 menit.",
                 title: "Ringkasan Antrean",
-                desc: "Jumlah tiket, hasil pelayanan, rata-rata waktu tunggu dan durasi layanan.",
+                desc: "Jumlah tiket, hasil pelayanan, rata-rata waktu tunggu dan waktu pelayanan.",
                 question: "Berapa banyak pelanggan yang datang dan dilayani?",
               },
               {
                 img: reportPolaWaktuImg,
-                alt: "Ilustrasi laporan Pola Layanan per Waktu",
+                alt: "Contoh tiket masuk per jam: 08.00 10 tiket, 09.00 22, 10.00 36, 11.00 28, 12.00 18, 13.00 14. Jam tersibuk pukul 10.00.",
                 title: "Pola Layanan per Waktu",
                 desc: "Volume kedatangan dan waktu layanan menurut periode.",
                 question: "Kapan permintaan layanan meningkat?",
               },
               {
                 img: reportAktivitasStafImg,
-                alt: "Ilustrasi laporan Aktivitas Pelayanan Staf",
+                alt: "Contoh kinerja staf: Staf A 61 tiket, Staf B 55 tiket, total 116 tiket, rata-rata waktu pelayanan 4 menit.",
                 title: "Aktivitas Pelayanan Staf",
-                desc: "Jumlah tiket yang dilayani dan durasi aktivitas pelayanan per staf.",
+                desc: "Jumlah tiket yang dilayani dan waktu pelayanan yang tercatat per staf.",
                 question: "Bagaimana distribusi aktivitas pelayanan?",
               },
             ].map((rep) => (
               <StaggerItem key={rep.title}>
                 <article className="h-full rounded-xl border border-line-2027 bg-white overflow-hidden flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-soft-2027 border-b border-line-2027">
+                  <div className="p-2.5 bg-soft-2027 border-b border-line-2027">
                     <img
                       src={rep.img}
                       alt={rep.alt}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto aspect-[3/2] object-contain bg-white rounded"
                     />
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
@@ -456,8 +479,9 @@ export default function SolusiManajemenAntrean() {
               Lihat langsung bagaimana antrean dikelola.
             </h2>
             <p className="text-[15.5px] text-white/80 leading-[1.6]">
-              Kenali cara pengambilan nomor, media display, pemanggilan,
-              pengelolaan konter dan laporan dalam satu demonstrasi.
+              Kenali cara pengambilan nomor, <em>media display</em>,
+              pemanggilan, pengelolaan konter dan laporan dalam satu
+              demonstrasi.
             </p>
           </div>
           <button

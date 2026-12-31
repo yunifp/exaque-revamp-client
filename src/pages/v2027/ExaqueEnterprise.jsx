@@ -10,7 +10,7 @@ import {
   StaggerItem,
 } from "../../components/v2027/Motion2027";
 
-import enterpriseEcosystemImg from "../../assets/v2027/v19r-ee-hero.webp";
+import enterpriseEcosystemImg from "../../assets/v2027/v23-hero-enterprise.png";
 import journeyBeforeImg from "../../assets/v2027/v19r-ee-sebelum-kunjungan.webp";
 import alurJanjiTemuImg from "../../assets/v2027/v19r-ee-alur-janji-temu.webp";
 import qrImg from "../../assets/v2027/v19r-ee-tiket-ponsel.webp";
@@ -18,7 +18,7 @@ import pendaftaranMandiriImg from "../../assets/v2027/v19r-ee-pendaftaran-mandir
 import waitingImg from "../../assets/v2027/v19r-ee-papan-digital.webp";
 import panggilanSuaraImg from "../../assets/v2027/v19r-ee-panggilan-suara.webp";
 import counterImg from "../../assets/v2027/v19r-ee-pelayanan-konter.webp";
-import journeyAfterImg from "../../assets/v2027/v19r-ee-umpan-balik.webp";
+import journeyAfterImg from "../../assets/v2027/v23-after-visit-4star.png";
 import dashboardImg from "../../assets/v2027/v19r-ee-dashboard.webp";
 import iconAntrePintar from "../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
@@ -69,7 +69,7 @@ const METRIC_TAGS = [
   "Pelanggan menunggu",
   "Pelanggan dilayani",
   "Waktu tunggu",
-  "Durasi transaksi",
+  "Waktu transaksi",
   "Nomor tidak hadir",
   "Pencapaian target layanan",
 ];
@@ -85,11 +85,11 @@ const ANALYSIS_CARDS = [
   },
   {
     title: "Aktivitas petugas & konter",
-    desc: "Tinjau distribusi beban layanan serta durasi transaksi sebagai masukan pengaturan kapasitas.",
+    desc: "Tinjau distribusi beban layanan serta waktu transaksi sebagai masukan pengaturan kapasitas.",
   },
   {
     title: "Distribusi waktu tunggu",
-    desc: "Jangan hanya melihat rata-rata. Tinjau sebaran durasi dan pencapaian target pelayanan.",
+    desc: "Jangan hanya melihat rata-rata. Tinjau variasi waktu tunggu pelanggan dan pencapaian target pelayanan.",
   },
   {
     title: "Pengalaman pelanggan",
@@ -192,20 +192,43 @@ export default function ExaqueEnterprise() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-[4/3]">
-                  <img
-                    src={enterpriseEcosystemImg}
-                    alt="Alur layanan cabang, dari kedatangan dan antrean hingga pelayanan, umpan balik, serta pemantauan kinerja"
-                    className="w-full h-full object-cover"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </div>
+                <img
+                  src={enterpriseEcosystemImg}
+                  alt="Ekosistem cabang: kedatangan, antrean, pelayanan, umpan balik dan pemantauan kinerja"
+                  className="w-full h-auto block object-contain"
+                  fetchPriority="high"
+                  decoding="async"
+                />
               </div>
             </div>
           </HeroReveal>
         </div>
       </section>
+
+      {/* STICKY SUB-MENU SECTION (V23) */}
+      <nav
+        aria-label="Jelajahi kapabilitas"
+        className="sticky top-[76px] lg:top-[84px] z-30 bg-white/95 backdrop-blur border-b border-line-2027"
+      >
+        <div className="max-w-[1140px] mx-auto px-5 md:px-6 py-3 flex flex-wrap items-center gap-4 sm:gap-7 text-[13.5px] font-semibold">
+          {[
+            { href: "#kemampuan", label: "Perjalanan pelanggan" },
+            { href: "#sebelum-kunjungan", label: "Janji temu" },
+            { href: "#di-cabang", label: "Antrean & pelayanan" },
+            { href: "#setelah-kunjungan", label: "Umpan balik" },
+            { href: "#branch-performance", label: <em>Branch Performance</em> },
+            { href: "#keandalan", label: "Keamanan & dukungan" },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-ink-secondary hover:text-maroon transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
 
       {/* 2. OVERVIEW PERJALANAN */}
       <section id="kemampuan" className="py-16 md:py-22 scroll-mt-24">
@@ -417,7 +440,7 @@ export default function ExaqueEnterprise() {
                 </div>
                 <div className="p-6 flex-1 flex flex-col">
                   <h3 className="text-[19px] font-bold text-ink mb-2">
-                    Papan informasi digital
+                    Papan informasi digital (<em>media display</em>)
                   </h3>
                   <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
                     Tampilkan nomor antrean, konter tujuan, informasi layanan
@@ -508,23 +531,16 @@ export default function ExaqueEnterprise() {
                 <p className="text-[14.5px] font-semibold text-ink mb-3">
                   Bagaimana pengalaman pelayanan Anda hari ini?
                 </p>
-                <div className="grid grid-cols-5 gap-2 mb-2">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <span
-                      key={n}
-                      className={`py-2 rounded-lg text-center text-[14px] font-bold border ${
-                        n === 5
-                          ? "bg-maroon text-white border-maroon"
-                          : "bg-soft-2027 text-ink border-line-2027"
-                      }`}
-                    >
-                      {n}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex justify-between text-[12px] text-ink-secondary">
-                  <span>Tidak puas</span>
-                  <span>Sangat puas</span>
+                <div
+                  role="img"
+                  aria-label="Contoh pilihan penilaian: satu hingga lima bintang"
+                  className="flex items-center gap-2 text-[26px] leading-none text-maroon"
+                >
+                  <span aria-hidden="true">★</span>
+                  <span aria-hidden="true">★</span>
+                  <span aria-hidden="true">★</span>
+                  <span aria-hidden="true">★</span>
+                  <span aria-hidden="true">★</span>
                 </div>
               </div>
             </Reveal>
@@ -537,9 +553,9 @@ export default function ExaqueEnterprise() {
                 Ketahui bagaimana pelanggan merasakan layanan Anda.
               </h2>
               <p className="text-[15.5px] text-ink-secondary leading-[1.68] mb-7">
-                Durasi pelayanan tidak selalu mencerminkan kepuasan. Umpan balik
-                memberikan sudut pandang pelanggan untuk melengkapi data
-                operasional.
+                Waktu pelayanan yang cepat tidak selalu mencerminkan kepuasan
+                pelanggan. Umpan balik memberikan sudut pandang pelanggan untuk
+                melengkapi data operasional.
               </p>
 
               <div className="space-y-5">
@@ -548,10 +564,8 @@ export default function ExaqueEnterprise() {
                     Survei umpan balik pelanggan
                   </h3>
                   <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
-                    Kirim undangan survei setelah pelayanan melalui tautan,
-                    pesan atau tiket ponsel sesuai kanal yang diaktifkan. Bentuk
-                    pertanyaan dapat disesuaikan, termasuk penilaian kepuasan
-                    atau komentar.
+                    Undangan survei akan dikirimkan melalui email/WhatsApp/SMS
+                    setelah pelayanan.
                   </p>
                 </article>
                 <article className="p-5 rounded-xl bg-white border border-line-2027">
@@ -613,7 +627,7 @@ export default function ExaqueEnterprise() {
                 {METRIC_TAGS.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3.5 py-2 rounded-lg text-[13.5px] font-semibold bg-soft-2027 border border-line-2027 text-ink"
+                    className="px-3.5 py-2 rounded-lg text-[13.5px] font-semibold bg-soft-2027 border border-line-2027 text-ink hover:bg-maroon hover:text-white hover:border-maroon transition-colors duration-200 cursor-default"
                   >
                     {tag}
                   </span>
@@ -625,11 +639,11 @@ export default function ExaqueEnterprise() {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {ANALYSIS_CARDS.map((card) => (
               <StaggerItem key={card.title}>
-                <article className="h-full p-5 rounded-xl border border-line-2027 bg-soft-2027">
-                  <h3 className="text-[17px] font-bold text-ink mb-1.5">
+                <article className="group h-full p-5 rounded-xl border border-line-2027 bg-soft-2027 hover:bg-maroon hover:border-maroon transition-colors duration-200">
+                  <h3 className="text-[17px] font-bold text-ink group-hover:text-white mb-1.5 transition-colors">
                     {card.title}
                   </h3>
-                  <p className="text-[14px] text-ink-secondary leading-[1.62]">
+                  <p className="text-[14px] text-ink-secondary group-hover:text-white/90 leading-[1.62] transition-colors">
                     {card.desc}
                   </p>
                 </article>
@@ -800,7 +814,8 @@ export default function ExaqueEnterprise() {
                   <li className="flex items-start gap-2">
                     <span className="text-maroon font-bold">✓</span>
                     <span>
-                      <em>Managed Service</em> atau opsi beli putus.
+                      <em>Managed Service</em> atau <em>stand-alone</em> (beli
+                      putus).
                     </span>
                   </li>
                 </ul>

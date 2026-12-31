@@ -8,8 +8,35 @@ import faqHeroImg from "../../../assets/v2027/v17b-faq-1.png";
 const FAQ_GROUPS = [
   {
     id: "umum",
-    label: "Umum",
+    label: "Tentang Exaque",
     items: [
+      {
+        q: "Apa itu Exaque?",
+        a: (
+          <>
+            Exaque (PT Exaque Mandiri Makmur) adalah perusahaan yang menyediakan
+            solusi manajemen antrean, manajemen perjalanan pelanggan, dan{" "}
+            <em>Managed Service</em> untuk mendukung operasional pelayanan
+            cabang.
+          </>
+        ),
+      },
+      {
+        q: "Mengapa menggunakan Exaque?",
+        a: (
+          <>
+            Exaque membantu organisasi menghubungkan pelanggan dengan petugas (
+            <em>Connected</em>), memahami kinerja pelayanan (<em>Measured</em>),
+            dan menjaga kesinambungan sistem melalui pengelolaan serta dukungan
+            teknis (<em>Managed</em>). Solusi disesuaikan dengan kebutuhan
+            pelayanan perusahaan.
+          </>
+        ),
+      },
+      {
+        q: "Siapa pendiri Exaque?",
+        a: "Exaque didirikan pada tahun 2016 oleh Enrico Simatupang.",
+      },
       {
         q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
         a: (
@@ -30,7 +57,7 @@ const FAQ_GROUPS = [
       },
       {
         q: "Apa perbedaan manajemen antrean dan manajemen perjalanan pelanggan?",
-        a: "Manajemen antrean mengatur giliran dan pemanggilan pelanggan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+        a: "Manajemen antrean mengatur giliran dan pemanggilan pelanggan. Manajemen perjalanan pelanggan mencakup tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja. Ruang lingkup manajemen perjalanan pelanggan lebih luas dari manajemen antrean.",
       },
       {
         q: (
@@ -152,7 +179,11 @@ const FAQ_GROUPS = [
       },
       {
         q: "Apakah Exaque Enterprise bisa dibeli secara putus?",
-        a: "Tidak. Exaque Enterprise tersedia melalui Managed Service.",
+        a: (
+          <>
+            Tidak. Exaque Enterprise tersedia melalui <em>Managed Service</em>.
+          </>
+        ),
       },
       {
         q: "Berapa biayanya?",
@@ -169,24 +200,62 @@ const FAQ_GROUPS = [
     label: "Manajemen Antrean",
     items: [
       {
-        q: "Apakah pelanggan wajib mencetak tiket?",
-        a: "Tidak. Pilihan tiket virtual dan tiket kertas disesuaikan dengan kebutuhan layanan.",
+        q: "Apa itu manajemen antrean?",
+        a: "Manajemen Antrean adalah cara mengatur alur pelayanan pelanggan sejak kedatangan, pengambilan nomor antrean, menunggu, hingga dipanggil dan dilayani di konter. Data pelayanan yang tercatat dapat digunakan untuk mengevaluasi kondisi antrean secara berkala.",
       },
       {
-        q: "Apakah media display dan panggilan suara dapat digunakan bersamaan?",
-        a: "Ya, sesuai perangkat dan konfigurasi yang disepakati.",
+        q: "Apa manfaat Manajemen Antrean bagi perusahaan dan pelanggan?",
+        a: "Bagi pelanggan, urutan pelayanan dan informasi giliran menjadi lebih jelas. Bagi perusahaan, sistem membantu petugas mengatur antrean, mengelola alur pelayanan, serta menyediakan data untuk meninjau kebutuhan operasional.",
       },
       {
-        q: "Apakah sistem menjamin waktu tunggu tertentu?",
-        a: "Tidak. Waktu tunggu dipengaruhi oleh jumlah pelanggan, kapasitas petugas dan proses pelayanan. Sistem membantu mengatur giliran dan menyediakan informasi untuk evaluasi.",
+        q: "Apakah pelanggan wajib mencetak tiket antrean?",
+        a: "Tidak. Pelanggan dapat menggunakan tiket virtual melalui ponsel, misalnya dengan memindai QR, atau tiket kertas melalui perangkat cetak sesuai kebutuhan dan konfigurasi layanan.",
       },
       {
-        q: "Apakah perangkat yang sudah ada dapat dipertahankan?",
-        a: "Perangkat dapat dipertahankan apabila kondisinya baik dan sesuai dengan spesifikasi yang direkomendasikan Exaque.",
+        q: "Bagaimana pelanggan mengetahui giliran mereka?",
+        a: "Nomor antrean dan konter tujuan dapat ditampilkan pada layar informasi di ruang tunggu. Panggilan suara otomatis dapat digunakan bersamaan agar informasi giliran lebih mudah diketahui.",
       },
       {
-        q: "Apa perbedaan dengan Manajemen Perjalanan Pelanggan?",
-        a: "Manajemen Antrean berfokus pada kedatangan, menunggu, pemanggilan, pelayanan dan laporan berkala. Manajemen Perjalanan Pelanggan mencakup tahapan yang lebih luas serta pengukuran Branch Performance.",
+        q: "Apakah Manajemen Antrean dapat membantu mengurangi waktu tunggu?",
+        a: "Ya, dengan membantu pengaturan giliran dan menyediakan data untuk evaluasi kapasitas pelayanan. Namun, sistem tidak menjamin waktu tunggu tertentu karena jumlah pelanggan, ketersediaan petugas, dan proses pelayanan juga memengaruhi waktu tunggu.",
+      },
+      {
+        q: "Laporan apa saja yang penting dipantau?",
+        a: (
+          <>
+            Ringkasan Antrean, Pola Layanan per Waktu, dan Aktivitas Pelayanan
+            Staf membantu pengelola memahami volume kunjungan, waktu tunggu,
+            waktu pelayanan, serta distribusi aktivitas petugas.{" "}
+            <Link
+              to="/solusi/manajemen-antrean#laporan"
+              className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+            >
+              Lihat tiga laporan operasional.
+            </Link>
+          </>
+        ),
+      },
+      {
+        q: "Apakah perangkat yang sudah ada dapat digunakan kembali?",
+        a: "Bisa, apabila perangkat masih layak digunakan dan kompatibel dengan sistem yang akan diterapkan. Kompatibilitas dan kebutuhan perangkat perlu ditinjau sebelum implementasi.",
+      },
+      {
+        q: "Apa perbedaan Manajemen Antrean dan Manajemen Perjalanan Pelanggan?",
+        a: (
+          <>
+            Manajemen Antrean berfokus pada kedatangan, menunggu, pemanggilan,
+            pelayanan di konter, serta laporan operasional. Manajemen Perjalanan
+            Pelanggan mencakup tahapan yang lebih luas, termasuk janji temu,
+            umpan balik, serta pengukuran kinerja sepanjang perjalanan
+            pelanggan.{" "}
+            <Link
+              to="/solusi/manajemen-perjalanan-pelanggan"
+              className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+            >
+              Pelajari Manajemen Perjalanan Pelanggan.
+            </Link>
+          </>
+        ),
       },
     ],
   },
@@ -195,20 +264,58 @@ const FAQ_GROUPS = [
     label: "Manajemen Perjalanan Pelanggan",
     items: [
       {
+        q: "Apa itu manajemen perjalanan pelanggan?",
+        a: "Manajemen Perjalanan Pelanggan adalah pendekatan untuk mengelola dan mengukur interaksi pelanggan sebelum, saat, dan setelah pelayanan. Tujuannya adalah menciptakan pengalaman yang lebih konsisten dan membantu perusahaan memahami kinerja pelayanan.",
+      },
+      {
         q: "Apa perbedaan Manajemen Antrean dan Manajemen Perjalanan Pelanggan?",
-        a: "Manajemen Antrean mengatur alur sejak kedatangan hingga pelayanan serta laporan operasional. Manajemen Perjalanan Pelanggan menghubungkan tahapan sebelum, saat, dan setelah pelayanan serta pengukuran kinerja.",
+        a: "Manajemen Antrean berfokus pada kedatangan pelanggan, waktu tunggu, pemanggilan, pelayanan di konter, dan laporan operasional. Manajemen Perjalanan Pelanggan memiliki cakupan lebih luas, termasuk janji temu, umpan balik pelanggan, dan pengukuran kinerja sepanjang perjalanan pelanggan.",
+      },
+      {
+        q: "Apakah semua pelanggan harus membuat janji temu?",
+        a: "Tidak. Perusahaan dapat melayani pelanggan yang membuat janji temu maupun pelanggan yang datang langsung dalam alur pelayanan yang disesuaikan dengan kebutuhan cabang.",
       },
       {
         q: "Apakah semua modul harus diaktifkan?",
-        a: "Tidak. Modul disesuaikan dengan kebutuhan dan konfigurasi yang disepakati.",
+        a: (
+          <>
+            Tidak. Perusahaan dapat memilih modul sesuai kebutuhan operasional,
+            misalnya memulai dari manajemen antrean dan pengukuran kinerja, lalu
+            menambahkan janji temu atau umpan balik pelanggan sesuai konfigurasi
+            yang disepakati.{" "}
+            <Link
+              to="/solusi/manajemen-perjalanan-pelanggan#modul"
+              className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+            >
+              Lihat daftar modul.
+            </Link>
+          </>
+        ),
       },
       {
-        q: "Apakah data dapat digunakan untuk membandingkan cabang?",
-        a: "Ya, sesuai konfigurasi, definisi indikator yang konsisten, dan ketersediaan data.",
+        q: "Apakah solusi ini dapat digunakan untuk mengelola banyak cabang?",
+        a: "Ya. Kantor pusat dapat meninjau data pelayanan dari berbagai cabang, membandingkan kinerja, dan menentukan cabang yang memerlukan perhatian berdasarkan indikator serta hak akses yang disepakati.",
       },
       {
-        q: "Apakah Exaque Enterprise dapat dibeli secara putus?",
-        a: "Saat ini Exaque Enterprise tersedia hanya melalui Managed Service.",
+        q: "Bagaimana cara mengukur keberhasilan pelayanan?",
+        a: (
+          <>
+            Melalui <em>Branch Performance</em>, perusahaan dapat memantau
+            indikator seperti jumlah kunjungan, rata-rata waktu tunggu, waktu
+            pelayanan, pencapaian target layanan, serta pola aktivitas petugas.
+            Indikator disesuaikan dengan tujuan dan data yang tersedia.{" "}
+            <Link
+              to="/solusi/manajemen-perjalanan-pelanggan#branch-performance"
+              className="text-maroon font-bold underline underline-offset-2 hover:text-wine"
+            >
+              Pelajari Branch Performance.
+            </Link>
+          </>
+        ),
+      },
+      {
+        q: "Bagaimana mengetahui pengalaman pelanggan setelah pelayanan?",
+        a: "Perusahaan dapat mengumpulkan penilaian dan komentar melalui survei umpan balik setelah pelayanan. Hasilnya dapat ditinjau bersama data kunjungan dan waktu tunggu, sesuai konfigurasi, untuk mengidentifikasi peluang perbaikan pelayanan.",
       },
     ],
   },
@@ -219,35 +326,72 @@ const FAQ_GROUPS = [
       {
         q: (
           <>
-            Apakah <em>Managed Service</em> sama dengan membeli sistem antrean?
+            Apa itu <em>Managed Service</em>?
           </>
         ),
         a: (
           <>
-            Tidak. <em>Managed Service</em> merupakan layanan pengelolaan sistem
-            dengan komitmen yang disepakati, bukan sekadar pembelian perangkat.
+            <em>Managed Service</em> adalah layanan pengelolaan sistem antrean
+            oleh Exaque, yang mencakup <em>hosting</em>, pengelolaan dan
+            pemeliharaan aplikasi, serta dukungan teknis sesuai perjanjian.
+            Perusahaan dapat lebih fokus pada pelayanan pelanggan tanpa harus
+            mengelola seluruh sistem sendiri.
           </>
         ),
       },
       {
-        q: "Apakah sistem lama harus diganti?",
-        a: "Tidak otomatis. Kondisi sistem, lisensi serta perangkat ditinjau terlebih dahulu berdasarkan spesifikasi yang direkomendasikan Exaque.",
+        q: (
+          <>
+            Apa manfaat <em>Managed Service</em> bagi perusahaan?
+          </>
+        ),
+        a: "Perusahaan dapat mengurangi beban pengelolaan sistem, merencanakan biaya layanan dengan lebih mudah, dan memperoleh dukungan teknis sesuai kesepakatan.",
+      },
+      {
+        q: "Apakah sistem antrean yang sudah ada harus diganti?",
+        a: "Tidak selalu. Exaque akan meninjau kondisi sistem dan perangkat yang digunakan untuk menentukan apakah masih dapat dimanfaatkan atau perlu disesuaikan.",
       },
       {
         q: "Apakah pemantauan dilakukan setiap hari?",
-        a: "Jam layanan, frekuensi pemantauan, indikator dan waktu respons ditentukan dalam perjanjian layanan.",
+        a: (
+          <>
+            <p>Layanan standar tersedia setiap hari dengan jam layanan berikut:</p>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Senin–Jumat: pukul 08:00–19:00 WIB.</li>
+              <li>Sabtu &amp; Minggu: pukul 10:00–22:00 WIB.</li>
+            </ul>
+            <p>
+              Waktu respons dan penanganan mengikuti kesepakatan tingkat layanan
+              (SLA).
+            </p>
+          </>
+        ),
       },
       {
-        q: "Apakah performa cabang dijamin?",
-        a: "Exaque berkomitmen pada SLA layanan yang disepakati. Performa cabang dipengaruhi staf, kebijakan, permintaan layanan dan pelaksanaan tindakan.",
+        q: "Apakah perusahaan perlu menyediakan server sendiri?",
+        a: (
+          <>
+            Tidak, apabila <em>hosting</em> Exaque termasuk dalam cakupan
+            layanan yang disepakati. Exaque menyediakan dan mengelola server
+            untuk kebutuhan sistem antrean perusahaan.
+          </>
+        ),
       },
       {
-        q: "Apakah perangkat dan lisensi termasuk?",
-        a: "Komponen yang termasuk atau di luar layanan dirinci sesuai produk, arsitektur dan proposal.",
+        q: (
+          <>
+            Apakah <em>Managed Service</em> menjamin kinerja pelayanan cabang?
+          </>
+        ),
+        a: "Exaque memberikan komitmen pengelolaan sistem sesuai SLA. Waktu tunggu dan kinerja pelayanan juga dipengaruhi oleh jumlah pelanggan, kapasitas petugas, dan kebijakan operasional perusahaan.",
       },
       {
-        q: "Bagaimana biaya ditentukan?",
-        a: "Penawaran mempertimbangkan cabang aktif, periode, cakupan layanan, infrastruktur dan pekerjaan implementasi.",
+        q: (
+          <>
+            Bagaimana biaya <em>Managed Service</em> ditentukan?
+          </>
+        ),
+        a: "Biaya disesuaikan dengan jumlah cabang, periode perjanjian, cakupan layanan dan kebutuhan sistem. Rincian biaya disampaikan melalui penawaran sesuai kebutuhan perusahaan.",
       },
     ],
   },
@@ -260,7 +404,7 @@ export default function InformasiFaq() {
     <div className="bg-white text-ink font-jakarta antialiased">
       <SEOMeta
         title="FAQ | Exaque"
-        description="Temukan jawaban atas pertanyaan seputar produk dan solusi Exaque: AntrePintar®, Exaque Enterprise, Manajemen Antrean, Manajemen Perjalanan Pelanggan, dan Managed Service."
+        description="Temukan jawaban atas pertanyaan seputar produk dan solusi Exaque: Tentang Exaque, AntrePintar®, Exaque Enterprise, Manajemen Antrean, Manajemen Perjalanan Pelanggan, dan Managed Service."
         url="https://exaque.com/informasi/faq"
         exactTitle={true}
       />
@@ -343,9 +487,9 @@ export default function InformasiFaq() {
                           +
                         </span>
                       </summary>
-                      <p className="mt-3 text-[15px] text-ink-secondary leading-[1.68]">
+                      <div className="mt-3 text-[15px] text-ink-secondary leading-[1.68] space-y-2">
                         {item.a}
-                      </p>
+                      </div>
                     </details>
                   ))}
                 </div>
@@ -360,10 +504,11 @@ export default function InformasiFaq() {
         <div className="max-w-[1140px] mx-auto px-5 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-[640px]">
             <h2 className="text-[26px] md:text-[32px] font-extrabold tracking-[-0.02em] leading-[1.18] mb-2">
-              Lihat langsung bagaimana solusi Exaque bekerja.
+              Belum menemukan jawaban yang Anda cari?
             </h2>
             <p className="text-[15.5px] text-white/80 leading-[1.6]">
-              Kenali produk dan cara penerapannya di lingkungan pelayanan Anda.
+              Diskusikan kebutuhan pelayanan cabang Anda bersama tim Exaque,
+              atau lihat langsung solusi melalui sesi demo.
             </p>
           </div>
           <button

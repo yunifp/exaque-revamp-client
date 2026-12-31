@@ -7,7 +7,7 @@ import {
   HeroReveal,
   Reveal,
 } from "../../../components/v2027/Motion2027";
-import blogHeroImg from "../../../assets/v2027/v17b-blog-1.webp";
+import blogHeroImg from "../../../assets/v2027/v23-hero-blog.jpg";
 
 // Artikel yang kontennya sudah dipindah ke landing page Studi Kasus (tetap utuh di CMS untuk production)
 const MOVED_TO_CASE_STUDY_SLUGS = new Set([

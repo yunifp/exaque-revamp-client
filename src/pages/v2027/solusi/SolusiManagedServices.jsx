@@ -9,170 +9,364 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
-import managedHeroImg from "../../../assets/v2027/managed-hero-v11.png";
+import managedHeroImg from "../../../assets/v2027/v23-hero-managed-service.png";
 import managedSupportImg from "../../../assets/v2027/managed-support-v9.webp";
 import indosatLogo from "../../../assets/v2027/indosat.png";
 import iconAntrePintar from "../../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../../assets/v2027/v17b-index-6.png";
 
-const CHALLENGES = [
+/* V23 Maroon Line Icons */
+function IconBox({ children }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="w-11 h-11 rounded-xl bg-rose-2027/70 text-maroon inline-flex items-center justify-center mb-4 shrink-0"
+    >
+      {children}
+    </div>
+  );
+}
+
+const ICONS = {
+  server: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="8" rx="2" />
+      <rect x="3" y="13" width="18" height="8" rx="2" />
+      <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6" />
+    </svg>
+  ),
+  headset: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2zm0 4v2a2 2 0 0 1-2 2h-3" />
+    </svg>
+  ),
+  users: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
+    </svg>
+  ),
+  cloud: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M7 18a5 5 0 1 1 1-10 6 6 0 0 1 11 3 4 4 0 0 1-1 7z" />
+      <path d="M9 13h6m-3-3v6" />
+    </svg>
+  ),
+  app: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 8h18M7 12h4m-4 4h10m3-4h-4" />
+    </svg>
+  ),
+  monitor: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="13" rx="2" />
+      <path d="M8 21h8m-4-4v4M6 11h3l2-3 3 6 2-3h2" />
+    </svg>
+  ),
+  search: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5" />
+    </svg>
+  ),
+  wrench: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 2-2-2z" />
+    </svg>
+  ),
+  refresh: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 7a9 9 0 0 0-15-2L3 7m0-5v5h5M4 17a9 9 0 0 0 15 2l2-2m0 5v-5h-5" />
+    </svg>
+  ),
+  clipboard: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="4" width="14" height="17" rx="2" />
+      <rect x="9" y="2" width="6" height="4" rx="1" />
+      <path d="M9 11h6m-6 4h6" />
+    </svg>
+  ),
+  shieldCheck: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m12 2 8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z" />
+      <path d="m8 12 3 3 5-6" />
+    </svg>
+  ),
+  layout: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M9 9v11" />
+    </svg>
+  ),
+  checkCircle: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </svg>
+  ),
+  network: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="9" y="2" width="6" height="5" rx="1" />
+      <rect x="2" y="17" width="6" height="5" rx="1" />
+      <rect x="16" y="17" width="6" height="5" rx="1" />
+      <path d="M12 7v5M5 17v-5h14v5" />
+    </svg>
+  ),
+  lock: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
+    </svg>
+  ),
+  database: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="12" cy="5" rx="8" ry="3" />
+      <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
+    </svg>
+  ),
+};
+
+const BENEFITS = [
   {
-    title: "Temuan belum tertangani",
-    desc: "Penyimpangan waktu tunggu dan aktivitas layanan tidak selalu ditinjau secara konsisten.",
+    icon: ICONS.server,
+    title: "Tidak perlu mengelola server sendiri",
+    desc: (
+      <>
+        Dengan <em>hosting</em> yang disediakan Exaque, perusahaan tidak perlu
+        menyiapkan dan memelihara server sendiri sesuai cakupan layanan.
+      </>
+    ),
   },
   {
-    title: "Prioritas tim pusat",
-    desc: "Menelaah data banyak lokasi dan berkoordinasi dengan PIC membutuhkan waktu dan sumber daya.",
+    icon: ICONS.headset,
+    title: "Dukungan teknis yang terencana",
+    desc: "Tim Exaque membantu memantau sistem, menangani gangguan, dan melakukan pemeliharaan sesuai perjanjian layanan.",
   },
   {
-    title: "Kesinambungan teknologi",
-    desc: "Platform, perangkat, pemeliharaan dan dukungan teknis perlu dikelola secara terencana.",
+    icon: ICONS.users,
+    title: "Lebih fokus pada pelayanan",
+    desc: "Tim cabang dapat fokus melayani pelanggan, sementara pengelolaan sistem dan penanganan gangguan teknis ditangani Exaque sesuai cakupan layanan.",
   },
 ];
 
 const SCOPES = [
   {
-    title: "Platform & Technical Support",
-    desc: "Menjaga fondasi teknologi yang mendukung layanan cabang.",
+    icon: ICONS.cloud,
+    title: <em>Hosting</em>,
+    key: "hosting",
+    desc: "Gunakan server yang dikelola Exaque tanpa harus menyediakan server sendiri sesuai cakupan layanan.",
     bullets: [
-      "Hosting sesuai arsitektur.",
-      "Pengelolaan aplikasi dan pemeliharaan.",
-      "Dukungan teknis dan eskalasi sesuai SLA.",
+      "Penyediaan dan pengelolaan server.",
+      "Pemantauan kondisi server.",
+      "Pencadangan data sesuai kesepakatan.",
     ],
   },
   {
-    title: "Business Support",
-    desc: "Membantu kantor pusat memahami temuan dan mengawal tindak lanjut.",
+    icon: ICONS.app,
+    title: "Pengelolaan Aplikasi",
+    key: "aplikasi",
+    desc: "Exaque membantu menjaga aplikasi antrean dapat digunakan sesuai kebutuhan operasional.",
     bullets: [
-      "Penelaahan indikator pelayanan.",
-      "Koordinasi dengan PIC terkait.",
-      "Rekomendasi dan peninjauan tindak lanjut.",
+      "Pengelolaan dan pemeliharaan aplikasi.",
+      "Pemantauan kondisi sistem.",
+      "Pembaruan aplikasi sesuai kesepakatan.",
     ],
   },
   {
-    title: "Pelaporan & Review",
-    desc: "Memberikan konteks atas data operasional untuk bahan evaluasi.",
+    icon: ICONS.headset,
+    title: "Dukungan Teknis",
+    key: "dukungan",
+    desc: "Dapatkan bantuan saat terjadi gangguan atau ketika diperlukan dukungan teknis.",
     bullets: [
-      "Ringkasan kinerja dan tren cabang.",
-      "Prioritas temuan serta status tindak lanjut.",
-      "Peninjauan berkala sesuai kesepakatan.",
+      "Penerimaan dan pemeriksaan laporan gangguan.",
+      "Penanganan sesuai kesepakatan tingkat layanan (SLA).",
+      "Koordinasi teknis dan informasi status penanganan.",
     ],
   },
 ];
 
-const BUSINESS_SUPPORT_STEPS = [
+const PROCESS_STEPS = [
   {
     num: "01",
-    title: "Pantau",
-    desc: "Kenali penyimpangan terhadap indikator yang disepakati.",
+    icon: ICONS.monitor,
+    title: "Pantau sistem",
+    desc: "Tinjau kondisi server dan aplikasi sesuai cakupan pemantauan.",
   },
   {
     num: "02",
-    title: "Telusuri",
-    desc: "Tinjau temuan dan konfirmasi konteks bersama PIC.",
+    icon: ICONS.search,
+    title: "Identifikasi gangguan",
+    desc: "Periksa masalah yang terdeteksi atau dilaporkan oleh perusahaan.",
   },
   {
     num: "03",
-    title: "Tindak Lanjut",
-    desc: "Sepakati rekomendasi dan penanggung jawab tindakan.",
+    icon: ICONS.wrench,
+    title: "Tangani gangguan",
+    desc: "Lakukan penanganan dan koordinasi teknis sesuai komitmen layanan.",
   },
   {
     num: "04",
-    title: "Tinjau",
-    desc: "Periksa perkembangan pada periode berikutnya.",
+    icon: ICONS.refresh,
+    title: "Pelihara sistem",
+    desc: "Lakukan pemeliharaan yang disepakati untuk mendukung kesinambungan sistem.",
   },
 ];
 
 const TRANSITION_STEPS = [
   {
     num: "01",
-    title: "Assessment",
-    desc: "Tinjau sistem, perangkat, skala cabang dan kebutuhan layanan.",
+    icon: ICONS.clipboard,
+    title: "Penilaian kebutuhan",
+    desc: "Tinjau sistem, perangkat, jumlah cabang, dan kebutuhan pelayanan.",
   },
   {
     num: "02",
+    icon: ICONS.layout,
     title: "Rancangan",
-    desc: "Sepakati cakupan, arsitektur, SLA, peran dan estimasi biaya.",
+    desc: "Susun cakupan layanan, rancangan sistem, tanggung jawab, serta perkiraan biaya.",
   },
   {
     num: "03",
-    title: "Pilot",
-    desc: "Validasi kesiapan teknis dan operasional bila diperlukan.",
+    icon: ICONS.checkCircle,
+    title: "Uji coba",
+    desc: "Uji kesiapan sistem dan operasional pada lokasi yang dipilih bila diperlukan.",
   },
   {
     num: "04",
-    title: "Penerapan & review",
-    desc: "Perluas sesuai evaluasi, kesiapan lokasi dan anggaran.",
+    icon: ICONS.refresh,
+    title: "Penerapan & evaluasi",
+    desc: "Terapkan secara bertahap sesuai kesiapan cabang dan anggaran.",
   },
 ];
 
 const COST_ROWS = [
   {
-    komponen: "Layanan berulang",
-    cakupan:
-      "Pengelolaan platform, technical support, Business Support dan review sesuai cakupan.",
-    dasar:
-      "Jumlah cabang aktif, periode, ruang lingkup dan frekuensi layanan.",
+    komponen: "Biaya layanan berkala",
+    cakupan: (
+      <>
+        <em>Hosting</em>, pengelolaan aplikasi, pemantauan dan dukungan teknis
+        sesuai cakupan.
+      </>
+    ),
+    dasar: "Jumlah cabang, periode perjanjian, dan cakupan layanan.",
   },
   {
     komponen: "Infrastruktur & perangkat",
     cakupan:
-      "Hosting, perangkat, konektivitas, lisensi atau penggantian perangkat sesuai rancangan.",
-    dasar:
-      "Dirinci berdasarkan arsitektur dan kebutuhan; tidak semuanya otomatis termasuk.",
+      "Perangkat, koneksi jaringan, atau penggantian perangkat sesuai kebutuhan.",
+    dasar: "Sesuai rancangan dan kebutuhan sistem.",
   },
   {
     komponen: "Implementasi",
-    cakupan: "Konfigurasi, pelatihan, pilot dan penerapan bertahap.",
-    dasar: "Ruang lingkup pekerjaan yang disepakati.",
+    cakupan: "Pengaturan sistem, pelatihan, uji coba, dan penerapan bertahap.",
+    dasar: "Cakupan pekerjaan yang disepakati.",
   },
 ];
 
 const SECURITY_CARDS = [
   {
-    title: "Konektivitas independen",
-    desc: "Arsitektur jaringan terpisah dapat dibahas sesuai kebutuhan, termasuk penerapan SecureBranch bila relevan.",
+    icon: ICONS.network,
+    title: "Koneksi jaringan",
+    desc: "Pilihan jaringan terpisah dapat dipertimbangkan sesuai kebutuhan keamanan perusahaan.",
   },
   {
+    icon: ICONS.lock,
     title: "Perangkat dan akses",
-    desc: "Pembatasan akses, konfigurasi perangkat dan hak pengguna sesuai arsitektur yang disepakati.",
+    desc: "Hak akses pengguna dan pengaturan perangkat disesuaikan dengan kebijakan keamanan perusahaan.",
   },
   {
-    title: "Data dan hosting",
-    desc: "Lokasi hosting, kepemilikan data, hak akses dan retensi ditetapkan bersama institusi.",
+    icon: ICONS.database,
+    title: (
+      <>
+        Data dan <em>hosting</em>
+      </>
+    ),
+    key: "data-hosting",
+    desc: "Lokasi server, kepemilikan data, hak akses, dan jangka waktu penyimpanan data disepakati bersama perusahaan.",
   },
   {
+    icon: ICONS.shieldCheck,
     title: "Kesinambungan layanan",
-    desc: "Backup, eskalasi gangguan serta dokumen evaluasi teknis sesuai cakupan layanan.",
+    desc: "Pencadangan data dan penanganan gangguan dilakukan sesuai cakupan layanan.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    q: "Apakah Managed Service sama dengan membeli sistem antrean?",
-    a: "Tidak. Managed Service merupakan layanan pengelolaan sistem dengan komitmen yang disepakati, bukan sekadar pembelian perangkat.",
+    q: (
+      <>
+        Apa itu <em>Managed Service</em>?
+      </>
+    ),
+    a: (
+      <>
+        <em>Managed Service</em> adalah layanan pengelolaan sistem antrean oleh
+        Exaque, yang mencakup <em>hosting</em>, pengelolaan dan pemeliharaan
+        aplikasi, serta dukungan teknis sesuai perjanjian. Perusahaan dapat
+        lebih fokus pada pelayanan pelanggan tanpa harus mengelola seluruh
+        sistem sendiri.
+      </>
+    ),
   },
   {
-    q: "Apakah sistem lama harus diganti?",
-    a: "Tidak otomatis. Kondisi sistem, lisensi serta perangkat ditinjau terlebih dahulu berdasarkan spesifikasi yang direkomendasikan Exaque.",
+    q: (
+      <>
+        Apa manfaat <em>Managed Service</em> bagi perusahaan?
+      </>
+    ),
+    a: "Perusahaan dapat mengurangi beban pengelolaan sistem, merencanakan biaya layanan dengan lebih mudah, dan memperoleh dukungan teknis sesuai kesepakatan.",
+  },
+  {
+    q: "Apakah sistem antrean yang sudah ada harus diganti?",
+    a: "Tidak selalu. Exaque akan meninjau kondisi sistem dan perangkat yang digunakan untuk menentukan apakah masih dapat dimanfaatkan atau perlu disesuaikan.",
   },
   {
     q: "Apakah pemantauan dilakukan setiap hari?",
-    a: "Jam layanan, frekuensi pemantauan, indikator dan waktu respons ditentukan dalam perjanjian layanan.",
+    a: (
+      <>
+        <p>Layanan standar tersedia setiap hari dengan jam layanan berikut:</p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>Senin–Jumat: pukul 08:00–19:00 WIB.</li>
+          <li>Sabtu &amp; Minggu: pukul 10:00–22:00 WIB.</li>
+        </ul>
+        <p>
+          Waktu respons dan penanganan mengikuti kesepakatan tingkat layanan
+          (SLA).
+        </p>
+      </>
+    ),
   },
   {
-    q: "Apakah performa cabang dijamin?",
-    a: "Exaque berkomitmen pada SLA layanan yang disepakati. Performa cabang dipengaruhi staf, kebijakan, permintaan layanan dan pelaksanaan tindakan.",
+    q: "Apakah perusahaan perlu menyediakan server sendiri?",
+    a: (
+      <>
+        Tidak, apabila <em>hosting</em> Exaque termasuk dalam cakupan layanan
+        yang disepakati. Exaque menyediakan dan mengelola server untuk kebutuhan
+        sistem antrean perusahaan.
+      </>
+    ),
   },
   {
-    q: "Apakah perangkat dan lisensi termasuk?",
-    a: "Komponen yang termasuk atau di luar layanan dirinci sesuai produk, arsitektur dan proposal.",
+    q: (
+      <>
+        Apakah <em>Managed Service</em> menjamin kinerja pelayanan cabang?
+      </>
+    ),
+    a: "Exaque memberikan komitmen pengelolaan sistem sesuai SLA. Waktu tunggu dan kinerja pelayanan juga dipengaruhi oleh jumlah pelanggan, kapasitas petugas, dan kebijakan operasional perusahaan.",
   },
   {
-    q: "Bagaimana biaya ditentukan?",
-    a: "Penawaran mempertimbangkan cabang aktif, periode, cakupan layanan, infrastruktur dan pekerjaan implementasi.",
+    q: (
+      <>
+        Bagaimana biaya <em>Managed Service</em> ditentukan?
+      </>
+    ),
+    a: "Biaya disesuaikan dengan jumlah cabang, periode perjanjian, cakupan layanan dan kebutuhan sistem. Rincian biaya disampaikan melalui penawaran sesuai kebutuhan perusahaan.",
   },
 ];
+
+const V23_CARD_CLASS =
+  "h-full p-6 md:p-7 rounded-2xl border border-line-2027 border-t-[3px] border-t-maroon bg-white shadow-[0_6px_22px_-16px_rgba(35,10,20,0.16)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(143,23,67,0.22)] transition-all duration-200";
 
 export default function SolusiManagedServices() {
   const { openDemoModal } = useDemoModal();
@@ -181,12 +375,12 @@ export default function SolusiManagedServices() {
     <div className="bg-white text-ink font-jakarta">
       <SEOMeta
         title="Managed Service | Exaque"
-        description="Sistem terkelola. Temuan operasional ditindaklanjuti. Exaque mengelola platform dan mendukung kelancaran sistem layanan jaringan cabang melalui Managed Service."
+        description="Sistem antrean Anda dikelola Exaque. Tim Anda fokus melayani pelanggan. Exaque menyediakan hosting, mengelola aplikasi, memantau sistem dan memberikan dukungan teknis sesuai SLA."
         url="https://exaque.com/solusi/managed-services"
         exactTitle={true}
       />
 
-      {/* 1. HERO */}
+      {/* 1. HERO (Pak Rico V22 Approved) */}
       <section className="bg-soft-2027 border-b border-line-2027 py-14 md:py-20">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <HeroReveal>
@@ -197,7 +391,9 @@ export default function SolusiManagedServices() {
               <span>/</span>
               <span>Solusi</span>
               <span>/</span>
-              <span className="text-ink font-semibold">Managed Service</span>
+              <span className="text-ink font-semibold">
+                <em>Managed Service</em>
+              </span>
             </nav>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -205,18 +401,18 @@ export default function SolusiManagedServices() {
                 <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-3">
                   <em>Managed</em> · Exaque <em>Managed Service</em>
                 </p>
-                <h1 className="text-[36px] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
-                  Sistem terkelola.{" "}
+                <h1 className="text-[36px] sm:text-[44px] lg:text-[46px] font-extrabold tracking-[-0.03em] leading-[1.08] text-ink mb-5">
+                  Sistem antrean Anda dikelola Exaque.{" "}
                   <span className="text-maroon block mt-1">
-                    Temuan operasional ditindaklanjuti.
+                    Tim Anda fokus melayani pelanggan.
                   </span>
                 </h1>
                 <p className="text-[16px] md:text-[17px] text-ink-secondary leading-[1.68] mb-7">
-                  Exaque mengelola platform dan mendukung kelancaran sistem
-                  layanan jaringan cabang. Melalui Business Support yang
-                  disepakati, kami membantu kantor pusat menelaah temuan
-                  operasional dan mengoordinasikan tindak lanjut bersama PIC
-                  Anda.
+                  Exaque menyediakan <em>hosting</em>, mengelola aplikasi,
+                  memantau sistem dan memberikan dukungan teknis sesuai
+                  perjanjian layanan. Anda tidak perlu mengelola seluruh
+                  infrastruktur sistem antrean sendiri, baik untuk satu lokasi
+                  maupun jaringan cabang.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <button
@@ -236,10 +432,10 @@ export default function SolusiManagedServices() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-video">
+                <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-[0_18px_42px_-24px_rgba(35,10,20,0.22)] aspect-[4/3]">
                   <img
                     src={managedHeroImg}
-                    alt="Pengelola cabang fokus pada pelayanan pelanggan dalam suasana operasional tertata"
+                    alt="Ilustrasi tim dukungan teknis memantau jaringan cabang di seluruh Indonesia"
                     className="w-full h-full object-cover"
                     fetchPriority="high"
                   />
@@ -250,26 +446,28 @@ export default function SolusiManagedServices() {
         </div>
       </section>
 
-      {/* 2. TANTANGAN */}
+      {/* 2. MENGAPA MEMILIH MANAGED SERVICE? */}
       <section className="py-16 md:py-22">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Data tersedia. Siapa yang mengawal tindak lanjutnya?
+                Mengapa memilih <em>Managed Service</em>?
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Mengelola jaringan cabang bukan hanya tentang menjaga aplikasi
-                tetap berjalan. Kantor pusat juga perlu memahami penyimpangan
-                layanan dan memastikan tindak lanjutnya mendapat perhatian.
+                Mengelola sistem antrean di banyak lokasi membutuhkan waktu,
+                tenaga, dan sumber daya. <em>Managed Service</em> membantu
+                perusahaan mengurangi beban pengelolaan sistem agar tim dapat
+                fokus pada pelayanan pelanggan.
               </p>
             </div>
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CHALLENGES.map((item) => (
+            {BENEFITS.map((item) => (
               <StaggerItem key={item.title}>
-                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                <article className={V23_CARD_CLASS}>
+                  <IconBox>{item.icon}</IconBox>
                   <h3 className="text-[18.5px] font-bold text-ink mb-2">
                     {item.title}
                   </h3>
@@ -283,7 +481,7 @@ export default function SolusiManagedServices() {
         </div>
       </section>
 
-      {/* 3. CAKUPAN LAYANAN */}
+      {/* 3. APA YANG ANDA DAPATKAN */}
       <section
         id="cakupan-layanan"
         className="py-16 md:py-22 bg-soft-2027 border-y border-line-2027"
@@ -292,19 +490,21 @@ export default function SolusiManagedServices() {
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Teknologi terjaga. Operasional mendapat perhatian.
+                Apa yang Anda dapatkan dari <em>Managed Service</em>?
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Cakupan layanan ditentukan berdasarkan sistem, kebutuhan cabang,
-                dan kebijakan institusi.
+                Tiga bagian utama <em>Managed Service</em> membantu menjaga
+                sistem antrean tetap tersedia dan dapat digunakan untuk
+                pelayanan pelanggan.
               </p>
             </div>
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SCOPES.map((s) => (
-              <StaggerItem key={s.title}>
-                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+              <StaggerItem key={s.key}>
+                <article className={`${V23_CARD_CLASS} flex flex-col`}>
+                  <IconBox>{s.icon}</IconBox>
                   <h3 className="text-[19px] font-bold text-ink mb-2">
                     {s.title}
                   </h3>
@@ -325,39 +525,38 @@ export default function SolusiManagedServices() {
           </StaggerGrid>
 
           <p className="mt-6 text-[13px] text-ink-secondary">
-            Business Support dan review operasional mengikuti cakupan yang
-            disepakati; bukan otomatis termasuk dalam seluruh paket Managed
-            Service.
+            Cakupan, jam layanan, dan komitmen penanganan ditetapkan dalam
+            perjanjian <em>Managed Service</em>.
           </p>
         </div>
       </section>
 
-      {/* 4. BUSINESS SUPPORT DALAM PRAKTIK */}
+      {/* 4. BAGAIMANA MANAGED SERVICE BEKERJA? */}
       <section id="cara-kerja" className="py-16 md:py-22 scroll-mt-24">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[760px] mb-10">
-              <p className="text-[13px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                <em>Business Support</em> dalam praktik
-              </p>
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Dari temuan di cabang ke tindak lanjut yang jelas.
+                Bagaimana <em>Managed Service</em> bekerja?
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Exaque membantu menelaah temuan dan bekerja bersama PIC yang
-                ditunjuk. Frekuensi, indikator dan alur eskalasi ditetapkan
-                dalam kesepakatan layanan.
+                Setelah sistem diterapkan, Exaque membantu menjaga kelangsungan
+                operasional melalui pemantauan, pemeliharaan, serta penanganan
+                gangguan teknis sesuai perjanjian layanan.
               </p>
             </div>
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-            {BUSINESS_SUPPORT_STEPS.map((step) => (
+            {PROCESS_STEPS.map((step) => (
               <StaggerItem key={step.num}>
-                <article className="h-full p-5 rounded-xl border border-line-2027 bg-soft-2027">
-                  <span className="inline-block text-[13px] font-extrabold text-maroon mb-2">
-                    {step.num}
-                  </span>
+                <article className={V23_CARD_CLASS}>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[13px] font-extrabold text-maroon">
+                      {step.num}
+                    </span>
+                  </div>
+                  <IconBox>{step.icon}</IconBox>
                   <h3 className="text-[17.5px] font-bold text-ink mb-1.5">
                     {step.title}
                   </h3>
@@ -374,7 +573,7 @@ export default function SolusiManagedServices() {
               <div className="lg:col-span-6 rounded-xl overflow-hidden border border-line-2027 bg-soft-2027 aspect-[16/10]">
                 <img
                   src={managedSupportImg}
-                  alt="Kolaborasi tim dukungan dengan PIC cabang"
+                  alt="Ilustrasi koordinasi tim dukungan teknis dan penanggung jawab perusahaan"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"
@@ -382,16 +581,18 @@ export default function SolusiManagedServices() {
               </div>
               <div className="lg:col-span-6">
                 <h3 className="text-[22px] md:text-[26px] font-extrabold tracking-[-0.02em] text-ink mb-3">
-                  Contoh: waktu tunggu meningkat pada salah satu cabang.
+                  Contoh: sistem antrean di salah satu cabang mengalami
+                  gangguan.
                 </h3>
                 <p className="text-[15.5px] text-ink-secondary leading-[1.68] mb-4">
-                  Temuan ini ditinjau bersama PIC untuk menentukan hal yang
-                  perlu diperiksa dan tindakan yang sesuai. Perkembangannya
-                  kemudian menjadi bahan review berikutnya.
+                  Tim Exaque memeriksa gangguan, berkoordinasi dengan penanggung
+                  jawab perusahaan dan melakukan penanganan sesuai cakupan
+                  layanan. Status penanganan diinformasikan kepada pihak
+                  terkait.
                 </p>
                 <p className="text-[13px] text-ink-secondary">
-                  Contoh ilustratif; rincian metode dan indikator disesuaikan
-                  dengan ruang lingkup layanan.
+                  Contoh ilustratif. Waktu respons dan penanganan mengikuti SLA
+                  yang disepakati.
                 </p>
               </div>
             </div>
@@ -399,28 +600,28 @@ export default function SolusiManagedServices() {
         </div>
       </section>
 
-      {/* 5. CONTOH LAPORAN TINDAK LANJUT */}
+      {/* 5. KETAHUI STATUS PENGELOLAAN SISTEM ANDA */}
       <section className="py-16 md:py-22 bg-soft-2027 border-y border-line-2027">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Laporan yang membantu menentukan langkah berikutnya.
+                Ketahui status pengelolaan sistem Anda.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Kantor pusat memperoleh konteks ringkas mengenai kondisi
-                layanan, temuan yang perlu perhatian dan status tindak lanjut
-                sesuai kesepakatan.
+                Informasi penanganan gangguan dan pemeliharaan membantu
+                perusahaan mengetahui perkembangan layanan teknis sesuai
+                perjanjian.
               </p>
             </div>
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <Reveal className="lg:col-span-7">
-              <div className="p-6 md:p-7 rounded-xl border border-line-2027 bg-white shadow-sm">
+              <div className="p-6 md:p-7 rounded-2xl border border-line-2027 bg-white shadow-sm">
                 <div className="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-line-2027">
                   <h3 className="text-[17.5px] font-bold text-ink">
-                    Ringkasan tindak lanjut cabang
+                    Ringkasan penanganan gangguan
                   </h3>
                   <span className="text-[12px] font-semibold px-2.5 py-1 rounded-full bg-rose-2027 text-maroon">
                     Contoh ilustratif
@@ -428,39 +629,39 @@ export default function SolusiManagedServices() {
                 </div>
                 <dl className="divide-y divide-line-2027 text-[14.5px]">
                   <div className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1">
+                    <dt className="font-semibold text-ink-secondary">Lokasi</dt>
+                    <dd className="font-semibold text-ink">Cabang A</dd>
+                  </div>
+                  <div className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1">
                     <dt className="font-semibold text-ink-secondary">
-                      Prioritas perhatian
+                      Gangguan
                     </dt>
-                    <dd className="font-semibold text-ink">
-                      Cabang A — waktu tunggu meningkat
+                    <dd className="text-ink">
+                      Panggilan antrean tidak tampil pada layar informasi
                     </dd>
                   </div>
                   <div className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1">
-                    <dt className="font-semibold text-ink-secondary">Temuan</dt>
+                    <dt className="font-semibold text-ink-secondary">
+                      Penanganan
+                    </dt>
                     <dd className="text-ink">
-                      Penyimpangan pada periode tertentu
-                    </dd>
-                  </div>
-                  <div className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1">
-                    <dt className="font-semibold text-ink-secondary">PIC</dt>
-                    <dd className="text-ink">
-                      Tim operasional institusi dan Exaque
+                      Pemeriksaan koneksi dan aplikasi
                     </dd>
                   </div>
                   <div className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1 items-center">
                     <dt className="font-semibold text-ink-secondary">Status</dt>
                     <dd>
                       <span className="inline-block px-2.5 py-1 rounded-full text-[12.5px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-                        Dalam peninjauan
+                        Dalam penanganan
                       </span>
                     </dd>
                   </div>
                   <div className="py-3 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-1">
                     <dt className="font-semibold text-ink-secondary">
-                      Review berikutnya
+                      Langkah berikutnya
                     </dt>
                     <dd className="text-ink">
-                      Konfirmasi temuan serta perkembangan tindakan
+                      Konfirmasi fungsi setelah penanganan
                     </dd>
                   </div>
                 </dl>
@@ -470,31 +671,46 @@ export default function SolusiManagedServices() {
             <StaggerGrid className="lg:col-span-5 space-y-4">
               {[
                 {
-                  title: "Prioritas",
-                  desc: "Cabang atau indikator mana yang membutuhkan perhatian?",
+                  icon: ICONS.monitor,
+                  title: "Status gangguan",
+                  desc: "Ketahui gangguan yang dilaporkan dan perkembangan penanganannya.",
                 },
                 {
-                  title: "Konteks",
-                  desc: "Temuan apa yang sudah diketahui dan perlu dikonfirmasi?",
+                  icon: ICONS.wrench,
+                  title: "Pemeliharaan sistem",
+                  desc: "Ketahui kegiatan pemeliharaan yang dilakukan sesuai kesepakatan.",
                 },
                 {
-                  title: "Tindak lanjut",
-                  desc: "Siapa yang menangani dan bagaimana perkembangannya?",
+                  icon: ICONS.clipboard,
+                  title: "Evaluasi layanan teknis",
+                  desc: "Gunakan informasi layanan untuk meninjau pengelolaan sistem berdasarkan SLA.",
                 },
               ].map((f) => (
                 <StaggerItem key={f.title}>
-                  <div className="p-5 rounded-xl border border-line-2027 bg-white">
-                    <h3 className="text-[17px] font-bold text-ink mb-1">
-                      {f.title}
-                    </h3>
-                    <p className="text-[14.5px] text-ink-secondary leading-[1.6]">
-                      {f.desc}
-                    </p>
+                  <div className="p-5 rounded-2xl border border-line-2027 border-t-[3px] border-t-maroon bg-white hover:-translate-y-0.5 hover:shadow-md transition-all flex items-start gap-4">
+                    <div
+                      aria-hidden="true"
+                      className="w-10 h-10 rounded-xl bg-rose-2027/70 text-maroon inline-flex items-center justify-center shrink-0 mt-0.5"
+                    >
+                      {f.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-[17px] font-bold text-ink mb-1">
+                        {f.title}
+                      </h3>
+                      <p className="text-[14.5px] text-ink-secondary leading-[1.6]">
+                        {f.desc}
+                      </p>
+                    </div>
                   </div>
                 </StaggerItem>
               ))}
             </StaggerGrid>
           </div>
+
+          <p className="mt-6 text-[13px] text-ink-secondary">
+            Format dan frekuensi pelaporan mengikuti perjanjian layanan.
+          </p>
         </div>
       </section>
 
@@ -520,7 +736,7 @@ export default function SolusiManagedServices() {
               />
               <div>
                 <h3 className="text-[20px] font-bold text-ink mb-2">
-                  Mobile Ticket di jaringan gerai Indosat.
+                  <em>Mobile Ticket</em> di jaringan gerai Indosat.
                 </h3>
                 <p className="text-[15px] text-ink-secondary leading-[1.65] mb-3.5">
                   Pelajari pengalaman penerapan antrean ponsel pada jaringan
@@ -539,72 +755,71 @@ export default function SolusiManagedServices() {
         </div>
       </section>
 
-      {/* 7. SLA VS TARGET CABANG */}
+      {/* 7. TANGGUNG JAWAB EXAQUE DAN PERUSAHAAN ANDA */}
       <section className="py-16 md:py-20 bg-soft-2027 border-y border-line-2027">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[740px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Komitmen layanan Exaque. Target performa cabang Anda.
+                Tanggung jawab Exaque dan perusahaan Anda.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Keduanya perlu dibedakan agar tanggung jawab setiap pihak jelas.
+                Tanggung jawab pengelolaan sistem perlu dibedakan dari tanggung
+                jawab operasional cabang.
               </p>
             </div>
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StaggerItem>
-              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white">
+              <article className={V23_CARD_CLASS}>
+                <IconBox>{ICONS.shieldCheck}</IconBox>
                 <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                  SLA layanan Exaque
+                  Kesepakatan tingkat layanan (SLA)
                 </p>
                 <h3 className="text-[20px] font-bold text-ink mb-2.5">
-                  Komitmen yang kami kelola.
+                  Tanggung jawab Exaque.
                 </h3>
                 <p className="text-[15px] text-ink-secondary leading-[1.68]">
-                  Ketersediaan platform sesuai arsitektur, respons dukungan,
-                  proses eskalasi dan jadwal pelaporan sesuai perjanjian
+                  Ketersediaan sistem, waktu respons dukungan teknis, penanganan
+                  gangguan dan jadwal pelaporan ditetapkan dalam perjanjian
                   layanan.
                 </p>
               </article>
             </StaggerItem>
 
             <StaggerItem>
-              <article className="h-full p-7 rounded-xl border border-line-2027 bg-white">
+              <article className={V23_CARD_CLASS}>
+                <IconBox>{ICONS.users}</IconBox>
                 <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
-                  Indikator operasional cabang
+                  Operasional cabang
                 </p>
                 <h3 className="text-[20px] font-bold text-ink mb-2.5">
-                  Target yang dipantau bersama.
+                  Tanggung jawab perusahaan Anda.
                 </h3>
                 <p className="text-[15px] text-ink-secondary leading-[1.68]">
-                  Waktu tunggu, durasi layanan dan indikator lain sesuai modul,
-                  data, dan target yang disepakati.
+                  Pengaturan petugas, jam operasional, kebijakan pelayanan, dan
+                  pelaksanaan layanan kepada pelanggan menjadi tanggung jawab
+                  perusahaan.
                 </p>
               </article>
             </StaggerItem>
           </StaggerGrid>
-
-          <div className="p-5 rounded-xl bg-white border-l-4 border-maroon text-[14.5px] text-ink-secondary leading-[1.65]">
-            Exaque membantu pengelolaan sistem, analisis dan koordinasi.
-            Penempatan staf, kebijakan pelayanan, pengambilan keputusan dan
-            pelaksanaan operasional tetap menjadi kewenangan institusi.
-          </div>
         </div>
       </section>
 
-      {/* 8. TRANSISI BERTAHAP */}
+      {/* 8. MULAI SESUAI KEBUTUHAN DAN ANGGARAN ANDA */}
       <section className="py-16 md:py-20">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Transisi sesuai kondisi dan anggaran institusi.
+                Mulai sesuai kebutuhan dan anggaran Anda.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
                 Tidak semua sistem atau perangkat harus diganti sekaligus.
-                Penilaian awal menjadi dasar pemilihan langkah implementasi.
+                Exaque dapat membantu menilai kondisi yang ada dan menentukan
+                tahapan penerapan yang sesuai.
               </p>
             </div>
           </Reveal>
@@ -612,10 +827,13 @@ export default function SolusiManagedServices() {
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {TRANSITION_STEPS.map((step) => (
               <StaggerItem key={step.num}>
-                <article className="h-full p-5 rounded-xl border border-line-2027 bg-soft-2027">
-                  <span className="inline-block text-[13px] font-extrabold text-maroon mb-2">
+                <article className={V23_CARD_CLASS}>
+                  <span className="inline-block text-[13px] font-extrabold text-maroon mb-3">
                     {step.num}
                   </span>
+                  <div>
+                    <IconBox>{step.icon}</IconBox>
+                  </div>
                   <h3 className="text-[17.5px] font-bold text-ink mb-1.5">
                     {step.title}
                   </h3>
@@ -629,7 +847,7 @@ export default function SolusiManagedServices() {
         </div>
       </section>
 
-      {/* 9. MODEL BIAYA */}
+      {/* 9. BAGAIMANA BIAYA MANAGED SERVICE DITENTUKAN? */}
       <section
         id="model-biaya"
         className="py-16 md:py-20 bg-soft-2027 border-y border-line-2027"
@@ -638,11 +856,11 @@ export default function SolusiManagedServices() {
           <Reveal>
             <div className="max-w-[760px] mb-8">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Cakupan jelas. Anggaran lebih mudah direncanakan.
+                Bagaimana biaya <em>Managed Service</em> ditentukan?
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Penawaran memisahkan komponen biaya agar institusi dapat menilai
-                kebutuhan setiap fase.
+                Biaya disusun berdasarkan kebutuhan perusahaan dan cakupan
+                layanan yang disepakati.
               </p>
             </div>
 
@@ -673,32 +891,33 @@ export default function SolusiManagedServices() {
               </table>
             </div>
             <p className="mt-4 text-[13px] text-ink-secondary">
-              Komponen yang termasuk dan di luar biaya layanan serta estimasi
-              implementasi dijelaskan dalam proposal.
+              Rincian biaya dan komponen yang termasuk dalam layanan dijelaskan
+              dalam penawaran.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* 10. KEAMANAN & TATA KELOLA */}
+      {/* 10. KEAMANAN DAN KEANDALAN SISTEM */}
       <section className="py-16 md:py-20">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[760px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Keamanan dan tata kelola sejak awal.
+                Keamanan dan keandalan sistem.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Rancangan solusi dan kebutuhan keamanan disesuaikan dengan
-                kebijakan tim TI institusi sebelum implementasi.
+                Kebutuhan keamanan dan pengelolaan sistem dibahas bersama tim TI
+                perusahaan sebelum penerapan.
               </p>
             </div>
           </Reveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {SECURITY_CARDS.map((card) => (
-              <StaggerItem key={card.title}>
-                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 transition-colors">
+              <StaggerItem key={card.key || card.title}>
+                <article className={V23_CARD_CLASS}>
+                  <IconBox>{card.icon}</IconBox>
                   <h3 className="text-[18.5px] font-bold text-ink mb-2">
                     {card.title}
                   </h3>
@@ -712,17 +931,17 @@ export default function SolusiManagedServices() {
         </div>
       </section>
 
-      {/* 11. PILIHAN PRODUK */}
+      {/* 11. PILIHAN SISTEM ANTREAN DENGAN MANAGED SERVICE */}
       <section className="py-16 md:py-20 bg-soft-2027 border-y border-line-2027">
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <Reveal>
             <div className="max-w-[740px] mb-10">
               <h2 className="text-[28px] md:text-[36px] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink mb-3">
-                Pilihan produk untuk sistem yang terkelola.
+                Pilihan sistem antrean dengan <em>Managed Service</em>.
               </h2>
               <p className="text-[16px] text-ink-secondary leading-[1.68]">
-                Cakupan Managed Service mengikuti produk, kebutuhan, dan
-                perjanjian layanan.
+                Pilih solusi yang sesuai dengan kebutuhan dan skala pelayanan
+                perusahaan.
               </p>
             </div>
           </Reveal>
@@ -744,9 +963,9 @@ export default function SolusiManagedServices() {
                   AntrePintar®
                 </h3>
                 <p className="text-[15px] text-ink-secondary leading-[1.68] mb-5">
-                  Managed Service standar meliputi hosting, pengelolaan aplikasi
-                  dan dukungan teknis, dengan perangkat serta modul sesuai
-                  cakupan produk.
+                  Sistem antrean praktis dengan <em>hosting</em>, pengelolaan
+                  aplikasi, dan dukungan teknis. Perangkat serta fungsi
+                  mengikuti pilihan paket.
                 </p>
                 <Link
                   to="/produk/antrepintar"
@@ -773,9 +992,9 @@ export default function SolusiManagedServices() {
                   Exaque Enterprise
                 </h3>
                 <p className="text-[15px] text-ink-secondary leading-[1.68] mb-5">
-                  Platform manajemen perjalanan pelanggan melalui Managed
-                  Service; kebutuhan Business Support dan pelaporan lanjutan
-                  disepakati sesuai institusi.
+                  Solusi manajemen perjalanan pelanggan untuk jaringan cabang
+                  yang lebih kompleks, dengan pengelolaan sistem melalui{" "}
+                  <em>Managed Service</em>.
                 </p>
                 <Link
                   to="/produk/exaque-enterprise"
@@ -804,8 +1023,9 @@ export default function SolusiManagedServices() {
               Lihat bagaimana jaringan cabang Anda dapat dikelola.
             </h2>
             <p className="text-[15.5px] text-white/80 leading-[1.6]">
-              Kenali platform, cakupan pengelolaan dan contoh hasil layanan
-              melalui demonstrasi.
+              Lihat langsung cara kerja sistem dan kenali cakupan{" "}
+              <em>Managed Service</em> yang sesuai dengan kebutuhan perusahaan
+              Anda.
             </p>
           </div>
           <button

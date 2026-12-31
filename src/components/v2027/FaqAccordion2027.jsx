@@ -81,9 +81,9 @@ export default function FaqAccordion2027({
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="mt-3 pr-8 text-[15px] leading-[1.75] text-ink-secondary">
+                      <div className="mt-3 pr-8 text-[15px] leading-[1.75] text-ink-secondary space-y-2">
                         {item.a}
-                      </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

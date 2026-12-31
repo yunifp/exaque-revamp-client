@@ -17,12 +17,12 @@ import apDilayaniImg from "../../assets/v2027/v19u-flow-dilayani.webp";
 import apTiketDigitalImg from "../../assets/v2027/v19u-ap-tiket-digital.webp";
 import apAndroidPrinterImg from "../../assets/v2027/v19u-ap-android-printer.webp";
 import apAllInOneImg from "../../assets/v2027/ap-all-in-one.webp";
-import apExaqueHubImg from "../../assets/v2027/v19u-ap-exaque-hub.webp";
+import apExaqueHubImg from "../../assets/v2027/v23-ap-exaque-hub.png";
 import reportRingkasanImg from "../../assets/v2027/v19u-report-ringkasan.webp";
 import reportPolaWaktuImg from "../../assets/v2027/v19u-report-pola-waktu.webp";
 import reportAktivitasStafImg from "../../assets/v2027/v19u-report-aktivitas-staf.webp";
 import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
-import iconConnected from "../../assets/v2027/v17b-index-2.png";
+import iconMeasured from "../../assets/v2027/v17b-index-3.png";
 
 const HOW_IT_WORKS = [
   {
@@ -59,6 +59,13 @@ const DEVICES = [
     title: (
       <>
         Tablet atau Ponsel Android + <em>Printer</em> Bluetooth
+        <a
+          href="#catatan-perangkat"
+          aria-label="Lihat catatan perangkat"
+          className="text-maroon font-extrabold ml-0.5 hover:underline"
+        >
+          *
+        </a>
       </>
     ),
     desc: (
@@ -75,6 +82,13 @@ const DEVICES = [
     title: (
       <>
         Perangkat <em>All-in-One</em>
+        <a
+          href="#catatan-perangkat"
+          aria-label="Lihat catatan perangkat"
+          className="text-maroon font-extrabold ml-0.5 hover:underline"
+        >
+          *
+        </a>
       </>
     ),
     desc: (
@@ -91,19 +105,19 @@ const OPERATIONAL_REPORTS = [
     img: reportRingkasanImg,
     alt: "Ilustrasi laporan Ringkasan Antrean",
     title: "Ringkasan Antrean",
-    desc: "Volume tiket dan status pelayanan, rata-rata waktu tunggu dan durasi pelayanan, serta rincian layanan.",
+    desc: "Volume tiket dan status pelayanan, rata-rata waktu tunggu dan waktu pelayanan, serta rincian layanan.",
   },
   {
     img: reportPolaWaktuImg,
     alt: "Ilustrasi laporan Pola Layanan per Waktu",
     title: "Pola Layanan per Waktu",
-    desc: "Jumlah tiket, waktu tunggu dan durasi pelayanan berdasarkan periode.",
+    desc: "Jumlah tiket, waktu tunggu dan waktu pelayanan berdasarkan periode.",
   },
   {
     img: reportAktivitasStafImg,
     alt: "Ilustrasi laporan Aktivitas Pelayanan Staf",
     title: "Aktivitas Pelayanan Staf",
-    desc: "Tiket yang dilayani, rata-rata serta total durasi pelayanan, dan jenis layanan per staf.",
+    desc: "Tiket yang dilayani, rata-rata serta total waktu pelayanan, dan jenis layanan per staf.",
   },
 ];
 
@@ -327,7 +341,13 @@ export default function AntrePintar() {
             ))}
           </StaggerGrid>
 
-          <div className="p-5 rounded-xl bg-white border-l-4 border-maroon text-[14.5px] text-ink-secondary leading-[1.65]">
+          <div
+            id="catatan-perangkat"
+            className="p-5 rounded-xl bg-white border-l-4 border-maroon text-[14.5px] text-ink-secondary leading-[1.65] scroll-mt-28"
+          >
+            <span aria-hidden="true" className="text-maroon font-extrabold mr-1">
+              *
+            </span>
             <strong className="text-ink">
               Bebas menentukan pilihan perangkat.
             </strong>{" "}
@@ -432,14 +452,14 @@ export default function AntrePintar() {
                   pada layar TV melalui koneksi HDMI langsung.
                 </p>
 
-                {/* Hub Architecture Diagram Image */}
-                <div className="rounded-xl overflow-hidden bg-soft-2027 border border-line-2027 mb-5">
+                {/* Hub Architecture Diagram Image (PNG berlatar putih) */}
+                <div className="rounded-xl overflow-hidden bg-white border border-line-2027 mb-5 p-2">
                   <img
                     src={apExaqueHubImg}
                     alt="Diagram koneksi Server Exaque di cloud melalui internet ke Exaque Hub, lalu ke layar TV melalui HDMI dan perangkat cabang melalui LAN"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-auto block object-contain"
+                    className="w-full h-auto block object-contain bg-white"
                   />
                 </div>
 
@@ -507,7 +527,12 @@ export default function AntrePintar() {
                   {
                     role: "Petugas konter",
                     title: "Panggil dan layani",
-                    desc: "Petugas mengelola panggilan dan penyelesaian pelayanan melalui aplikasi.",
+                    desc: (
+                      <>
+                        Petugas mengelola panggilan dan penyelesaian pelayanan
+                        melalui <em>browser</em>.
+                      </>
+                    ),
                     app: "Pintar Counter",
                   },
                 ].map((step) => (
@@ -555,16 +580,10 @@ export default function AntrePintar() {
                   <strong className="block text-[16px] font-bold text-ink mb-1">
                     Tinjau hasil pelayanan
                   </strong>
-                  <p className="text-[13.5px] text-ink-secondary leading-[1.58] mb-2">
-                    Ringkasan Antrean, Pola Layanan per Waktu, dan Aktivitas
-                    Pelayanan Staf.
+                  <p className="text-[13.5px] text-ink-secondary leading-[1.58]">
+                    Tiga laporan standar (format xlsx) akan dikirimkan melalui
+                    email secara berkala.
                   </p>
-                  <a
-                    href="#laporan-antrepintar"
-                    className="mt-auto text-[13px] font-bold text-maroon hover:text-wine"
-                  >
-                    Lihat tiga laporan operasional →
-                  </a>
                 </div>
               </div>
             </article>
@@ -664,10 +683,15 @@ export default function AntrePintar() {
                 <thead>
                   <tr className="bg-soft-2027 border-b border-line-2027 text-ink">
                     <th className="py-3.5 px-5 font-bold">Aspek</th>
-                    <th className="py-3.5 px-5 font-bold">
-                      <em>Managed Service</em> (<em>default</em>)
+                    <th className="py-3.5 px-5 font-bold bg-rose-2027/70 text-maroon border-x border-maroon/20">
+                      <em>Managed Service</em>{" "}
+                      <span className="font-semibold text-[12.5px]">
+                        (direkomendasikan)
+                      </span>
                     </th>
-                    <th className="py-3.5 px-5 font-bold">Beli putus</th>
+                    <th className="py-3.5 px-5 font-bold">
+                      <em>Stand-alone</em> (beli putus)
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line-2027">
@@ -676,7 +700,9 @@ export default function AntrePintar() {
                       <td className="py-4 px-5 font-semibold text-ink">
                         {row.aspek}
                       </td>
-                      <td className="py-4 px-5 text-ink-secondary">{row.ms}</td>
+                      <td className="py-4 px-5 font-semibold text-maroon bg-rose-2027/35 border-x border-maroon/15">
+                        {row.ms}
+                      </td>
                       <td className="py-4 px-5 text-ink-secondary">
                         {row.putus}
                       </td>
@@ -721,14 +747,14 @@ export default function AntrePintar() {
                   to="/produk/exaque-enterprise"
                   className="mt-auto inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-maroon hover:text-wine"
                 >
-                  Lihat Exaque Enterprise <span aria-hidden="true">→</span>
+                  Lihat produk <span aria-hidden="true">→</span>
                 </Link>
               </article>
             </StaggerItem>
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
                 <img
-                  src={iconConnected}
+                  src={iconMeasured}
                   alt=""
                   aria-hidden="true"
                   width={52}
@@ -738,16 +764,17 @@ export default function AntrePintar() {
                   className="w-12 h-12 object-contain mb-4 block"
                 />
                 <h3 className="text-[20px] font-bold text-ink mb-2">
-                  Manajemen Antrean
+                  Manajemen Perjalanan Pelanggan
                 </h3>
                 <p className="text-[15px] text-ink-secondary leading-[1.65] mb-5">
-                  Pahami bagaimana solusi antrean mendukung proses layanan.
+                  Kelola perjalanan pelanggan sebelum, saat, dan setelah
+                  pelayanan serta pahami kinerja jaringan cabang.
                 </p>
                 <Link
-                  to="/solusi/manajemen-antrean"
+                  to="/solusi/manajemen-perjalanan-pelanggan"
                   className="mt-auto inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-maroon hover:text-wine"
                 >
-                  Jelajahi solusi <span aria-hidden="true">→</span>
+                  Lihat solusi <span aria-hidden="true">→</span>
                 </Link>
               </article>
             </StaggerItem>
@@ -767,7 +794,8 @@ export default function AntrePintar() {
         <div className="max-w-[1140px] mx-auto px-5 md:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-[640px]">
             <h2 className="text-[26px] md:text-[32px] font-extrabold tracking-[-0.02em] leading-[1.18] mb-2">
-              Lihat langsung bagaimana solusi Exaque bekerja.
+              Lihat langsung bagaimana produk AntrePintar
+              <sup className="text-[0.55em]">®</sup> bekerja.
             </h2>
             <p className="text-[15.5px] text-white/80 leading-[1.6]">
               Kenali produk dan cara penerapannya di lingkungan pelayanan Anda.
