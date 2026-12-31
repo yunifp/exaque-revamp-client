@@ -515,7 +515,7 @@ export default function ExaqueEnterprise() {
       >
         <div className="max-w-[1140px] mx-auto px-5 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <Reveal className="lg:col-span-6 space-y-4 order-2 lg:order-1">
+            <Reveal className="lg:col-span-6 order-2 lg:order-1">
               <div className="rounded-xl overflow-hidden border border-line-2027 bg-white shadow-sm">
                 <img
                   src={journeyAfterImg}
@@ -523,25 +523,6 @@ export default function ExaqueEnterprise() {
                   loading="lazy"
                   className="w-full h-auto block object-cover"
                 />
-              </div>
-              <div className="p-5 rounded-xl bg-white border border-line-2027">
-                <strong className="block text-[13px] font-bold uppercase tracking-[0.04em] text-maroon mb-2">
-                  Contoh pertanyaan survei
-                </strong>
-                <p className="text-[14.5px] font-semibold text-ink mb-3">
-                  Bagaimana pengalaman pelayanan Anda hari ini?
-                </p>
-                <div
-                  role="img"
-                  aria-label="Contoh pilihan penilaian: satu hingga lima bintang"
-                  className="flex items-center gap-2 text-[26px] leading-none text-maroon"
-                >
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                  <span aria-hidden="true">★</span>
-                </div>
               </div>
             </Reveal>
 
