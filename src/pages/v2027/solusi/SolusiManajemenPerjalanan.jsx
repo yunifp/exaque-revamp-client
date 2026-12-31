@@ -14,6 +14,22 @@ import journeyBeforeImg from "../../../assets/v2027/v19r-ee-sebelum-kunjungan.we
 import journeyAtImg from "../../../assets/v2027/v19r-ee-pelayanan-konter.webp";
 import journeyAfterImg from "../../../assets/v2027/v23-after-visit-4star.png";
 import enterprise3BranchImg from "../../../assets/v2027/v23-mpp-enterprise-3branch.webp";
+import icoMppJanjiTemu from "../../../assets/v2027/icons/mpp/manajemen-janji-temu.png";
+import icoMppSumberDaya from "../../../assets/v2027/icons/mpp/perencanaan-sumber-daya-1.png";
+import icoMppPesan from "../../../assets/v2027/icons/mpp/pesan-otomatis.png";
+import icoMppPendaftaran from "../../../assets/v2027/icons/mpp/pendaftaran.png";
+import icoMppGiliran from "../../../assets/v2027/icons/mpp/informasi-giliran.png";
+import icoMppAntrean from "../../../assets/v2027/icons/mpp/manajemen-antrean.png";
+import icoMppUmpanBalik from "../../../assets/v2027/icons/mpp/umpan-balik.png";
+import icoMppBranchPerf from "../../../assets/v2027/icons/mpp/branch-performance.png";
+import icoMppPerbandingan from "../../../assets/v2027/icons/mpp/perbandingan-cabang-1.png";
+import icoMppPolaKunjungan from "../../../assets/v2027/icons/mpp/pola-kunjungan.png";
+import icoMppPemanfaatan from "../../../assets/v2027/icons/mpp/asset-54.png";
+import icoMppTren from "../../../assets/v2027/icons/mpp/tren-dan-tingkat-layanan.png";
+import icoMppData from "../../../assets/v2027/icons/mpp/data-1.png";
+import icoMppWawasan from "../../../assets/v2027/icons/mpp/pola.png";
+import icoMppPrioritas from "../../../assets/v2027/icons/mpp/prioritas.png";
+import icoMppEvaluasi from "../../../assets/v2027/icons/mpp/evaluasi-1.png";
 
 const JOURNEY_PHASES = [
   {
@@ -58,14 +74,17 @@ const MODULE_GROUPS = [
     stage: "Sebelum pelayanan",
     modules: [
       {
+        icon: icoMppJanjiTemu,
         title: "Manajemen janji temu",
         desc: "Pelanggan memilih cabang, jenis layanan dan jadwal yang tersedia sebelum datang. Cabang dapat mempersiapkan pelayanan lebih awal.",
       },
       {
+        icon: icoMppSumberDaya,
         title: "Perencanaan sumber daya",
         desc: "Atur ketersediaan petugas dan kapasitas layanan berdasarkan jadwal serta kebutuhan kunjungan.",
       },
       {
+        icon: icoMppPesan,
         title: "Pesan otomatis",
         desc: "Kirim konfirmasi, pengingat janji temu dan informasi pelayanan melalui kanal pesan yang diaktifkan.",
       },
@@ -75,14 +94,17 @@ const MODULE_GROUPS = [
     stage: "Saat pelayanan",
     modules: [
       {
+        icon: icoMppPendaftaran,
         title: "Pendaftaran & tiket antrean",
         desc: "Pelanggan yang datang langsung atau memiliki janji temu dapat mendaftar dan mengambil nomor melalui ponsel atau perangkat pendaftaran mandiri.",
       },
       {
+        icon: icoMppGiliran,
         title: "Informasi giliran & panggilan suara",
         desc: "Tampilkan nomor antrean dan konter tujuan pada layar informasi serta sampaikan panggilan melalui pengumuman suara otomatis.",
       },
       {
+        icon: icoMppAntrean,
         title: "Manajemen antrean & pelayanan",
         desc: "Petugas mengatur urutan antrean, memanggil pelanggan, mengarahkan ke layanan yang diperlukan dan mencatat penyelesaian pelayanan.",
       },
@@ -99,18 +121,22 @@ const BRANCH_BARS = [
 
 const PERF_FEATURES = [
   {
+    icon: icoMppPerbandingan,
     title: "Kinerja jaringan cabang",
     desc: "Bandingkan indikator pelayanan antarcabang dengan definisi yang konsisten.",
   },
   {
+    icon: icoMppPolaKunjungan,
     title: "Pola kunjungan dan kebutuhan",
     desc: "Pahami kapan pelanggan datang dan jenis layanan yang dibutuhkan.",
   },
   {
+    icon: icoMppPemanfaatan,
     title: "Pemanfaatan sumber daya",
     desc: "Tinjau distribusi aktivitas petugas dan penggunaan konter.",
   },
   {
+    icon: icoMppTren,
     title: "Tren dan tingkat layanan",
     desc: "Evaluasi perubahan indikator dari waktu ke waktu terhadap target yang ditetapkan.",
   },
@@ -136,10 +162,26 @@ const BUSINESS_QUESTIONS = [
 ];
 
 const INSIGHT_LOOP = [
-  { title: "Data", desc: "Catat interaksi pada tahapan yang digunakan." },
-  { title: "Wawasan", desc: "Kenali pola serta indikator pelayanan." },
-  { title: "Prioritas", desc: "Tentukan kebutuhan evaluasi." },
-  { title: "Evaluasi", desc: "Tinjau perubahan indikator." },
+  {
+    icon: icoMppData,
+    title: "Data",
+    desc: "Catat interaksi pada tahapan yang digunakan.",
+  },
+  {
+    icon: icoMppWawasan,
+    title: "Wawasan",
+    desc: "Kenali pola serta indikator pelayanan.",
+  },
+  {
+    icon: icoMppPrioritas,
+    title: "Prioritas",
+    desc: "Tentukan kebutuhan evaluasi.",
+  },
+  {
+    icon: icoMppEvaluasi,
+    title: "Evaluasi",
+    desc: "Tinjau perubahan indikator.",
+  },
 ];
 
 const FAQ_ITEMS = [
@@ -373,6 +415,16 @@ export default function SolusiManajemenPerjalanan() {
                   {group.modules.map((mod) => (
                     <StaggerItem key={mod.title}>
                       <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                        <img
+                          src={mod.icon}
+                          alt=""
+                          aria-hidden="true"
+                          width={44}
+                          height={44}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-11 h-11 rounded-xl object-contain mb-3.5 block"
+                        />
                         <h4 className="text-[17px] font-bold text-ink mb-2">
                           {mod.title}
                         </h4>
@@ -393,6 +445,16 @@ export default function SolusiManajemenPerjalanan() {
                 </h3>
                 <Reveal>
                   <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                    <img
+                      src={icoMppUmpanBalik}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain mb-3.5 block"
+                    />
                     <h4 className="text-[17px] font-bold text-ink mb-2">
                       Umpan balik pelanggan
                     </h4>
@@ -411,6 +473,16 @@ export default function SolusiManajemenPerjalanan() {
                 </h3>
                 <Reveal delay={0.08}>
                   <article className="h-full p-6 rounded-xl border border-maroon/30 bg-rose-2027/35 hover:border-maroon/50 hover:shadow-md transition-all flex flex-col">
+                    <img
+                      src={icoMppBranchPerf}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain mb-3.5 block"
+                    />
                     <h4 className="text-[17px] font-bold text-ink mb-2">
                       <em>Branch Performance</em>
                     </h4>
@@ -552,13 +624,25 @@ export default function SolusiManajemenPerjalanan() {
             <StaggerGrid className="lg:col-span-5 space-y-4">
               {PERF_FEATURES.map((f) => (
                 <StaggerItem key={f.title}>
-                  <div className="p-5 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 transition-colors">
-                    <h3 className="text-[17px] font-bold text-ink mb-1.5">
-                      {f.title}
-                    </h3>
-                    <p className="text-[14.5px] text-ink-secondary leading-[1.6]">
-                      {f.desc}
-                    </p>
+                  <div className="p-5 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 transition-colors flex items-start gap-4">
+                    <img
+                      src={f.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                    />
+                    <div>
+                      <h3 className="text-[17px] font-bold text-ink mb-1.5">
+                        {f.title}
+                      </h3>
+                      <p className="text-[14.5px] text-ink-secondary leading-[1.6]">
+                        {f.desc}
+                      </p>
+                    </div>
                   </div>
                 </StaggerItem>
               ))}
@@ -619,9 +703,21 @@ export default function SolusiManajemenPerjalanan() {
             {INSIGHT_LOOP.map((item, idx) => (
               <StaggerItem key={item.title}>
                 <div className="h-full p-5 rounded-xl border border-line-2027 bg-soft-2027">
-                  <span className="inline-block text-[12px] font-extrabold text-maroon mb-2">
-                    0{idx + 1}
-                  </span>
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-block text-[12px] font-extrabold text-maroon">
+                      0{idx + 1}
+                    </span>
+                    <img
+                      src={item.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-10 h-10 rounded-lg object-contain"
+                    />
+                  </div>
                   <h3 className="text-[17px] font-bold text-ink mb-1.5">
                     {item.title}
                   </h3>

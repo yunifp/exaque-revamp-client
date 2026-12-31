@@ -14,123 +14,68 @@ import managedSupportImg from "../../../assets/v2027/v23-managed-support.jpg";
 import indosatLogo from "../../../assets/v2027/indosat.png";
 import iconAntrePintar from "../../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../../assets/v2027/v17b-index-6.png";
+import icoServer from "../../../assets/v2027/icons/managed-service/server-1.png";
+import icoDukunganTeknis from "../../../assets/v2027/icons/managed-service/dukungan-teknis.png";
+import icoFokus from "../../../assets/v2027/icons/managed-service/fokus.png";
+import icoHosting from "../../../assets/v2027/icons/managed-service/hosting.png";
+import icoPengelolaanAplikasi from "../../../assets/v2027/icons/managed-service/pengelolaan-aplikasi.png";
+import icoDukungan from "../../../assets/v2027/icons/managed-service/dukungan.png";
+import icoPantauSistem from "../../../assets/v2027/icons/managed-service/pantau-sistem.png";
+import icoIdentifikasiGangguan from "../../../assets/v2027/icons/managed-service/identifikasi-gangguan.png";
+import icoTanganiGangguan from "../../../assets/v2027/icons/managed-service/tangani-gangguan.png";
+import icoPeliharaSistem from "../../../assets/v2027/icons/managed-service/pelihara-sistem.png";
+import icoStatusGangguan from "../../../assets/v2027/icons/managed-service/status-gangguan.png";
+import icoEvaluasi from "../../../assets/v2027/icons/managed-service/evaluasi-2.png";
+import icoTanggungJawabExaque from "../../../assets/v2027/icons/managed-service/tanggung-jawab-exaque.png";
+import icoTanggungJawabAnda from "../../../assets/v2027/icons/managed-service/tanggung-jawab-anda.png";
+import icoPenilaian from "../../../assets/v2027/icons/managed-service/penilaian.png";
+import icoRancangan from "../../../assets/v2027/icons/managed-service/rancangan.png";
+import icoUjiCoba from "../../../assets/v2027/icons/managed-service/uji-coba.png";
+import icoPenerapanEvaluasi from "../../../assets/v2027/icons/managed-service/penerapan-evaluasi.png";
+import icoKoneksiJaringan from "../../../assets/v2027/icons/managed-service/koneksi-jaringan.png";
+import icoPerangkatAkses from "../../../assets/v2027/icons/managed-service/perangkat-keras-dan-akses.png";
+import icoDataHosting from "../../../assets/v2027/icons/managed-service/data-hosting.png";
+import icoKesinambungan from "../../../assets/v2027/icons/managed-service/kesinambungan.png";
 
-/* V23 Maroon Line Icons */
-function IconBox({ children }) {
+/* V23 Official HD Icon */
+function IconBox({ src }) {
   return (
-    <div
+    <img
+      src={src}
+      alt=""
       aria-hidden="true"
-      className="w-11 h-11 rounded-xl bg-rose-2027/70 text-maroon inline-flex items-center justify-center mb-4 shrink-0"
-    >
-      {children}
-    </div>
+      width={48}
+      height={48}
+      loading="lazy"
+      decoding="async"
+      className="w-12 h-12 rounded-xl object-contain mb-4 shrink-0 block"
+    />
   );
 }
 
 const ICONS = {
-  server: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="3" width="18" height="8" rx="2" />
-      <rect x="3" y="13" width="18" height="8" rx="2" />
-      <path d="M7 7h.01M7 17h.01M11 7h6M11 17h6" />
-    </svg>
-  ),
-  headset: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2zm0 4v2a2 2 0 0 1-2 2h-3" />
-    </svg>
-  ),
-  users: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
-    </svg>
-  ),
-  eye: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  ),
-  cloud: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 18a5 5 0 1 1 1-10 6 6 0 0 1 11 3 4 4 0 0 1-1 7z" />
-      <path d="M9 13h6m-3-3v6" />
-    </svg>
-  ),
-  app: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M3 8h18M7 12h4m-4 4h10m3-4h-4" />
-    </svg>
-  ),
-  monitor: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="13" rx="2" />
-      <path d="M8 21h8m-4-4v4M6 11h3l2-3 3 6 2-3h2" />
-    </svg>
-  ),
-  search: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="m16 16 5 5" />
-    </svg>
-  ),
-  wrench: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 2-2-2z" />
-    </svg>
-  ),
-  refresh: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 7a9 9 0 0 0-15-2L3 7m0-5v5h5M4 17a9 9 0 0 0 15 2l2-2m0 5v-5h-5" />
-    </svg>
-  ),
-  clipboard: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="5" y="4" width="14" height="17" rx="2" />
-      <rect x="9" y="2" width="6" height="4" rx="1" />
-      <path d="M9 11h6m-6 4h6" />
-    </svg>
-  ),
-  shieldCheck: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <path d="m12 2 8 4v6c0 5-4 8-8 10-4-2-8-5-8-10V6z" />
-      <path d="m8 12 3 3 5-6" />
-    </svg>
-  ),
-  layout: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="16" rx="2" />
-      <path d="M3 9h18M9 9v11" />
-    </svg>
-  ),
-  checkCircle: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8 12 3 3 5-6" />
-    </svg>
-  ),
-  network: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="9" y="2" width="6" height="5" rx="1" />
-      <rect x="2" y="17" width="6" height="5" rx="1" />
-      <rect x="16" y="17" width="6" height="5" rx="1" />
-      <path d="M12 7v5M5 17v-5h14v5" />
-    </svg>
-  ),
-  lock: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="10" width="16" height="11" rx="2" />
-      <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3" />
-    </svg>
-  ),
-  database: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-      <ellipse cx="12" cy="5" rx="8" ry="3" />
-      <path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
-    </svg>
-  ),
+  server: icoServer,
+  headset: icoDukunganTeknis,
+  support: icoDukungan,
+  eye: icoFokus,
+  cloud: icoHosting,
+  app: icoPengelolaanAplikasi,
+  monitor: icoPantauSistem,
+  statusGangguan: icoStatusGangguan,
+  search: icoIdentifikasiGangguan,
+  wrench: icoTanganiGangguan,
+  refresh: icoPeliharaSistem,
+  clipboard: icoEvaluasi,
+  penilaian: icoPenilaian,
+  shieldCheck: icoTanggungJawabExaque,
+  users: icoTanggungJawabAnda,
+  layout: icoRancangan,
+  checkCircle: icoUjiCoba,
+  penerapan: icoPenerapanEvaluasi,
+  network: icoKoneksiJaringan,
+  lock: icoPerangkatAkses,
+  database: icoDataHosting,
+  kesinambungan: icoKesinambungan,
 };
 
 const BENEFITS = [
@@ -180,7 +125,7 @@ const SCOPES = [
     ],
   },
   {
-    icon: ICONS.headset,
+    icon: ICONS.support,
     title: "Dukungan Teknis",
     key: "dukungan",
     desc: "Dapatkan bantuan saat terjadi gangguan atau ketika diperlukan dukungan teknis.",
@@ -222,7 +167,7 @@ const PROCESS_STEPS = [
 const TRANSITION_STEPS = [
   {
     num: "01",
-    icon: ICONS.clipboard,
+    icon: ICONS.penilaian,
     title: "Penilaian kebutuhan",
     desc: "Tinjau sistem, perangkat, jumlah cabang, dan kebutuhan pelayanan.",
   },
@@ -240,7 +185,7 @@ const TRANSITION_STEPS = [
   },
   {
     num: "04",
-    icon: ICONS.refresh,
+    icon: ICONS.penerapan,
     title: "Penerapan & evaluasi",
     desc: "Terapkan secara bertahap sesuai kesiapan cabang dan anggaran.",
   },
@@ -292,7 +237,7 @@ const SECURITY_CARDS = [
     desc: "Lokasi server, kepemilikan data, hak akses, dan jangka waktu penyimpanan data disepakati bersama perusahaan.",
   },
   {
-    icon: ICONS.shieldCheck,
+    icon: ICONS.kesinambungan,
     title: "Kesinambungan layanan",
     desc: "Pencadangan data dan penanganan gangguan dilakukan sesuai cakupan layanan.",
   },
@@ -473,7 +418,7 @@ export default function SolusiManagedServices() {
             {BENEFITS.map((item) => (
               <StaggerItem key={item.title}>
                 <article className={V23_CARD_CLASS}>
-                  <IconBox>{item.icon}</IconBox>
+                  <IconBox src={item.icon} />
                   <h3 className="text-[18.5px] font-bold text-ink mb-2">
                     {item.title}
                   </h3>
@@ -510,7 +455,7 @@ export default function SolusiManagedServices() {
             {SCOPES.map((s) => (
               <StaggerItem key={s.key}>
                 <article className={`${V23_CARD_CLASS} flex flex-col`}>
-                  <IconBox>{s.icon}</IconBox>
+                  <IconBox src={s.icon} />
                   <h3 className="text-[19px] font-bold text-ink mb-2">
                     {s.title}
                   </h3>
@@ -562,7 +507,7 @@ export default function SolusiManagedServices() {
                       {step.num}
                     </span>
                   </div>
-                  <IconBox>{step.icon}</IconBox>
+                  <IconBox src={step.icon} />
                   <h3 className="text-[17.5px] font-bold text-ink mb-1.5">
                     {step.title}
                   </h3>
@@ -677,12 +622,12 @@ export default function SolusiManagedServices() {
             <StaggerGrid className="lg:col-span-5 space-y-4">
               {[
                 {
-                  icon: ICONS.monitor,
+                  icon: ICONS.statusGangguan,
                   title: "Status gangguan",
                   desc: "Ketahui gangguan yang dilaporkan dan perkembangan penanganannya.",
                 },
                 {
-                  icon: ICONS.wrench,
+                  icon: ICONS.refresh,
                   title: "Pemeliharaan sistem",
                   desc: "Ketahui kegiatan pemeliharaan yang dilakukan sesuai kesepakatan.",
                 },
@@ -694,12 +639,16 @@ export default function SolusiManagedServices() {
               ].map((f) => (
                 <StaggerItem key={f.title}>
                   <div className="p-5 rounded-2xl border border-line-2027 border-t-[3px] border-t-maroon bg-white hover:-translate-y-0.5 hover:shadow-md transition-all flex items-start gap-4">
-                    <div
+                    <img
+                      src={f.icon}
+                      alt=""
                       aria-hidden="true"
-                      className="w-10 h-10 rounded-xl bg-rose-2027/70 text-maroon inline-flex items-center justify-center shrink-0 mt-0.5"
-                    >
-                      {f.icon}
-                    </div>
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                    />
                     <div>
                       <h3 className="text-[17px] font-bold text-ink mb-1">
                         {f.title}
@@ -779,7 +728,7 @@ export default function SolusiManagedServices() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StaggerItem>
               <article className={V23_CARD_CLASS}>
-                <IconBox>{ICONS.shieldCheck}</IconBox>
+                <IconBox src={ICONS.shieldCheck} />
                 <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
                   Kesepakatan tingkat layanan (SLA)
                 </p>
@@ -796,7 +745,7 @@ export default function SolusiManagedServices() {
 
             <StaggerItem>
               <article className={V23_CARD_CLASS}>
-                <IconBox>{ICONS.users}</IconBox>
+                <IconBox src={ICONS.users} />
                 <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
                   Operasional cabang
                 </p>
@@ -838,7 +787,7 @@ export default function SolusiManagedServices() {
                     {step.num}
                   </span>
                   <div>
-                    <IconBox>{step.icon}</IconBox>
+                    <IconBox src={step.icon} />
                   </div>
                   <h3 className="text-[17.5px] font-bold text-ink mb-1.5">
                     {step.title}
@@ -923,7 +872,7 @@ export default function SolusiManagedServices() {
             {SECURITY_CARDS.map((card) => (
               <StaggerItem key={card.key || card.title}>
                 <article className={V23_CARD_CLASS}>
-                  <IconBox>{card.icon}</IconBox>
+                  <IconBox src={card.icon} />
                   <h3 className="text-[18.5px] font-bold text-ink mb-2">
                     {card.title}
                   </h3>

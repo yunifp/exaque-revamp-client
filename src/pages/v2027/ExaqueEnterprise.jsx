@@ -22,21 +22,40 @@ import journeyAfterImg from "../../assets/v2027/v23-after-visit-4star.png";
 import dashboardImg from "../../assets/v2027/v19r-ee-dashboard.webp";
 import iconAntrePintar from "../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
+import icoEeSebelum from "../../assets/v2027/icons/enterprise/sebelum-kunjungan.png";
+import icoEeSaat from "../../assets/v2027/icons/enterprise/saat-kunjungan.png";
+import icoEeSetelah from "../../assets/v2027/icons/enterprise/setelah-kunjungan.png";
+import icoEeJanjiTemu from "../../assets/v2027/icons/enterprise/management-janji-temu.png";
+import icoEeKonfirmasi from "../../assets/v2027/icons/enterprise/konfirmasi-dan-pengingat.png";
+import icoEeSumberDaya from "../../assets/v2027/icons/enterprise/perencanaan-sumber-daya.png";
+import icoEeSurvei from "../../assets/v2027/icons/enterprise/survey-umpan-balik.png";
+import icoEeHubungkan from "../../assets/v2027/icons/enterprise/hubungkan-umpan-balik-dan-kunjungan.png";
+import icoEePerbandingan from "../../assets/v2027/icons/enterprise/perbandingan-cabang.png";
+import icoEePola from "../../assets/v2027/icons/enterprise/pola-kedatangan.png";
+import icoEeAktivitas from "../../assets/v2027/icons/enterprise/aktivitas-petugas.png";
+import icoEeDistribusi from "../../assets/v2027/icons/enterprise/distribusi-waktu-tunggu.png";
+import icoEePengalaman from "../../assets/v2027/icons/enterprise/pengalaman-pelanggan.png";
+import icoEeLaporan from "../../assets/v2027/icons/enterprise/laporan-manajemen.png";
+import icoEeKeamanan from "../../assets/v2027/icons/enterprise/keamanan-sistem.png";
+import icoEeDukungan from "../../assets/v2027/icons/enterprise/dukungan-perangkat-lunak.png";
 
 const JOURNEY_STAGES = [
   {
+    icon: icoEeSebelum,
     stage: "Sebelum kunjungan",
     title: "Rencanakan kedatangan.",
     desc: "Atur janji temu dan kapasitas layanan agar kedatangan lebih terencana.",
     href: "#sebelum-kunjungan",
   },
   {
+    icon: icoEeSaat,
     stage: "Saat kunjungan",
     title: "Kelola alur pelayanan.",
     desc: "Hubungkan pendaftaran, antrean, informasi giliran, dan petugas dalam satu sistem.",
     href: "#di-cabang",
   },
   {
+    icon: icoEeSetelah,
     stage: "Setelah kunjungan",
     title: "Pahami pengalaman pelanggan.",
     desc: "Kumpulkan umpan balik dan gunakan data kunjungan untuk meninjau kualitas layanan.",
@@ -46,14 +65,17 @@ const JOURNEY_STAGES = [
 
 const BEFORE_VISIT_CAPS = [
   {
+    icon: icoEeJanjiTemu,
     title: "Manajemen janji temu",
     desc: "Pelanggan dapat memilih cabang, jenis layanan, tanggal dan waktu yang tersedia melalui halaman pemesanan. Tim cabang dapat melihat jadwal serta melakukan penyesuaian janji temu.",
   },
   {
+    icon: icoEeKonfirmasi,
     title: "Konfirmasi dan pengingat otomatis",
     desc: "Informasikan jadwal kepada pelanggan sebelum kunjungan, termasuk konfirmasi, pengingat, atau perubahan jadwal melalui kanal pesan yang diaktifkan.",
   },
   {
+    icon: icoEeSumberDaya,
     title: "Perencanaan sumber daya",
     desc: (
       <>
@@ -76,26 +98,32 @@ const METRIC_TAGS = [
 
 const ANALYSIS_CARDS = [
   {
+    icon: icoEePerbandingan,
     title: "Perbandingan cabang",
     desc: "Bandingkan volume kunjungan, tingkat layanan dan waktu tunggu untuk menemukan perbedaan kinerja.",
   },
   {
+    icon: icoEePola,
     title: "Pola kedatangan & janji temu",
     desc: "Kenali jam sibuk, tren periode, pelanggan berjadwal dan yang datang langsung.",
   },
   {
+    icon: icoEeAktivitas,
     title: "Aktivitas petugas & konter",
     desc: "Tinjau distribusi beban layanan serta waktu transaksi sebagai masukan pengaturan kapasitas.",
   },
   {
+    icon: icoEeDistribusi,
     title: "Distribusi waktu tunggu",
     desc: "Jangan hanya melihat rata-rata. Tinjau variasi waktu tunggu pelanggan dan pencapaian target pelayanan.",
   },
   {
+    icon: icoEePengalaman,
     title: "Pengalaman pelanggan",
     desc: "Analisis hasil survei bersama data kunjungan untuk meninjau kualitas pelayanan.",
   },
   {
+    icon: icoEeLaporan,
     title: "Laporan manajemen",
     desc: "Tinjau laporan periodik dan kebutuhan pelaporan khusus. Ekspor data, penjadwalan laporan dan koneksi ke alat analisis internal mengikuti kapabilitas yang disepakati.",
   },
@@ -254,6 +282,16 @@ export default function ExaqueEnterprise() {
             {JOURNEY_STAGES.map((item) => (
               <StaggerItem key={item.stage}>
                 <article className="h-full p-6 rounded-xl border border-line-2027 bg-white flex flex-col hover:border-maroon/40 hover:shadow-md transition-all">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 rounded-xl object-contain mb-4 block"
+                  />
                   <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-maroon mb-2">
                     {item.stage}
                   </p>
@@ -318,14 +356,26 @@ export default function ExaqueEnterprise() {
                 {BEFORE_VISIT_CAPS.map((cap) => (
                   <article
                     key={cap.title}
-                    className="p-5 rounded-xl bg-white border border-line-2027"
+                    className="p-5 rounded-xl bg-white border border-line-2027 flex items-start gap-4"
                   >
-                    <h3 className="text-[17px] font-bold text-ink mb-1.5">
-                      {cap.title}
-                    </h3>
-                    <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
-                      {cap.desc}
-                    </p>
+                    <img
+                      src={cap.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                    />
+                    <div>
+                      <h3 className="text-[17px] font-bold text-ink mb-1.5">
+                        {cap.title}
+                      </h3>
+                      <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
+                        {cap.desc}
+                      </p>
+                    </div>
                   </article>
                 ))}
               </div>
@@ -544,25 +594,49 @@ export default function ExaqueEnterprise() {
               </p>
 
               <div className="space-y-5">
-                <article className="p-5 rounded-xl bg-white border border-line-2027">
-                  <h3 className="text-[17px] font-bold text-ink mb-1.5">
-                    Survei umpan balik pelanggan
-                  </h3>
-                  <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
-                    Undangan survei akan dikirimkan melalui email/WhatsApp/SMS
-                    setelah pelayanan.
-                  </p>
+                <article className="p-5 rounded-xl bg-white border border-line-2027 flex items-start gap-4">
+                  <img
+                    src={icoEeSurvei}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                  />
+                  <div>
+                    <h3 className="text-[17px] font-bold text-ink mb-1.5">
+                      Survei umpan balik pelanggan
+                    </h3>
+                    <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
+                      Undangan survei akan dikirimkan melalui email/WhatsApp/SMS
+                      setelah pelayanan.
+                    </p>
+                  </div>
                 </article>
-                <article className="p-5 rounded-xl bg-white border border-line-2027">
-                  <h3 className="text-[17px] font-bold text-ink mb-1.5">
-                    Hubungkan umpan balik dengan kunjungan
-                  </h3>
-                  <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
-                    Tinjau hasil berdasarkan cabang, layanan, dan periode. Bila
-                    data tersedia dan dikonfigurasi, hubungkan penilaian
-                    pelanggan dengan data antrean untuk menentukan area
-                    perbaikan.
-                  </p>
+                <article className="p-5 rounded-xl bg-white border border-line-2027 flex items-start gap-4">
+                  <img
+                    src={icoEeHubungkan}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                  />
+                  <div>
+                    <h3 className="text-[17px] font-bold text-ink mb-1.5">
+                      Hubungkan umpan balik dengan kunjungan
+                    </h3>
+                    <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
+                      Tinjau hasil berdasarkan cabang, layanan, dan periode.
+                      Bila data tersedia dan dikonfigurasi, hubungkan penilaian
+                      pelanggan dengan data antrean untuk menentukan area
+                      perbaikan.
+                    </p>
+                  </div>
                 </article>
               </div>
             </Reveal>
@@ -625,6 +699,16 @@ export default function ExaqueEnterprise() {
             {ANALYSIS_CARDS.map((card) => (
               <StaggerItem key={card.title}>
                 <article className="group h-full p-5 rounded-xl border border-line-2027 bg-soft-2027 hover:bg-maroon hover:border-maroon transition-colors duration-200">
+                  <img
+                    src={card.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 rounded-xl object-contain mb-3.5 block"
+                  />
                   <h3 className="text-[17px] font-bold text-ink group-hover:text-white mb-1.5 transition-colors">
                     {card.title}
                   </h3>
@@ -669,6 +753,16 @@ export default function ExaqueEnterprise() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+                <img
+                  src={icoEeKeamanan}
+                  alt=""
+                  aria-hidden="true"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 rounded-xl object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2">
                   Keamanan sistem
                 </h3>
@@ -694,6 +788,16 @@ export default function ExaqueEnterprise() {
 
             <StaggerItem>
               <article className="h-full p-7 rounded-xl border border-line-2027 bg-white flex flex-col">
+                <img
+                  src={icoEeDukungan}
+                  alt=""
+                  aria-hidden="true"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-12 h-12 rounded-xl object-contain mb-4 block"
+                />
                 <h3 className="text-[20px] font-bold text-ink mb-2">
                   Dukungan perangkat lunak &amp; <em>Managed Service</em>
                 </h3>

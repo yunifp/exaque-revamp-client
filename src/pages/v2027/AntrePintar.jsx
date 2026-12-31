@@ -23,6 +23,15 @@ import reportPolaWaktuImg from "../../assets/v2027/v19u-report-pola-waktu.webp";
 import reportAktivitasStafImg from "../../assets/v2027/v19u-report-aktivitas-staf.webp";
 import iconEnterprise from "../../assets/v2027/v17b-index-6.png";
 import iconMeasured from "../../assets/v2027/v17b-index-3.png";
+import icoApServer from "../../assets/v2027/icons/antrepintar/server.png";
+import icoApPeriode from "../../assets/v2027/icons/antrepintar/periode.png";
+import icoApKapasitas from "../../assets/v2027/icons/antrepintar/kapasitas.png";
+import icoApDipantau from "../../assets/v2027/icons/antrepintar/dipantau.png";
+import icoApAmbilNomor from "../../assets/v2027/icons/antrepintar/ambil-nomor.png";
+import icoApRuangTunggu from "../../assets/v2027/icons/antrepintar/ruang-tunggu.png";
+import icoApPelayanan from "../../assets/v2027/icons/antrepintar/palayanan.png";
+import icoApSupervisor from "../../assets/v2027/icons/antrepintar/supervisor.png";
+import icoApEvaluasi from "../../assets/v2027/icons/antrepintar/evaluasi.png";
 
 const HOW_IT_WORKS = [
   {
@@ -431,6 +440,7 @@ export default function AntrePintar() {
                 <ul className="space-y-4">
                   {[
                     {
+                      icon: icoApServer,
                       t: (
                         <>
                           Tanpa <em>server</em> sendiri
@@ -444,28 +454,43 @@ export default function AntrePintar() {
                       ),
                     },
                     {
+                      icon: icoApPeriode,
                       t: "Periode berlangganan fleksibel",
                       d: "Pilih periode berlangganan 3, 6, atau 12 bulan sesuai kebutuhan Anda.",
                     },
                     {
+                      icon: icoApKapasitas,
                       t: "Kapasitas sesuai kebutuhan",
                       d: "Mulai dari skala yang Anda perlukan hari ini. Tingkatkan paket ketika kebutuhan pelayanan berkembang.",
                     },
                     {
+                      icon: icoApDipantau,
                       t: "Sistem dipantau oleh Exaque",
                       d: "Pemantauan dilakukan secara berkelanjutan. Waktu respons dan penanganan gangguan mengikuti kesepakatan tingkat layanan (SLA) dalam perjanjian.",
                     },
                   ].map((item, idx) => (
                     <li
                       key={idx}
-                      className="p-3.5 rounded-lg bg-soft-2027 border border-line-2027"
+                      className="p-3.5 rounded-lg bg-soft-2027 border border-line-2027 flex items-start gap-3.5"
                     >
-                      <strong className="block text-[14.5px] font-bold text-ink mb-0.5">
-                        {item.t}
-                      </strong>
-                      <span className="text-[13.5px] text-ink-secondary leading-[1.55]">
-                        {item.d}
-                      </span>
+                      <img
+                        src={item.icon}
+                        alt=""
+                        aria-hidden="true"
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-10 h-10 rounded-lg object-contain shrink-0 mt-0.5"
+                      />
+                      <div>
+                        <strong className="block text-[14.5px] font-bold text-ink mb-0.5">
+                          {item.t}
+                        </strong>
+                        <span className="text-[13.5px] text-ink-secondary leading-[1.55]">
+                          {item.d}
+                        </span>
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -544,12 +569,14 @@ export default function AntrePintar() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
                 {[
                   {
+                    icon: icoApAmbilNomor,
                     role: "Pelanggan",
                     title: "Ambil nomor antrean",
                     desc: "Tiket virtual dari ponsel atau tiket kertas menggunakan perangkat dengan spesifikasi yang direkomendasikan Exaque.",
                     app: "Pintar Mobile untuk tiket virtual",
                   },
                   {
+                    icon: icoApRuangTunggu,
                     role: "Ruang tunggu",
                     title: "Ketahui giliran",
                     desc: "Layar TV menampilkan nomor dan konter tujuan, disertai panggilan suara.",
@@ -560,6 +587,7 @@ export default function AntrePintar() {
                     ),
                   },
                   {
+                    icon: icoApPelayanan,
                     role: "Petugas konter",
                     title: "Panggil dan layani",
                     desc: (
@@ -575,6 +603,16 @@ export default function AntrePintar() {
                     key={step.role}
                     className="p-5 rounded-xl bg-soft-2027 border border-line-2027 flex flex-col"
                   >
+                    <img
+                      src={step.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain mb-3"
+                    />
                     <span className="text-[11.5px] font-bold uppercase tracking-wider text-maroon mb-1">
                       {step.role}
                     </span>
@@ -592,33 +630,57 @@ export default function AntrePintar() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-5 rounded-xl bg-soft-2027 border border-line-2027">
-                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-maroon block mb-1">
-                    <em>Supervisor</em> cabang
-                  </span>
-                  <strong className="block text-[16px] font-bold text-ink mb-1">
-                    Pantau aktivitas antrean
-                  </strong>
-                  <p className="text-[13.5px] text-ink-secondary leading-[1.58] mb-2">
-                    Lihat kondisi antrean dan aktivitas pelayanan untuk
-                    mengetahui hal yang perlu diperhatikan.
-                  </p>
-                  <small className="text-[12px] font-semibold text-ink">
-                    Pintar Panel
-                  </small>
+                <div className="p-5 rounded-xl bg-soft-2027 border border-line-2027 flex items-start gap-4">
+                  <img
+                    src={icoApSupervisor}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 rounded-xl object-contain shrink-0"
+                  />
+                  <div>
+                    <span className="text-[11.5px] font-bold uppercase tracking-wider text-maroon block mb-1">
+                      <em>Supervisor</em> cabang
+                    </span>
+                    <strong className="block text-[16px] font-bold text-ink mb-1">
+                      Pantau aktivitas antrean
+                    </strong>
+                    <p className="text-[13.5px] text-ink-secondary leading-[1.58] mb-2">
+                      Lihat kondisi antrean dan aktivitas pelayanan untuk
+                      mengetahui hal yang perlu diperhatikan.
+                    </p>
+                    <small className="text-[12px] font-semibold text-ink">
+                      Pintar Panel
+                    </small>
+                  </div>
                 </div>
 
-                <div className="p-5 rounded-xl bg-soft-2027 border border-line-2027 flex flex-col">
-                  <span className="text-[11.5px] font-bold uppercase tracking-wider text-maroon block mb-1">
-                    Evaluasi berkala
-                  </span>
-                  <strong className="block text-[16px] font-bold text-ink mb-1">
-                    Tinjau hasil pelayanan
-                  </strong>
-                  <p className="text-[13.5px] text-ink-secondary leading-[1.58]">
-                    Tiga laporan standar (format xlsx) akan dikirimkan melalui
-                    email secara berkala.
-                  </p>
+                <div className="p-5 rounded-xl bg-soft-2027 border border-line-2027 flex items-start gap-4">
+                  <img
+                    src={icoApEvaluasi}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-11 h-11 rounded-xl object-contain shrink-0"
+                  />
+                  <div className="flex flex-col">
+                    <span className="text-[11.5px] font-bold uppercase tracking-wider text-maroon block mb-1">
+                      Evaluasi berkala
+                    </span>
+                    <strong className="block text-[16px] font-bold text-ink mb-1">
+                      Tinjau hasil pelayanan
+                    </strong>
+                    <p className="text-[13.5px] text-ink-secondary leading-[1.58]">
+                      Tiga laporan standar (format xlsx) akan dikirimkan melalui
+                      email secara berkala.
+                    </p>
+                  </div>
                 </div>
               </div>
             </article>

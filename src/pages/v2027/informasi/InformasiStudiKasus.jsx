@@ -13,17 +13,30 @@ import indosatHeroImg from "../../../assets/v2027/v17b-studi-kasus-1.webp";
 import qrImg from "../../../assets/v2027/v23-studi-kasus-step1.png";
 import apTiketImg from "../../../assets/v2027/v19u-flow-menunggu.webp";
 import apDilayaniImg from "../../../assets/v2027/v19u-flow-dilayani.webp";
+import icoSkKios from "../../../assets/v2027/icons/studi-kasus/pengadaan-dan-pemeliharaan-kios.png";
+import icoSkKertas from "../../../assets/v2027/icons/studi-kasus/stok-kertas.png";
+import icoSkGangguan from "../../../assets/v2027/icons/studi-kasus/gangguan.png";
+import icoSkLokasiBaru from "../../../assets/v2027/icons/studi-kasus/lokasi-baru.png";
+import icoSkPemeliharaan from "../../../assets/v2027/icons/studi-kasus/pemeliharaan-aplikasi.png";
+import icoSkPenanganan from "../../../assets/v2027/icons/studi-kasus/penanganan-gangguan.png";
+import icoSkArah from "../../../assets/v2027/icons/studi-kasus/arah-pengembangan.png";
+import icoSkPonsel from "../../../assets/v2027/icons/studi-kasus/mulai-dari-ponsel.png";
+import icoSkData from "../../../assets/v2027/icons/studi-kasus/data-layanan-terpusat.png";
+import icoSkKeandalan from "../../../assets/v2027/icons/studi-kasus/keandalan.png";
 
 const CHALLENGES = [
   {
+    icon: icoSkKios,
     title: "Pengadaan dan pemeliharaan kios",
     desc: "Ratusan perangkat harus dibeli, dikirim, dipasang, dirawat, dan diperbaiki ketika rusak.",
   },
   {
+    icon: icoSkKertas,
     title: "Ketersediaan kertas tiket",
     desc: "Setiap gerai harus menjaga stok rol kertas, sementara distribusi ke ratusan lokasi menimbulkan biaya dan pekerjaan rutin.",
   },
   {
+    icon: icoSkGangguan,
     title: "Gangguan pada alur pelayanan",
     desc: "Saat kios rusak atau kehabisan kertas, gerai kembali ke antrean manual. Urutan layanan menjadi tidak jelas dan data kunjungan hari itu terputus.",
   },
@@ -52,14 +65,17 @@ const MOBILE_TICKET_FLOW = [
 
 const OPERATIONS_CARDS = [
   {
+    icon: icoSkLokasiBaru,
     title: "Penerapan lokasi baru",
     desc: "Mendukung implementasi dan perubahan konfigurasi saat gerai dibuka, ditutup, atau kebutuhan layanan berubah.",
   },
   {
+    icon: icoSkPemeliharaan,
     title: "Pemeliharaan aplikasi",
     desc: "Menjaga aplikasi dan integrasi yang diperlukan, termasuk tindak lanjut atas temuan keamanan.",
   },
   {
+    icon: icoSkPenanganan,
     title: "Penanganan gangguan",
     desc: (
       <>
@@ -97,14 +113,17 @@ const CASE_METRICS = [
 
 const KEY_LESSONS = [
   {
+    icon: icoSkPonsel,
     title: "Mulai dari ponsel pelanggan",
     desc: "Kurangi ketergantungan pada kios fisik untuk pengambilan nomor.",
   },
   {
+    icon: icoSkData,
     title: "Data layanan terpusat",
     desc: "Pencatatan kunjungan dan pelayanan yang konsisten mendukung pengelolaan jaringan.",
   },
   {
+    icon: icoSkKeandalan,
     title: "Keandalan sistem",
     desc: "Evaluasi keandalan antrean ponsel, pemeliharaan, dan dukungan operasional secara menyeluruh.",
   },
@@ -229,13 +248,28 @@ export default function InformasiStudiKasus() {
                 </h3>
                 <div className="space-y-5 divide-y divide-line-2027">
                   {CHALLENGES.map((c, idx) => (
-                    <div key={c.title} className={idx > 0 ? "pt-4" : ""}>
-                      <h4 className="text-[16px] font-bold text-ink mb-1">
-                        {c.title}
-                      </h4>
-                      <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
-                        {c.desc}
-                      </p>
+                    <div
+                      key={c.title}
+                      className={`${idx > 0 ? "pt-4" : ""} flex items-start gap-4`}
+                    >
+                      <img
+                        src={c.icon}
+                        alt=""
+                        aria-hidden="true"
+                        width={44}
+                        height={44}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                      />
+                      <div>
+                        <h4 className="text-[16px] font-bold text-ink mb-1">
+                          {c.title}
+                        </h4>
+                        <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
+                          {c.desc}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -317,7 +351,17 @@ export default function InformasiStudiKasus() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-7">
             {OPERATIONS_CARDS.map((card) => (
               <StaggerItem key={card.title}>
-                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white">
+                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                  <img
+                    src={card.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 rounded-xl object-contain mb-4 block"
+                  />
                   <h3 className="text-[18px] font-bold text-ink mb-2">
                     {card.title}
                   </h3>
@@ -329,17 +373,29 @@ export default function InformasiStudiKasus() {
             ))}
           </StaggerGrid>
 
-          <div className="p-5 md:p-6 rounded-xl bg-white border border-line-2027">
-            <strong className="block text-[15.5px] font-bold text-ink mb-1.5">
-              Arah pengembangan dukungan
-            </strong>
-            <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
-              Materi November 2026 menyebut rencana untuk berkembang dari
-              penanganan insiden dan pemeliharaan menuju pengelolaan yang lebih
-              proaktif melalui pemantauan, deteksi dini, dan analisis
-              operasional. Ini merupakan rencana, bukan klaim bahwa seluruh
-              kemampuan tersebut sudah berjalan.
-            </p>
+          <div className="p-5 md:p-6 rounded-xl bg-white border border-line-2027 flex items-start gap-4">
+            <img
+              src={icoSkArah}
+              alt=""
+              aria-hidden="true"
+              width={44}
+              height={44}
+              loading="lazy"
+              decoding="async"
+              className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+            />
+            <div>
+              <strong className="block text-[15.5px] font-bold text-ink mb-1.5">
+                Arah pengembangan dukungan
+              </strong>
+              <p className="text-[14.5px] text-ink-secondary leading-[1.65]">
+                Materi November 2026 menyebut rencana untuk berkembang dari
+                penanganan insiden dan pemeliharaan menuju pengelolaan yang
+                lebih proaktif melalui pemantauan, deteksi dini, dan analisis
+                operasional. Ini merupakan rencana, bukan klaim bahwa seluruh
+                kemampuan tersebut sudah berjalan.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -457,13 +513,25 @@ export default function InformasiStudiKasus() {
             <StaggerGrid className="lg:col-span-7 space-y-4">
               {KEY_LESSONS.map((item) => (
                 <StaggerItem key={item.title}>
-                  <div className="p-5 rounded-xl border border-line-2027 bg-white">
-                    <h3 className="text-[17.5px] font-bold text-ink mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
-                      {item.desc}
-                    </p>
+                  <div className="p-5 rounded-xl border border-line-2027 bg-white flex items-start gap-4 hover:border-maroon/40 transition-colors">
+                    <img
+                      src={item.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain shrink-0 mt-0.5"
+                    />
+                    <div>
+                      <h3 className="text-[17.5px] font-bold text-ink mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="text-[14.5px] text-ink-secondary leading-[1.62]">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
                 </StaggerItem>
               ))}

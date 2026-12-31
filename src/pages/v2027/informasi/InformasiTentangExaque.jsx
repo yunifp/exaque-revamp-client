@@ -15,6 +15,13 @@ import podcastVideo from "../../../assets/v2027/podcast.mp4";
 import iconConnected from "../../../assets/v2027/v17b-index-2.png";
 import iconMeasured from "../../../assets/v2027/v17b-index-3.png";
 import iconManaged from "../../../assets/v2027/v17b-index-4.png";
+import icoPengalaman from "../../../assets/v2027/icons/tentang-exaque/pengalaman.png";
+import icoSolusi from "../../../assets/v2027/icons/tentang-exaque/solusi.png";
+import icoKesinambungan from "../../../assets/v2027/icons/tentang-exaque/kesinambungan-1.png";
+import icoKomitmen from "../../../assets/v2027/icons/tentang-exaque/komitmen.png";
+import icoIntegritas from "../../../assets/v2027/icons/tentang-exaque/integritas.png";
+import icoKeahlian from "../../../assets/v2027/icons/tentang-exaque/keahlian.png";
+import icoTimKerja from "../../../assets/v2027/icons/tentang-exaque/tim-kerja.png";
 
 const MILESTONES = [
   {
@@ -33,14 +40,17 @@ const MILESTONES = [
 
 const WHY_EXAQUE = [
   {
+    icon: icoPengalaman,
     title: "Pengalaman menghadapi kebutuhan nyata.",
     desc: "Pengalaman di berbagai lingkungan cabang membantu kami memahami perbedaan alur, karakter pelanggan, kebijakan organisasi dan kebutuhan petugas pelayanan.",
   },
   {
+    icon: icoSolusi,
     title: "Solusi sesuai kebutuhan.",
     desc: "Dari sistem antrean praktis hingga manajemen perjalanan pelanggan lintas cabang, kami membantu memilih cakupan teknologi berdasarkan tujuan operasional, bukan sekadar kelengkapan fitur.",
   },
   {
+    icon: icoKesinambungan,
     title: "Kesinambungan setelah implementasi.",
     desc: (
       <>
@@ -78,18 +88,22 @@ const PILLARS = [
 
 const VALUES = [
   {
+    icon: icoKomitmen,
     title: "Komitmen",
     desc: "Menjaga tanggung jawab terhadap kebutuhan dan kesinambungan layanan pelanggan sesuai kesepakatan.",
   },
   {
+    icon: icoIntegritas,
     title: "Integritas",
     desc: "Menyampaikan kondisi, kemampuan dan batasan solusi secara terbuka, serta menjaga kepercayaan dalam setiap hubungan kerja.",
   },
   {
+    icon: icoKeahlian,
     title: "Keahlian",
     desc: "Menggunakan pengalaman teknis dan pemahaman proses pelayanan untuk merancang solusi yang tepat guna.",
   },
   {
+    icon: icoTimKerja,
     title: "Tim Kerja",
     desc: "Mengutamakan koordinasi antara tim Exaque dan tim pelanggan agar penerapan serta pengelolaan sistem berjalan terarah.",
   },
@@ -259,7 +273,17 @@ export default function InformasiTentangExaque() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {WHY_EXAQUE.map((item) => (
               <StaggerItem key={item.title}>
-                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white">
+                <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-12 h-12 rounded-xl object-contain mb-4 block"
+                  />
                   <h3 className="text-[18.5px] font-bold text-ink mb-2.5">
                     {item.title}
                   </h3>
@@ -352,7 +376,17 @@ export default function InformasiTentangExaque() {
             <StaggerGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {VALUES.map((val) => (
                 <StaggerItem key={val.title}>
-                  <article className="h-full p-6 rounded-xl border border-line-2027 bg-white">
+                  <article className="h-full p-6 rounded-xl border border-line-2027 bg-white hover:border-maroon/40 hover:shadow-md transition-all">
+                    <img
+                      src={val.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-11 h-11 rounded-xl object-contain mb-3.5 block"
+                    />
                     <h3 className="text-[18px] font-bold text-ink mb-2">
                       {val.title}
                     </h3>
