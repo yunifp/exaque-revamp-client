@@ -42,11 +42,15 @@ const CLIENT_LOGOS = [
   { src: logoIndosat, alt: "Indosat Ooredoo Hutchison" },
   { src: logoBcaFinance, alt: "BCA Finance" },
   { src: logoAxaMandiri, alt: "AXA Mandiri" },
-  { src: logoAxaFinancial, alt: "AXA Financial Indonesia" },
   { src: logoManulife, alt: "Manulife" },
+  { src: logoIkea, alt: "IKEA" },
   { src: logoPrudential, alt: "Prudential" },
   { src: logoVipMoneyChanger, alt: "VIP Money Changer" },
-  { src: logoIkea, alt: "IKEA" },
+  {
+    src: logoAxaFinancial,
+    alt: "AXA Financial Indonesia",
+    sizeClass: "h-12 sm:h-13 lg:h-14",
+  },
   { src: logoScbi, alt: "Standard Chartered Bank Indonesia" },
 ];
 
@@ -273,7 +277,7 @@ export default function Home2027() {
                     src={logo.src}
                     alt={dupIdx === 0 ? logo.alt : ""}
                     loading="lazy"
-                    className="h-9 sm:h-10 lg:h-11 w-auto max-w-[155px] object-contain shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
+                    className={`${logo.sizeClass || "h-9 sm:h-10 lg:h-11"} w-auto max-w-[155px] object-contain shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200`}
                   />
                 ))}
               </div>
