@@ -576,7 +576,7 @@ export default function SolusiManagedServices() {
 
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 rounded-xl overflow-hidden border border-line-2027 bg-soft-2027 aspect-video">
+              <div className="lg:col-span-6 rounded-xl overflow-hidden border border-line-2027 bg-soft-2027 aspect-[4/3]">
                 <img
                   src={managedSupportImg}
                   alt="Ilustrasi koordinasi tim dukungan teknis dan penanggung jawab perusahaan"
