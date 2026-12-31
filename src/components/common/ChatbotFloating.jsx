@@ -58,8 +58,8 @@ const ChatbotFloating = () => {
         ? "Halo! Saya CORA, AI Assistant Exaque. Ingin tahu lebih lanjut tentang Exaque Managed Service atau jadwalkan assessment cabang?"
         : "Halo! Saya CORA, AI Assistant Exaque. Mau mulai dari mana?",
       options: isManagedServicePage
-        ? ["Tentang Managed Service", "Jadwalkan Assessment Cabang", "Lihat solusi lainnya"]
-        : ["Lihat solusi kami", "Exaque Managed Service", "Studi kasus sektor saya", "Jadwalkan demo"]
+        ? ["Tentang Managed Service", "Jadwalkan Assessment Cabang", "Sistem antrian AntrePintar®", "Sistem antrian Exaque Enterprise"]
+        : ["Sistem antrian AntrePintar®", "Sistem antrian Exaque Enterprise", "Studi kasus operator telekomunikasi"]
     },
   ];
 
@@ -125,22 +125,31 @@ const ChatbotFloating = () => {
             options: ["AntrePintar®", "Exaque Enterprise", "Exaque Managed Service", "Jadwalkan demo"]
           }]);
         }, 500);
-      } else if (option === "AntrePintar®") {
-        setLeadData(prev => ({ ...prev, niat: "AntrePintar®" }));
+      } else if (option === "Sistem antrian AntrePintar®" || option === "AntrePintar®") {
+        setLeadData(prev => ({ ...prev, niat: "Sistem antrian AntrePintar®" }));
         setTimeout(() => {
           setMessages(prev => [...prev, {
             role: "model",
             text: "**AntrePintar®** adalah sistem manajemen antrean praktis untuk 1–10 konter (paket Kecil 1–4, Medium 5–7, Besar 8–10 konter).\n\n• Mendukung tiket virtual (QR) maupun tiket kertas dengan perangkat fleksibel.\n• Dilengkapi **Exaque Hub** agar operasional cabang tetap berjalan lokal hingga 24 jam saat internet terputus.\n• Tiga laporan operasional standar (format `.xlsx`) dikirim berkala melalui email.\n• Tersedia dalam skema **Managed Service** (direkomendasikan) maupun **stand-alone (beli putus)**.\n\nIngin menjadwalkan sesi demo AntrePintar® bersama tim Exaque?",
-            options: ["Jadwalkan demo", "Exaque Enterprise", "Exaque Managed Service"]
+            options: ["Jadwalkan demo", "Sistem antrian Exaque Enterprise", "Studi kasus operator telekomunikasi"]
           }]);
         }, 500);
-      } else if (option === "Exaque Enterprise") {
-        setLeadData(prev => ({ ...prev, niat: "Exaque Enterprise" }));
+      } else if (option === "Sistem antrian Exaque Enterprise" || option === "Exaque Enterprise") {
+        setLeadData(prev => ({ ...prev, niat: "Sistem antrian Exaque Enterprise" }));
         setTimeout(() => {
           setMessages(prev => [...prev, {
             role: "model",
             text: "**Exaque Enterprise** dirancang untuk jaringan cabang yang lebih kompleks, menghubungkan seluruh perjalanan pelanggan:\n\n• **Sebelum kunjungan**: Manajemen janji temu, perencanaan sumber daya, dan pesan otomatis.\n• **Saat kunjungan**: Tiket ponsel, pendaftaran mandiri, *media display*, panggilan suara, dan pengelolaan konter.\n• **Setelah kunjungan & Analitik**: Survei umpan balik pelanggan dan dasbor **Branch Performance** antarcabang.\n• Tersedia melalui skema **Managed Service**.\n\nIngin melihat demonstrasi Exaque Enterprise bersama tim kami?",
-            options: ["Jadwalkan demo", "AntrePintar®", "Exaque Managed Service"]
+            options: ["Jadwalkan demo", "Sistem antrian AntrePintar®", "Studi kasus operator telekomunikasi"]
+          }]);
+        }, 500);
+      } else if (option === "Studi kasus operator telekomunikasi") {
+        setLeadData(prev => ({ ...prev, niat: "Studi kasus operator telekomunikasi", sektor: "Telekomunikasi" }));
+        setTimeout(() => {
+          setMessages(prev => [...prev, {
+            role: "model",
+            text: "**Studi Kasus Operator Telekomunikasi — Indosat Ooredoo Hutchison**\n\nExaque menerapkan **Mobile Ticket** yang terintegrasi dengan **Orchestra** di seluruh jaringan gerai nasional Indosat melalui layanan **Managed Service**.\n\n• Pelanggan mengambil nomor antrean via ponsel, memantau sisa giliran secara langsung, dan dilayani di konter sesuai urutan.\n• Menjaga keandalan operasional di ratusan gerai nasional selama lebih dari 3 tahun tanpa insiden pada sistem tiket ponsel.\n• Pemantauan harian dan dukungan teknis penuh oleh tim Exaque sesuai SLA.\n\nAnda juga dapat membaca detail lengkapnya di halaman **Studi Kasus** kami, atau langsung jadwalkan sesi demo bersama tim Exaque.",
+            options: ["Jadwalkan demo", "Sistem antrian AntrePintar®", "Sistem antrian Exaque Enterprise"]
           }]);
         }, 500);
       } else if (option === "Exaque Managed Service" || option === "Tentang Managed Service") {
