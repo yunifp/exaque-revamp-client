@@ -10,7 +10,7 @@ import {
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
 import managedHeroImg from "../../../assets/v2027/v23-hero-managed-service.png";
-import managedSupportImg from "../../../assets/v2027/managed-support-v9.webp";
+import managedSupportImg from "../../../assets/v2027/v23-managed-support.jpg";
 import indosatLogo from "../../../assets/v2027/indosat.png";
 import iconAntrePintar from "../../../assets/v2027/v17b-index-5.png";
 import iconEnterprise from "../../../assets/v2027/v17b-index-6.png";
@@ -576,7 +576,7 @@ export default function SolusiManagedServices() {
 
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 rounded-xl overflow-hidden border border-line-2027 bg-soft-2027 aspect-[16/10]">
+              <div className="lg:col-span-6 rounded-xl overflow-hidden border border-line-2027 bg-soft-2027 aspect-video">
                 <img
                   src={managedSupportImg}
                   alt="Ilustrasi koordinasi tim dukungan teknis dan penanggung jawab perusahaan"
