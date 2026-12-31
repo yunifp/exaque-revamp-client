@@ -353,8 +353,8 @@ export default function Home2027() {
               Dua produk. Kebutuhan yang berbeda.
             </h2>
             <p className="mt-4 text-[16px] lg:text-[17px] leading-[1.8] text-ink-secondary">
-              Mulai sesuai kebutuhan cabang, dari pengelolaan antrean hingga
-              manajemen perjalanan pelanggan.
+              Pilih sistem antrean praktis atau solusi manajemen perjalanan
+              pelanggan yang lebih komprehensif, sesuai kebutuhan bisnis Anda.
             </p>
           </Reveal>
 
