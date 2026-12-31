@@ -30,7 +30,9 @@ const ChatbotFloating = () => {
   const [isCompact, setIsCompact] = useState(() => {
     if (typeof window === "undefined") return false;
     try {
-      return window.localStorage.getItem("cora_compact_mode") === "1";
+      // Bersihkan key lama dari localStorage agar tidak terkunci permanen
+      window.localStorage.removeItem("cora_compact_mode");
+      return window.sessionStorage.getItem("cora_compact_mode") === "1";
     } catch {
       return false;
     }
@@ -39,7 +41,11 @@ const ChatbotFloating = () => {
   const handleSetCompact = (val) => {
     setIsCompact(val);
     try {
-      window.localStorage.setItem("cora_compact_mode", val ? "1" : "0");
+      if (val) {
+        window.sessionStorage.setItem("cora_compact_mode", "1");
+      } else {
+        window.sessionStorage.removeItem("cora_compact_mode");
+      }
     } catch {
       // ignore storage errors
     }
@@ -253,8 +259,29 @@ const ChatbotFloating = () => {
       {/* Floating Launcher */}
       {!isOpen && isVisible && (
         isCompact ? (
-          /* Mode Ringkas: Floating Pill Button Kecil "Tanya CORA" */
+          /* Mode Ringkas: Floating Pill Button Kecil "Tanya CORA" + Tombol Kembalikan Ilustrasi */
           <div className="fixed bottom-5 right-5 z-50 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleSetCompact(false)}
+              aria-label="Tampilkan ilustrasi CORA"
+              title="Tampilkan ilustrasi CORA"
+              className="w-8 h-8 rounded-full bg-white/95 hover:bg-rose-50 text-maroon border border-line-2027 shadow-md flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m18 15-6-6-6 6" />
+              </svg>
+            </button>
             <button
               type="button"
               onClick={toggleChat}
