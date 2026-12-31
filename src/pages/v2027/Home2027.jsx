@@ -14,8 +14,12 @@ import heroImg from "../../assets/v2027/v17b-index-1.webp";
 import logoIndosat from "../../assets/v2027/indosat.png";
 import logoBcaFinance from "../../assets/v2027/bcaf.png";
 import logoAxaMandiri from "../../assets/v2027/axa.png";
+import logoAxaFinancial from "../../assets/Logo/AXA_Logo.png";
 import logoManulife from "../../assets/v2027/manulife.png";
 import logoPrudential from "../../assets/v2027/prudential.png";
+import logoVipMoneyChanger from "../../assets/Logo/VIP_Money_Changer_logo.png";
+import logoIkea from "../../assets/Logo/ikea-logo.png";
+import logoScbi from "../../assets/Logo/Standard_Chartered_(2021).png";
 import iconConnected from "../../assets/v2027/v17b-index-2.png";
 import iconMeasured from "../../assets/v2027/v17b-index-3.png";
 import iconManaged from "../../assets/v2027/v17b-index-4.png";
@@ -38,8 +42,12 @@ const CLIENT_LOGOS = [
   { src: logoIndosat, alt: "Indosat Ooredoo Hutchison" },
   { src: logoBcaFinance, alt: "BCA Finance" },
   { src: logoAxaMandiri, alt: "AXA Mandiri" },
+  { src: logoAxaFinancial, alt: "AXA Financial Indonesia" },
   { src: logoManulife, alt: "Manulife" },
   { src: logoPrudential, alt: "Prudential" },
+  { src: logoVipMoneyChanger, alt: "VIP Money Changer" },
+  { src: logoIkea, alt: "IKEA" },
+  { src: logoScbi, alt: "Standard Chartered Bank Indonesia" },
 ];
 
 const PILLARS = [

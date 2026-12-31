@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import LogoRed from "../../assets/v2027/logo.png";
 import AnimatedLogo10th from "../common/AnimatedLogo10th";
 import { useDemoModal } from "./DemoModalContext";
@@ -81,12 +81,16 @@ const NAV_GROUPS = [
 
 export default function Navbar2027() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { openDemoModal } = useDemoModal();
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchText, setSearchText] = useState("");
   const [showAnniversary, setShowAnniversary] = useState(true);
   const headerRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     if (Date.now() >= ANNIVERSARY_END) {
@@ -98,19 +102,37 @@ export default function Navbar2027() {
     setOpenMenu(null);
     setMobileOpen(false);
     setMobileGroup(null);
+    setSearchOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (searchOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 50);
+    }
+  }, [searchOpen]);
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const q = searchText.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    setMobileOpen(false);
+    navigate(`/pencarian?q=${encodeURIComponent(q)}`);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setOpenMenu(null);
         setMobileOpen(false);
+        setSearchOpen(false);
       }
     };
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         setOpenMenu(null);
         setMobileOpen(false);
+        setSearchOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -256,6 +278,37 @@ export default function Navbar2027() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
+          {/* Search Trigger Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen((prev) => !prev);
+              setOpenMenu(null);
+            }}
+            aria-expanded={searchOpen}
+            aria-label="Cari di website Exaque"
+            title="Cari artikel, penulis, produk, atau solusi"
+            className={`inline-flex items-center justify-center w-10 h-10 rounded-[6px] border transition-colors cursor-pointer ${
+              searchOpen
+                ? "bg-rose-2027 border-maroon/40 text-maroon"
+                : "bg-white border-line-2027 text-ink hover:border-maroon hover:text-maroon"
+            }`}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-4 h-4"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+
           <button
             type="button"
             onClick={() => openDemoModal()}
@@ -277,6 +330,45 @@ export default function Navbar2027() {
           </button>
         </div>
       </div>
+
+      {/* Expandable Search Bar */}
+      {searchOpen && (
+        <div className="border-t border-line-2027 bg-soft-2027/95 backdrop-blur">
+          <div className="max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-14 py-3.5">
+            <form
+              onSubmit={handleSearchSubmit}
+              className="flex items-center gap-2.5 max-w-[680px] ml-auto"
+            >
+              <div className="relative flex-1">
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder="Cari produk, solusi, artikel, atau nama penulis…"
+                  className="w-full h-11 pl-4 pr-10 rounded-[7px] border border-[#d7cdd1] bg-white text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-maroon/25 focus:border-maroon"
+                />
+                {searchText && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchText("")}
+                    aria-label="Hapus kata kunci"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-secondary hover:text-maroon text-[18px] leading-none px-1 cursor-pointer"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+              <button
+                type="submit"
+                className="h-11 px-5 rounded-[7px] bg-maroon hover:bg-wine text-white text-[14px] font-bold transition-colors cursor-pointer shrink-0"
+              >
+                Cari
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (

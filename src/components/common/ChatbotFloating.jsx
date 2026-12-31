@@ -27,6 +27,23 @@ const ChatbotFloating = () => {
 
   // CORA floating button always visible on all pages including homepage
   const isVisible = true;
+  const [isCompact, setIsCompact] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.localStorage.getItem("cora_compact_mode") === "1";
+    } catch {
+      return false;
+    }
+  });
+
+  const handleSetCompact = (val) => {
+    setIsCompact(val);
+    try {
+      window.localStorage.setItem("cora_compact_mode", val ? "1" : "0");
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const getInitialMessages = () => [
     {
@@ -233,23 +250,66 @@ const ChatbotFloating = () => {
 
   return (
     <>
-      {/* Floating Button */}
-      <button
-        onClick={toggleChat}
-        className={`fixed bottom-0 right-0 w-44 h-44 md:w-56 md:h-56 lg:w-72 lg:h-72 flex justify-center items-end hover:scale-105 transition-all duration-300 z-50 origin-bottom-right group ${
-          isOpen || !isVisible
-            ? "opacity-0 pointer-events-none translate-y-8 scale-90"
-            : "opacity-100 pointer-events-auto translate-y-0 scale-100"
-        }`}
-        aria-label="Tanya CORA"
-        tabIndex={isVisible && !isOpen ? 0 : -1}
-      >
-        {/* Chat Bubble Pointer */}
-        <div className="absolute top-4 -left-4 md:top-8 md:-left-2 lg:top-12 lg:left-4 bg-white text-accent font-bold text-xs md:text-sm px-4 py-2 rounded-2xl rounded-br-none shadow-[0_4px_15px_rgba(0,0,0,0.15)] border border-gray-100 animate-bounce whitespace-nowrap group-hover:bg-gray-50 transition-colors">
-          Tanya CORA 👋
-        </div>
-        <img src={agentImg} alt="Agent" className="w-full h-full object-contain object-bottom drop-shadow-2xl" />
-      </button>
+      {/* Floating Launcher */}
+      {!isOpen && isVisible && (
+        isCompact ? (
+          /* Mode Ringkas: Floating Pill Button Kecil "Tanya CORA" */
+          <div className="fixed bottom-5 right-5 z-50 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleChat}
+              aria-label="Tanya CORA"
+              className="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-maroon hover:bg-wine text-white font-jakarta font-bold text-[13.5px] shadow-[0_8px_24px_rgba(169,2,58,0.28)] border border-white/20 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+            >
+              <span className="w-7 h-7 rounded-full bg-white overflow-hidden shrink-0 border border-white/50">
+                <img
+                  src={coraAvatar}
+                  alt="CORA"
+                  className="w-full h-full object-cover"
+                />
+              </span>
+              <span className="whitespace-nowrap">Tanya CORA</span>
+            </button>
+          </div>
+        ) : (
+          /* Mode Ilustrasi (Diperkecil + Tombol Tutup Ilustrasi) */
+          <div className="fixed bottom-0 right-2 z-50 flex flex-col items-end">
+            <div className="relative flex items-center gap-1 mb-0.5 mr-2">
+              <button
+                type="button"
+                onClick={toggleChat}
+                className="bg-white text-accent font-jakarta font-bold text-xs px-3 py-1.5 rounded-2xl rounded-br-none shadow-[0_4px_14px_rgba(0,0,0,0.14)] border border-gray-100 whitespace-nowrap hover:bg-gray-50 transition-colors cursor-pointer"
+              >
+                Tanya CORA 👋
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSetCompact(true);
+                }}
+                aria-label="Sembunyikan ilustrasi CORA"
+                title="Sembunyikan ilustrasi (tampilkan tombol kecil)"
+                className="w-6 h-6 rounded-full bg-white/95 hover:bg-rose-50 text-gray-500 hover:text-maroon border border-gray-200 shadow-sm flex items-center justify-center text-[12px] font-bold leading-none transition-colors cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={toggleChat}
+              className="w-28 h-28 md:w-32 md:h-32 lg:w-40 lg:h-40 flex justify-center items-end hover:scale-105 transition-all duration-300 origin-bottom-right cursor-pointer"
+              aria-label="Tanya CORA"
+            >
+              <img
+                src={agentImg}
+                alt="CORA Assistant"
+                className="w-full h-full object-contain object-bottom drop-shadow-xl"
+              />
+            </button>
+          </div>
+        )
+      )}
 
       {/* Chat Modal */}
       {isOpen && (

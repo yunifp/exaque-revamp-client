@@ -51,7 +51,7 @@ export const routes = [
     keywords: "tanya jawab, help, bantuan, cara kerja"
   }),
   createRoute("/informasi/blog", <InformasiBlog />, { title: "Blog", description: "Indeks artikel dan wawasan.", keywords: "blog, artikel" }),
-  createRoute("/informasi/studi-kasus", <InformasiStudiKasus />, { title: "Studi Kasus", description: "Daftar studi kasus klien.", keywords: "klien, portfolio, studi kasus" }),
+  createRoute("/informasi/studi-kasus", <InformasiStudiKasus />, { title: "Studi Kasus Mobile Ticket Indosat", description: "Transformasi pengambilan nomor antrean di jaringan gerai Indosat menjadi tiket ponsel berbasis web yang terintegrasi dengan Orchestra.", keywords: "klien, portfolio, studi kasus, indosat, mobile ticket, orchestra, 220 gerai, nol insiden" }),
   createRoute("/informasi/industri", <InformasiIndustri />, { title: "Industri", description: "Solusi layanan untuk berbagai sektor industri.", keywords: "industri, perbankan, multifinance, asuransi, telekomunikasi" }),
   createRoute("/solusi/manajemen-antrean", <SolusiManajemenAntrean />, { title: "Manajemen Antrean", description: "Solusi manajemen antrean cabang.", keywords: "manajemen antrean, connected" }),
   createRoute("/solusi/manajemen-perjalanan-pelanggan", <SolusiManajemenPerjalanan />, { title: "Manajemen Perjalanan Pelanggan", description: "Customer Journey Management Exaque.", keywords: "customer journey management" }),
@@ -79,13 +79,13 @@ export const routes = [
     keywords: "panduan antrean ponsel, mobile ticket, evaluasi antrean, keandalan antrean, exaque"
   }),
   createRoute("/produk/exaque-enterprise", <ExaqueEnterprise />, {
-    title: "Exaque Enterprise — Satu Sistem Perjalanan Pelanggan & Kinerja Cabang",
-    description: "Satu sistem untuk mengelola perjalanan pelanggan dan mengukur kinerja operasional jaringan cabang Anda.",
-    keywords: "exaque enterprise, customer journey management, branch intelligence, sistem antrean"
+    title: "Exaque Enterprise — Satu Sistem Antrean untuk Jaringan Cabang Anda",
+    description: "Kelola janji temu, kedatangan langsung, antrean, pelayanan, hingga umpan balik pelanggan berbasis Orchestra dan Branch Performance.",
+    keywords: "exaque enterprise, orchestra, customer journey management, branch performance, branch intelligence, sistem antrean, janji temu"
   }),
   createRoute("/produk/antrepintar", <AntrePintar />, {
-    title: "AntrePintar — Sistem Antrean Praktis untuk Kebutuhan Cabang | Exaque",
-    description: "Sistem antrean praktis untuk kebutuhan cabang Anda. Stand-alone atau Managed Services dengan Pintar Mobile.",
-    keywords: "antrepintar, sistem antrean praktis, pintar mobile, pintar counter, kios antrean"
+    title: "AntrePintar® — Sistem Antrean Hybrid Praktis | Exaque",
+    description: "Sistem manajemen antrean hybrid yang terkelola mulai dari satu cabang dengan Exaque Hub, Pintar Mobile, Pintar Counter, dan Pintar Panel.",
+    keywords: "antrepintar, exaque hub, sistem antrean praktis, pintar mobile, pintar counter, pintar panel, kios antrean, hybrid"
   }),
 ];
