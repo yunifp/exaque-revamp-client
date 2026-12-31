@@ -9,7 +9,7 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "../../../components/v2027/Motion2027";
-import managedHeroImg from "../../../assets/v2027/v23-hero-managed-service.png";
+import managedHeroImg from "../../../assets/v2027/v23-hero-managed-service.jpg";
 import managedSupportImg from "../../../assets/v2027/v23-managed-support.jpg";
 import indosatLogo from "../../../assets/v2027/indosat.png";
 import iconAntrePintar from "../../../assets/v2027/v17b-index-5.png";
